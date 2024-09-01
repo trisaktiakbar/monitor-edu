@@ -1,0 +1,226 @@
+<x-admin.layout>
+
+    <div class="pagetitle">
+        <h1>Dashboard</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                <li class="breadcrumb-item active">Dashboard</li>
+            </ol>
+        </nav>
+    </div>
+
+    <section class="section dashboard">
+        <div class="row">
+
+            <div class="col-lg-8">
+                <div class="row">
+
+                    <div class="col-xxl-4 col-md-6">
+                        <div class="card info-card sales-card">
+
+                            <div class="filter">
+                                <a class="icon" href="#" data-bs-toggle="dropdown"><i
+                                        class="bi bi-three-dots"></i></a>
+                                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                                    <li class="dropdown-header text-start">
+                                        <h6>Menu</h6>
+                                    </li>
+
+                                    <li><a class="dropdown-item" href="/admin/course">View Classes</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="card-body">
+                                <a href="/admin/course">
+                                    <h5 class="card-title">Class <span>| Kelas</span></h5>
+
+                                    <div class="d-flex align-items-center">
+                                        <div
+                                            class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                            <i class="bi bi-mortarboard"></i>
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6>{{ count($course) }}</h6>
+                                            <span class="text-primary small pt-1 fw-bold">{{ count($course) }}
+                                                class{{ count($course) > 1 ? 'es' : '' }}</span>
+                                            <span class="text-muted small pt-2 ps-1">exist</span>
+
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-xxl-4 col-md-6">
+                        <div class="card info-card revenue-card">
+
+                            <div class="filter">
+                                <a class="icon" href="#" data-bs-toggle="dropdown"><i
+                                        class="bi bi-three-dots"></i></a>
+                                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                                    <li class="dropdown-header text-start">
+                                        <h6>Menu</h6>
+                                    </li>
+
+                                    <li><a class="dropdown-item" href="#">CCTV 1</a></li>
+                                    <li><a class="dropdown-item" href="#">CCTV 2</a></li>
+                                    <li><a class="dropdown-item" href="#">CCTV 3</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="card-body">
+                                <a href="#">
+                                    <h5 class="card-title">CCTV <span>| CCTV</span></h5>
+
+                                    <div class="d-flex align-items-center">
+                                        <div
+                                            class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                            <i class="bi bi-camera-video"></i>
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6>3</h6>
+                                            <span class="text-success small pt-1 fw-bold">3 CCTV's</span> <span
+                                                class="text-muted small pt-2 ps-1">active</span>
+
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-xxl-4 col-xl-12">
+
+                        <div class="card info-card customers-card">
+
+                            <div class="filter">
+                                <a class="icon" href="#" data-bs-toggle="dropdown"><i
+                                        class="bi bi-three-dots"></i></a>
+                                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                                    <li class="dropdown-header text-start">
+                                        <h6>Menu</h6>
+                                    </li>
+
+                                    <li><a class="dropdown-item" href="#">View Students</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="card-body">
+                                <a href="/admin/students">
+                                    <h5 class="card-title">Students <span>| Siswa</span></h5>
+
+                                    <div class="d-flex align-items-center">
+                                        <div
+                                            class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                                            <i class="bi bi-people"></i>
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6>{{ count($students) }}</h6>
+                                            <span class="text-danger small pt-1 fw-bold">{{ count($students) }}</span>
+                                            <span
+                                                class="text-muted small pt-2 ps-1">record{{ count($students) > 1 ? 's' : '' }}</span>
+
+                                        </div>
+                                    </div>
+                                </a>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card">
+
+                            <div class="filter">
+                                <a class="icon" href="#" data-bs-toggle="dropdown"><i
+                                        class="bi bi-three-dots"></i></a>
+                                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                                    <li class="dropdown-header text-start">
+                                        <h6>Filter</h6>
+                                    </li>
+
+                                    <li><a class="dropdown-item" href="#">Today</a></li>
+                                    <li><a class="dropdown-item" href="#">This Month</a></li>
+                                    <li><a class="dropdown-item" href="#">This Year</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="card-body">
+                                <h5 class="card-title">Students Statistic <span>| By Class</span></h5>
+
+                                <x-admin.bar-chart :labels="$course_title_labels" :data="$students_count">
+                                </x-admin.bar-chart>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card recent-sales overflow-auto">
+
+                            <div class="card-body">
+                                <h5 class="card-title">Teachers <span>| Guru</span></h5>
+
+                                <x-admin.table-teachers :teachers="$teachers"></x-admin.table-teachers>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card top-selling overflow-auto">
+
+                            <div class="card-body pb-0 overflow-x-hidden">
+                                <h5 class="card-title">Online Classes <span>| Kelas Online</span></h5>
+
+                                <x-admin.table-courses :courses="$course"></x-admin.table-courses>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <x-admin.card-recent-activities></x-admin.card-recent-activities>
+
+
+                <div class="card">
+                    <div class="filter">
+                        <a class="icon" href="#" data-bs-toggle="dropdown"><i
+                                class="bi bi-three-dots"></i></a>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                            <li class="dropdown-header text-start">
+                                <h6>Filter</h6>
+                            </li>
+
+                            <li><a class="dropdown-item" href="#">Today</a></li>
+                            <li><a class="dropdown-item" href="#">This Month</a></li>
+                            <li><a class="dropdown-item" href="#">This Year</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="card-body pb-0">
+                        <h5 class="card-title">Students Statistic <span>| By Gender</span></h5>
+
+                        <x-admin.doughnut-chart-students-by-gender
+                            :data="[]"></x-admin.doughnut-chart-students-by-gender>
+
+                    </div>
+                </div>
+
+                <x-admin.card-last-seen :users="$students"></x-admin.card-last-seen>
+            </div>
+
+        </div>
+    </section>
+
+</x-admin.layout>

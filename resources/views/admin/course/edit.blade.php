@@ -1,0 +1,150 @@
+<x-admin.layout>
+
+    <div class="pagetitle">
+        <h1>{{ $course->title }}</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="/admin/course">Course</a></li>
+                <li class="breadcrumb-item active">{{ $course->title }}</li>
+            </ol>
+        </nav>
+    </div>
+
+    <section class="section dashboard">
+        <div class="row">
+
+
+
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Edit Class</h5>
+
+                        <!-- Floating Labels Form -->
+                        <form action="/admin/course/update/{{ $course->slug }}" method="post"
+                            enctype="multipart/form-data">
+
+                            @csrf
+                            @method('PUT')
+
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <div class="mb-3">
+                                        <div class="form-floating">
+                                            <input type="text"
+                                                class="form-control @error('title') is-invalid @enderror" id="title"
+                                                name="title" placeholder="Class Name"
+                                                value="{{ old('title', $course->title) }}">
+                                            <label for="title">Class Name</label>
+                                            @error('title')
+                                                <div class="form-text text-danger">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="form-floating ">
+                                            <textarea class="form-control @error('description') is-invalid @enderror" placeholder="Description" id="description"
+                                                name="description" style="height: 200px;">{{ old('description', $course->description) }}</textarea>
+                                            <label for="floatingTextarea">Description</label>
+                                            @error('description')
+                                                <div class="form-text text-danger">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6 mb-3 ">
+                                            <div class="form-floating">
+                                                <select class="form-select @error('teacher') is-invalid @enderror"
+                                                    id="teacher" name="teacher" required>
+                                                    @foreach ($teachers as $teacher)
+                                                        <option value="{{ $teacher->id }}"
+                                                            {{ $course->teacher_id == $teacher->id ? 'selected' : '' }}>
+                                                            {{ $teacher->first_name . ' ' . $teacher->last_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                <label for="teacher">Teacher</label>
+                                                @error('teacher')
+                                                    <div class="form-text text-danger">
+                                                        {{ $message }}
+                                                    </div>
+                                                @enderror
+                                            </div>
+
+                                        </div>
+                                        <div class="col-lg-6 mb-3 ">
+                                            <div class="form-floating">
+                                                <select class="form-select @error('academic_year') is-invalid @enderror"
+                                                    id="academic_year" name="academic_year" aria-label="State">
+                                                    @for ($i = 0; $i < 10; $i++)
+                                                        <option {{ $i == 0 ? 'selected' : '' }}
+                                                            value="{{ date('Y') + $i - 1 . '/' . date('Y') + $i }}"
+                                                            {{ $course->academic_year == date('Y') + $i - 1 . '/' . date('Y') + $i ? 'selected' : '' }}>
+                                                            {{ date('Y') + $i - 1 . ' / ' . date('Y') + $i }}
+                                                        </option>
+                                                    @endfor
+                                                </select>
+                                                <label for="academic_year">Academic Year</label>
+                                                @error('academic_year')
+                                                    <div class="form-text text-danger">
+                                                        {{ $message }}
+                                                    </div>
+                                                @enderror
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="mb-3 text-center">
+                                        <label for="cover_image" class="form-label">
+                                            <img src="{{ $course->cover_image ? asset('/storage/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}"
+                                                id="imgPreview" class="object-cover w-100 border rounded">
+                                        </label>
+                                        <input type="file" class="form-control" id="cover_image" name="cover_image"
+                                            placeholder="Cover" accept="image/png, image/jpeg, image/jpg"
+                                            onchange="loadImage(event)">
+                                        @error('cover_image')
+                                            <div class="form-text text-danger text-start">
+                                                {{ $message }}
+                                            </div>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <a href="/admin/course/show/{{ $course->slug }}" type="button"
+                                        class="btn btn-outline-secondary" title="Back"><i
+                                            class="bi bi-chevron-left"></i></a>
+                                    <button type="submit" class="btn btn-primary" title="Submit">Submit</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-4">
+                <x-admin.card-recent-activities></x-admin.card-recent-activities>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Students by Gender</h5>
+
+                        <x-admin.doughnut-chart-students-by-gender></x-admin.doughnut-chart-students-by-gender>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</x-admin.layout>

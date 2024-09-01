@@ -1,0 +1,145 @@
+<x-student.layout>
+    <h4 class="fw-bold py-3 mb-4"><a href="/student" class="text-muted fw-light">Dashboard /</a> Online Class</h4>
+
+    <div class="row">
+        <div class="col-lg-8 mb-4">
+
+            <div class="card">
+                <div class="d-flex align-items-end">
+                    <div class="card-body">
+                        <h4 class="card-title text-primary mb-4">{{ $course->title }}</h4>
+
+                        <table class="mb-4">
+                            <tr>
+                                <td>
+                                    Teacher
+                                </td>
+                                <td class="px-2">
+                                    :
+                                </td>
+                                <td class="fw-bold">
+                                    {{ $course->teacher->first_name . ' ' . $course->teacher->last_name }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Number of Modules
+                                </td>
+                                <td class="px-2">
+                                    :
+                                </td>
+                                <td class="fw-bold">
+                                    {{ '3' }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Number of Tasks
+                                </td>
+                                <td class="px-2">
+                                    :
+                                </td>
+                                <td class="fw-bold">
+                                    {{ '3' }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Number of Students
+                                </td>
+                                <td class="px-2">
+                                    :
+                                </td>
+                                <td class="fw-bold">
+                                    {{ '3' }}
+                                </td>
+                            </tr>
+                        </table>
+
+                        <p class="fw-bold mb-1">Class Description</p>
+                        <p>
+                            {{ $course->description }}
+                        </p>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="divider text-start-center mb-3">
+                <div class="divider-text">
+                    <i class="bx bx-star"></i>
+                </div>
+            </div>
+
+            <h5 class="mt-4">Class Entries</h5>
+
+            <div class="accordion mt-3" id="accordionExample">
+
+                @foreach ($course->courseEntry as $course_entry)
+                    <div class="card accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
+                                data-bs-target="#accordionTwo" aria-expanded="false" aria-controls="accordionTwo">
+                                {{ $course_entry->title }}
+                            </button>
+                        </h2>
+                        <div id="accordionTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                            data-bs-parent="#accordionExample">
+                            <div class="accordion-body">
+
+                                <p> <small class="text-light fw-semibold pb-2">{{ $course_entry->title }}</small>
+                                </p>
+
+                                <div class="demo-inline-spacing mt-3">
+                                    <div class="list-group list-group-flush">
+                                        @forelse ($course_entry->contentEntry as $content_entry)
+                                            <a href="#" class="list-group-item list-group-item-action py-2">
+                                                <div class="d-flex my-2 gap-2 justify-content-between">
+                                                    <div class="d-flex gap-2">
+                                                        <div>
+                                                            <i class="bx bx-file h3 mb-0 text-primary"></i>
+                                                        </div>
+                                                        <div>{{ $content_entry->title }}</div>
+                                                    </div>
+                                                    <div class="form-check d-flex justify-content-center">
+                                                        <input class="form-check-input" type="checkbox"
+                                                            id="defaultCheck4" checked />
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        @empty
+                                        @endforelse
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+
+
+            </div>
+
+        </div>
+        <div class="col-lg-4">
+
+            <x-student.card-course-detail :course="$course"></x-student.card-course-detail>
+
+            <div class="divider text-end-center mb-3">
+                <div class="divider-text">
+                    <i class="bx bx-group"></i>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+</x-student.layout>

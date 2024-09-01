@@ -1,0 +1,30 @@
+@props(['courses'])
+
+<div class="overflow-x-auto">
+    <table class="table table-borderless overflow-x-auto">
+        <tbody>
+            @foreach ($courses as $course)
+                <tr class="text-start @if (!$loop->last) border-bottom @endif">
+
+                    <td>
+                        <a href="/admin/course/show/{{ $course->slug }}" class="text-start">
+                            <div style="background-image: url('{{ $course->cover_image ? asset('/storage/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}'); width:100px; height:80px"
+                                class="bg-cover rounded"></div>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="/admin/course/show/{{ $course->slug }}" class="text-primary fw-bold"
+                            style="text-align: start">{{ $course->title }}</a>
+                    </td>
+                    <td>
+                        <a href="" class="text-dark fw-bold text-nowrap" style="text-align: start">
+                            <i class="bi bi-person-fill text-primary"></i> {{ $course->teacher->name }}
+                        </a>
+                    </td>
+                    <td class="text-nowrap">{{ count($course->registeredStudent) }}
+                        student{{ count($course->registeredStudent) > 1 ? 's' : '' }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
