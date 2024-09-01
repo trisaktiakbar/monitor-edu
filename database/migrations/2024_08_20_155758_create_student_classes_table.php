@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('student_classes', function (Blueprint $table) {
             $table->id();
             $table->string('class_name');
+            $table->string('slug');
             $table->text('description')->nullable();
             $table->timestamps();
         });

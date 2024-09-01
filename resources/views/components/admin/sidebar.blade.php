@@ -22,11 +22,11 @@
         </li>
 
         <li class="nav-item">
-            <a class="nav-link {{ request()->is('admin/course/*') ? '' : 'collapsed' }}" data-bs-target="#tables-nav"
+            <a class="nav-link {{ request()->is('admin/course*') ? '' : 'collapsed' }}" data-bs-target="#tables-nav"
                 data-bs-toggle="collapse" href="#">
                 <i class="bi bi-mortarboard"></i><span>Courses</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
-            <ul id="tables-nav" class="nav-content {{ request()->is('admin/course/*') ? '' : 'collapse' }}"
+            <ul id="tables-nav" class="nav-content {{ request()->is('admin/course*') ? '' : 'collapse' }}"
                 data-bs-parent="#sidebar-nav">
                 <li class="my-1">
                     <a href="/admin/course/new-course">
@@ -35,7 +35,8 @@
                 </li>
                 @foreach ($courses as $course)
                     <li>
-                        <a href="/admin/course/show/{{ $course->slug }}">
+                        <a class="{{ request()->is('admin/course/show/' . $course->slug) ? 'active' : '' }}"
+                            href="/admin/course/show/{{ $course->slug }}">
                             <i class="bi bi-circle"></i><span>{{ $course->title }}</span>
                         </a>
                     </li>

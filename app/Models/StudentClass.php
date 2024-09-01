@@ -8,7 +8,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class StudentClass extends Model
 {
-    protected $fillable = ['class_name', 'description'];
+
+    use HasFactory;
+
+    protected $fillable = [
+        'class_name',
+        'description',
+        'slug'
+    ];
 
     public function course(): HasMany
     {
@@ -20,5 +27,12 @@ class StudentClass extends Model
         return $this->hasMany(User::class, 'student_class_id');
     }
 
-    use HasFactory;
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'class_name'
+            ]
+        ];
+    }
 }

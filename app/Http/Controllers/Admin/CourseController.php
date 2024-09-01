@@ -38,15 +38,12 @@ class CourseController extends Controller
 
     public function create(Request $request): View
     {
-        // $classes = Course::latest()->get();
-
         $teachers = User::where('role', "teacher")->orderBy('first_name')->get();
         $recent_activities = RecentActivity::latest()->get();
 
         return view('admin.course.create', compact(
             'teachers',
             'recent_activities',
-            // 'classes'
         ));
     }
 
