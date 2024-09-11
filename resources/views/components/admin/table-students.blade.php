@@ -1,10 +1,12 @@
+@props(['students'])
+
 <table class="table table-borderless datatable">
     <thead>
         <tr>
             <th scope="col">Photo</th>
             <th scope="col">Name</th>
+            <th scope="col">Class</th>
             <th scope="col">Username</th>
-            <th scope="col">Email</th>
             <th scope="col">Last Active</th>
             <th scope="col">Action</th>
         </tr>
@@ -23,9 +25,10 @@
 
                 </td>
                 <td style="vertical-align: middle">
-                    {{ $student->first_name . ' ' . $student->last_name }}</td>
+                    {{ $student->first_name . ' ' . $student->last_name }}
+                </td>
+                <td style="vertical-align: middle">{{ $student->studentClass->class_name }}</td>
                 <td style="vertical-align: middle">{{ $student->username }}</td>
-                <td style="vertical-align: middle">{{ $student->email }}</td>
                 <td style="vertical-align: middle">{{ $student->last_seen }}</td>
                 <td style="vertical-align: middle">
                     <a href="/admin/students/edit/{{ $student->username }}"

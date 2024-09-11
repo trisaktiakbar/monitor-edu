@@ -12,7 +12,7 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                 <form method="post" action="{{ route('logout') }}">
                     @csrf
-                    <a :href="route('logout')" class="btn btn-primary"
+                    <a :href="route('logout')" class="btn btn-danger"
                         onclick="event.preventDefault();
                     this.closest('form').submit();">Log Out</a>
                 </form>

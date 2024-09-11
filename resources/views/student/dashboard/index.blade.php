@@ -15,7 +15,7 @@
                                 and do something that adds
                                 value to yourself!
                             </p>
-                            <a href="/student/course" class="btn btn-sm btn-outline-primary">View Class</a>
+                            <a href="/student/courses" class="btn btn-sm btn-outline-primary">View Class</a>
                         </div>
                     </div>
                     <div class="col-sm-5 text-center text-sm-left">
@@ -36,26 +36,26 @@
 
             <h5 class="pb-1">Online Classes</h5>
 
-            @foreach ($registered_students as $registered_student)
+            @foreach ($courses as $course)
                 <div class="mb-4">
-                    <a href="#">
+                    <a href="/student/courses/show/{{ $course->slug }}">
                         <div class="card">
                             <div class="row g-0">
                                 <div style="height: 200px" class="col-sm-4 col-lg-4">
                                     <img class="card-img card-img-left object-cover h-100"
-                                        src="{{ $registered_student->course->cover_image ? asset('/storage/course/cover-image/' . $registered_student->course->cover_image) : '/assets/admin/img/img.png' }}"
+                                        src="{{ $course->cover_image ? asset('/storage/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}"
                                         alt="Card image" />
                                 </div>
                                 <div class="col-sm-8 col-lg-8">
                                     <div class="card-body">
                                         <h4 class="card-title mb-2">
-                                            {{ $registered_student->course->title }}
+                                            {{ $course->title }}
                                         </h4>
 
                                         <div class="d-flex mb-2">
                                             <i class="bx bx-group me-2"></i>
                                             <p class="card-text text-secondary">
-                                                {{ $registered_student->course->teacher->first_name . ' ' . $registered_student->course->teacher->last_name }}
+                                                {{ $course->teacher->first_name . ' ' . $course->teacher->last_name }}
                                             </p>
                                         </div>
                                         <p class="mb-0 text-secondary"><small>Progress Belajar</small></p>

@@ -13,12 +13,33 @@ return new class extends Migration
     {
         Schema::create('recent_activities', function (Blueprint $table) {
             $table->id();
+
             $table->foreignId('updated_by_id')->constrained(
                 table: 'users',
-                indexName: 'updated_by_users_id'
+                indexName: 'recent_activities_updated_by_id'
             )->onUpdate('cascade')->onDelete('cascade');
-            $table->string('description');
-            $table->string('redirect_link');
+
+            $table->foreignId('student_class_id')->nullable()->constrained(
+                table: 'student_classes',
+                indexName: 'recent_activities_student_class_id'
+            )->onUpdate('cascade')->onDelete('cascade');
+
+            $table->foreignId('course_id')->nullable()->constrained(
+                table: 'courses',
+                indexName: 'recent_activities_course_id'
+            )->onUpdate('cascade')->onDelete('cascade');
+
+            $table->foreignId('course_entry_id')->nullable()->constrained(
+                table: 'course_entries',
+                indexName: 'recent_activities_course_entry_id'
+            )->onUpdate('cascade')->onDelete('cascade');
+
+            $table->foreignId('content_entry_id')->nullable()->constrained(
+                table: 'content_entries',
+                indexName: 'recent_activities_content_entry_id'
+            )->onUpdate('cascade')->onDelete('cascade');
+
+            $table->string('action');
             $table->timestamps();
         });
     }

@@ -67,14 +67,14 @@
         <li class="menu-item">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons bx bx-layout"></i>
-                <div data-i18n="Layouts">Online Class</div>
+                <div data-i18n="Layouts">Courses</div>
             </a>
 
             <ul class="menu-sub">
-                @foreach ($registered_students as $registered_student)
+                @foreach ($courses as $course)
                     <li class="menu-item">
-                        <a href="/student/course/show/{{ $registered_student->course->slug }}" class="menu-link">
-                            <div data-i18n="Without menu">{{ $registered_student->course->title }}</div>
+                        <a href="/student/courses/show/{{ $course->slug }}" class="menu-link">
+                            <div data-i18n="Without menu">{{ $course->title }}</div>
                         </a>
                     </li>
                 @endforeach

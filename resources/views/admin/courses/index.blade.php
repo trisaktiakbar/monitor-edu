@@ -13,60 +13,24 @@
     <section class="section dashboard">
 
         <div class="row">
-            <div class="col-12">
-                <button type="button" class="btn btn-primary btn-sm mb-2" data-bs-toggle="modal"
-                    data-bs-target="#newClassModal">
-                    <i class="bi bi-plus-lg"></i>&ensp;New Class
-                </button>
-
-                <div class="modal fade" id="newClassModal" tabindex="-1" aria-labelledby="newClassModalLabel"
-                    aria-hidden="true">
-                    <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h1 class="modal-title fs-5" id="newClassModalLabel">New Class</h1>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                    aria-label="Close"></button>
-                            </div>
-                            <form action="/admin/student-class/store" method="post">
-                                @csrf
-                                <div class="modal-body">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" class="form-control" id="class_name" name="class_name"
-                                            placeholder="Class Name">
-                                        <label for="class_name">Class Name</label>
-                                    </div>
-                                    <div class="form-floating">
-                                        <textarea class="form-control" placeholder="Description" id="description" name="description" style="height: 150px"></textarea>
-                                        <label for="description">Description</label>
-                                    </div>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary"
-                                        data-bs-dismiss="modal">Cancel</button>
-                                    <button type="submit" class="btn btn-primary">Save changes</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
             <div class="col-md-8">
                 @forelse ($student_classes as $student_class)
                     <div class="mb-2">
-                        <h5 class="card-title pb-0">{{ $student_class->class_name }}</h5>
-                        @if ($student_class->description)
-                            <p class="small pb-0 mb-0">{{ $student_class->description }}</p>
-                        @endif
+                        <div class="d-flex justify-content-between align-items-center pt-3">
+                            <div>
+                                <h5 class="card-title py-0 ">{{ $student_class->class_name }}</h5>
+                                @if ($student_class->description)
+                                    <p class="small pb-0 mb-0">{{ $student_class->description }}</p>
+                                @endif
+                            </div>
+
+                        </div>
                     </div>
 
                     <div class="card mb-3 pt-3 px-3">
 
                         <div>
-                            <a href="/admin/course/{{ $student_class->slug }}/new-course"
+                            <a href="/admin/courses/{{ $student_class->slug }}/new-course"
                                 class="btn btn-link text-decoration-none">
                                 <div class="d-flex align-items-center gap-2">
                                     <i class="bi bi-plus-square fs-5"></i>
@@ -79,7 +43,8 @@
 
                             @forelse ($student_class->course as $course)
                                 <li class="list-group-item">
-                                    <a class="link-custom-hover" href="/admin/course/show/{{ $course->slug }}">
+                                    <a class="link-custom-hover"
+                                        href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
                                         <div class="row g-0 my-3">
                                             <div class="col-md-3">
                                                 <div class="bg-cover shadow-sm border border-1 rounded"

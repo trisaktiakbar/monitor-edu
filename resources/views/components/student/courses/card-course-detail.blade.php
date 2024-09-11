@@ -13,18 +13,18 @@
                     &nbsp;{{ $course->teacher->first_name . ' ' . $course->teacher->last_name }}
                 </p>
                 <p class="text-nowrap pe-3 py-0 my-1">
-                    <i class="bi bi-book-half text-primary"></i>
-                    &nbsp;3 modules
+                    <i class="bx bx-book text-primary"></i>
+                    &nbsp;{{ $course->num_modules }} modules
                 </p>
             </div>
             <div>
                 <p class="text-nowrap pe-3 py-0 my-1">
-                    <i class="bi bi-pencil-fill text-primary"></i>
-                    &nbsp;3 tasks
+                    <i class="bx bx-book-open text-primary"></i>
+                    &nbsp;{{ $course->num_tasks }} tasks
                 </p>
                 <p class="text-nowrap pe-3 py-0 my-1">
-                    <i class="bi bi-people-fill text-primary"></i>
-                    &nbsp;3 students
+                    <i class="bx bx-user-pin text-primary"></i>
+                    &nbsp;{{ count($course->studentClass->student) }} students
                 </p>
             </div>
         </div>

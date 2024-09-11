@@ -1,29 +1,32 @@
 <x-student.layout>
-    <h4 class="fw-bold py-3 mb-4"><a href="/student" class="text-muted fw-light">Dashboard /</a> Online Class</h4>
+    <h5 class="fw-bold py-3 mb-3">
+        <a href="/student" class="text-muted fw-light">Dashboard /</a>
+        <span>Courses</span>
+    </h5>
 
     <div class="row">
         <div class="col-lg-8 mb-4">
 
-            @foreach ($registered_students as $registered_student)
+            @foreach ($courses as $course)
                 <div class="mb-4">
-                    <a href="/student/course/show/{{ $registered_student->course->slug }}">
+                    <a href="/student/courses/show/{{ $course->slug }}">
                         <div class="card">
                             <div class="row g-0">
                                 <div class="col-sm-4 col-lg-4">
                                     <img style="height: 200px;" class="card-img object-cover object-center"
-                                        src="{{ $registered_student->course->cover_image ? asset('/storage/course/cover-image/' . $registered_student->course->cover_image) : '/assets/admin/img/img.png' }}"
+                                        src="{{ $course->cover_image ? asset('/storage/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}"
                                         alt="Card image" />
                                 </div>
                                 <div class="col-sm-8 col-lg-8">
                                     <div class="card-body">
                                         <h4 class="card-title mb-2">
-                                            {{ $registered_student->course->title }}
+                                            {{ $course->title }}
                                         </h4>
 
                                         <div class="d-flex mb-2">
                                             <i class="bx bx-group me-2"></i>
                                             <p class="card-text text-secondary">
-                                                {{ $registered_student->course->teacher->first_name . ' ' . $registered_student->course->teacher->last_name }}
+                                                {{ $course->teacher->first_name . ' ' . $course->teacher->last_name }}
                                             </p>
                                         </div>
                                         <p class="mb-0 text-secondary"><small>Progress Belajar</small></p>

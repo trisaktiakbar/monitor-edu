@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rules;
 use App\Models\Course;
 use App\Http\Controllers\Controller;
+use App\Models\StudentClass;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Auth\Events\Registered;
@@ -17,13 +18,14 @@ class StudentController extends Controller
 {
     public function index(): View
     {
-        return view('admin.students.index');
+        $student_classes = StudentClass::orderBy('class_name')->get();
+        return view('admin.students.index', compact('student_classes'));
     }
 
     public function create(): View
     {
-        $classes = Course::latest()->get();
-        return view('admin.students.create', compact('classes'));
+        $student_classes = StudentClass::orderBy('class_name')->get();
+        return view('admin.students.create', compact('student_classes'));
     }
 
     public function edit(Request $request): View
@@ -64,12 +66,15 @@ class StudentController extends Controller
     {
         $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
-            'last_name' => ['string', 'max:255'],
+            'last_name' => ['max:255'],
+            'student_class' => ['required', 'string', 'max:255'],
             'gender' => ['required', 'string'],
             'username' => ['required', 'string', 'max:255', 'unique:' . User::class],
-            'email' => ['string', 'email', 'max:255'],
+            'email' => ['max:255'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
+
+        $student_class = StudentClass::where('slug', $request->student_class)->firstOrFail();
 
         $user = User::create([
             'first_name' => $request->first_name,
@@ -79,6 +84,7 @@ class StudentController extends Controller
             'email' => Str::lower($request->email),
             'password' => Hash::make($request->password),
             'role' => 'student',
+            'student_class_id' => $student_class->id,
         ]);
 
         event(new Registered($user));

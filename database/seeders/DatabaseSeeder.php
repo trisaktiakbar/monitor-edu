@@ -96,6 +96,12 @@ class DatabaseSeeder extends Seeder
             'description' => 'Berisi materi untuk kelas VII 3'
         ]);
 
+        StudentClass::create([
+            'class_name' => 'VIII 3',
+            'slug' => 'viii-3',
+            'description' => 'Berisi materi untuk kelas VIII 3'
+        ]);
+
         Course::create([
             'teacher_id' => 1,
             'student_class_id' => 1,

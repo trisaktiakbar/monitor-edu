@@ -53,7 +53,7 @@
                                         </button>
                                     </div>
                                     <div class="modal-body">
-                                        Please check your email and password and try again !
+                                        Please check your username and password and try again !
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn genric-btn circle btn-outline-danger"

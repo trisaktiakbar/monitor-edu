@@ -2,6 +2,7 @@
 
 namespace App\View\Components\Student;
 
+use App\Models\Course;
 use Closure;
 use Illuminate\View\Component;
 use App\Models\RegisteredStudent;
@@ -23,7 +24,7 @@ class Sidebar extends Component
      */
     public function render(): View|Closure|string
     {
-        $registered_students = RegisteredStudent::where('student_id', Auth::user()->id)->get();
-        return view('components.student.sidebar', compact('registered_students'));
+        $courses = Course::where('id', Auth::user()->student_class_id)->get();
+        return view('components.student.sidebar', compact('courses'));
     }
 }

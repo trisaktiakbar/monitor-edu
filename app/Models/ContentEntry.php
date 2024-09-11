@@ -20,9 +20,6 @@ class ContentEntry extends Model
         'description',
         'enable_submission',
         'deadline',
-        'file',
-        'file_ext',
-        'file_display_name',
     ];
 
     protected $with = [
@@ -32,6 +29,16 @@ class ContentEntry extends Model
     public function courseEntry(): BelongsTo
     {
         return $this->belongsTo(CourseEntry::class);
+    }
+
+    public function recentActivity(): HasMany
+    {
+        return $this->hasMany(RecentActivity::class, 'content_entry_id');
+    }
+
+    public function contentEntryFile(): HasMany
+    {
+        return $this->HasMany(ContentEntryFile::class);
     }
 
     public function sluggable(): array

@@ -13,20 +13,31 @@ class CourseController extends Controller
 {
     public function index()
     {
-        $registered_students = RegisteredStudent::where('student_id', Auth::user()->id)->get();
+        $courses = Course::where('id', Auth::user()->student_class_id)->get();
 
-        return view('student.course.index', compact('registered_students'));
+        return view('student.courses.index', compact('courses'));
     }
     public function show(Request $request)
     {
         $course = Course::where('slug', $request->route('course_slug'))->firstOrFail();
 
-        $registered_student = RegisteredStudent::where('course_id', $course->id)->where('student_id', Auth::user()->id)->firstOrFail();
+        $course->num_tasks = 0;
+        $course->num_modules = 0;
+
+        foreach ($course->courseEntry as $courseEntry) {
+            foreach ($courseEntry->contentEntry as $contentEntry) {
+                if ($contentEntry->enable_submission) {
+                    $course->num_tasks++;
+                } else {
+                    $course->num_modules++;
+                }
+            }
+        }
 
         $latest_student_access = LatestStudentAccess::updateOrCreate(
             [
                 'student_id' =>  Auth::user()->id,
-                'course_id' => $registered_student->course_id
+                'course_id' => $course->id
             ],
             []
         );
@@ -35,6 +46,8 @@ class CourseController extends Controller
             $latest_student_access->touch();
         }
 
-        return view('student.course.show', compact('course'));
+        return view('student.courses.show', compact(
+            'course',
+        ));
     }
 }

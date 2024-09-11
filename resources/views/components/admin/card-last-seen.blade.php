@@ -5,7 +5,7 @@
         <h5 class="card-title">Last Seen <span>| Students</span></h5>
 
         <table class="w-100">
-            @foreach ($users as $user)
+            @forelse ($users as $user)
                 @if ($user->last_seen)
                     <tr>
                         <td>
@@ -20,7 +20,9 @@
                         <td class="text-end text-secondary py-3">{{ $user->updated_at->diffForHumans() }}</td>
                     </tr>
                 @endif
-            @endforeach
+            @empty
+                <p class="text-center py-3">Nothing active recently</p>
+            @endforelse
         </table>
     </div>
 </div>

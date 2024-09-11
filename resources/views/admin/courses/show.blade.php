@@ -5,7 +5,8 @@
         <nav>
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
-                <li class="breadcrumb-item"><a href="/admin/course">Course</a></li>
+                <li class="breadcrumb-item"><a href="/admin/courses">Courses</a></li>
+                <li class="breadcrumb-item"><a href="/admin/courses">{{ $student_class->class_name }}</a></li>
                 <li class="breadcrumb-item active">{{ $course->title }}</li>
             </ol>
         </nav>
@@ -21,8 +22,8 @@
                             Modules & Tasks
                         </h5>
 
-                        <button type="button" class="btn btn-primary btn-sm text-center mb-4 px-3 rounded-pill"
-                            data-bs-toggle="modal" data-bs-target="#newEntryModal">
+                        <button type="button" class="btn btn-primary btn-sm mb-4" data-bs-toggle="modal"
+                            data-bs-target="#newEntryModal">
                             <i class="bi bi-plus-lg"></i>&ensp;Add New Entry
                         </button>
 
@@ -35,11 +36,11 @@
                                         <button type="button" class="btn-close" data-bs-dismiss="modal"
                                             aria-label="Close"></button>
                                     </div>
-                                    <form action="/admin/new-entries/store" method="post">
+                                    <form action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/store"
+                                        method="post">
                                         @csrf
 
                                         <div class="modal-body">
-                                            <input type="hidden" name="course_slug" value="{{ $course->slug }}">
                                             <div class="form-floating mb-3">
                                                 <input type="text" class="form-control" id="title" name="title"
                                                     placeholder="Entry Name">
@@ -77,37 +78,39 @@
                                     <div id="panelsStayOpen-collapse{{ $course_entry->id }}"
                                         class="accordion-collapse collapse">
                                         <div class="accordion-body pb-5">
-                                            <div class="pt-3 pb-2 d-flex justify-content-between">
+                                            <div class="pt-3 pb-2 d-flex justify-content-between align-items-center">
                                                 <div>
                                                     <h6 class="fw-bold">{{ $course_entry->title }}</h6>
                                                 </div>
                                                 <div>
-                                                    <h5 class="cursor-pointer" data-bs-toggle="dropdown"
+                                                    <button class="btn btn-light btn-sm" data-bs-toggle="dropdown"
                                                         aria-expanded="false">
-                                                        <i class="bi bi-three-dots-vertical"></i>
-                                                    </h5>
+                                                        <i class="bi bi-three-dots"></i>
+                                                    </button>
                                                     <ul class="dropdown-menu">
                                                         <li><a class="dropdown-item" href="#"
                                                                 data-bs-toggle="modal"
-                                                                data-bs-target="#deleteEntry{{ $course_entry->id }}Modal">Delete
-                                                                Entry</a>
+                                                                data-bs-target="#editEntry{{ $course_entry->id }}Modal">
+                                                                Edit Entry
+                                                            </a>
                                                         </li>
                                                         <li><a class="dropdown-item" href="#"
                                                                 data-bs-toggle="modal"
-                                                                data-bs-target="#editEntry{{ $course_entry->id }}Modal">Edit
-                                                                Entry</a>
+                                                                data-bs-target="#deleteEntry{{ $course_entry->id }}Modal">
+                                                                Delete Entry
+                                                            </a>
                                                         </li>
                                                     </ul>
                                                 </div>
                                             </div>
 
-                                            <a href="/admin/course/{{ $course->slug }}/new-content/{{ $course_entry->slug }}"
+                                            <a href="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/new-content"
                                                 class="btn btn-outline-primary btn-sm fw-semibold mb-4"><i
                                                     class="bi bi-plus-lg"></i>&nbsp;Add Content
                                             </a>
 
                                             @foreach ($course_entry->contentEntry as $content_entry)
-                                                <a href="/admin/course/{{ $course->slug }}/{{ $course_entry->slug }}/detail/{{ $content_entry->slug }}"
+                                                <a href="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/show/{{ $content_entry->slug }}"
                                                     class="content-entry-hover">
                                                     <div class="py-2">
                                                         <div class="my-2 d-flex gap-3 ">
@@ -150,36 +153,6 @@
                                     </div>
                                 </div>
 
-                                <div class="modal fade" id="deleteEntry{{ $course_entry->id }}Modal" tabindex="-1"
-                                    aria-labelledby="deleteEntry{{ $course_entry->id }}ModalLabel"
-                                    aria-hidden="true">
-                                    <div class="modal-dialog modal-dialog-centered">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h1 class="modal-title fs-5"
-                                                    id="deleteEntry{{ $course_entry->id }}ModalLabel">Are you sure?
-                                                </h1>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                    aria-label="Close"></button>
-                                            </div>
-                                            <div class="modal-body">
-                                                Are you sure you want to delete <b>{{ $course_entry->title }}</b>?
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary"
-                                                    data-bs-dismiss="modal">Close</button>
-                                                <form
-                                                    action="/admin/course/{{ $course->slug }}/delete/{{ $course_entry->slug }}"
-                                                    method="post">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger">Delete</button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
                                 <div class="modal fade" id="editEntry{{ $course_entry->id }}Modal" tabindex="-1"
                                     aria-labelledby="editEntry{{ $course_entry->id }}Label" aria-hidden="true">
                                     <div class="modal-dialog modal-dialog-centered">
@@ -190,7 +163,7 @@
                                                     aria-label="Close"></button>
                                             </div>
                                             <form
-                                                action="/admin/course/{{ $course->slug }}/update/{{ $course_entry->slug }}"
+                                                action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/update/{{ $course_entry->slug }}"
                                                 method="post">
 
                                                 @csrf
@@ -221,6 +194,37 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                <div class="modal fade" id="deleteEntry{{ $course_entry->id }}Modal" tabindex="-1"
+                                    aria-labelledby="deleteEntry{{ $course_entry->id }}ModalLabel"
+                                    aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h1 class="modal-title fs-5"
+                                                    id="deleteEntry{{ $course_entry->id }}ModalLabel">Are you sure?
+                                                </h1>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                Are you sure you want to delete <b>{{ $course_entry->title }}</b>?
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-bs-dismiss="modal">Close</button>
+                                                <form
+                                                    action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/delete/{{ $course_entry->slug }}"
+                                                    method="post">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                             @empty
                             @endforelse
 
@@ -235,67 +239,6 @@
 
                     <div class="card-body pb-0">
                         <h5 class="card-title">Students <span>| This Class</span></h5>
-                        <button type="button" class="btn btn-primary btn-sm text-center mb-4 px-3 rounded-pill"
-                            data-bs-toggle="modal" data-bs-target="#addStudentModal">
-                            <i class="bi bi-plus-lg"></i>&ensp;Add Student
-                        </button>
-
-                        <div class="modal fade" id="addStudentModal" tabindex="-1"
-                            aria-labelledby="addStudentModalLabel" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h1 class="modal-title fs-5" id="addStudentModalLabel">Add Student</h1>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                            aria-label="Close"></button>
-                                    </div>
-
-                                    <div class="modal-body">
-                                        <table class="table table-borderless">
-                                            <tbody class="text-center">
-                                                @forelse ($unregistered_students as $unregistered_student)
-                                                    <tr>
-                                                        <th scope="row">
-                                                            <a href="#">
-                                                                <img src="/assets/admin/img/icons/avatar-male.svg"
-                                                                    style="width:40px; height:40px" alt="">
-                                                            </a>
-                                                        </th>
-                                                        <td class="text-start">
-                                                            {{ $unregistered_student->first_name . ' ' . $unregistered_student->last_name }}
-                                                            ({{ $unregistered_student->username }})
-                                                        </td>
-                                                        <td>
-                                                            <form
-                                                                action="/admin/course/{{ $course->slug }}/register-student/store"
-                                                                method="post">
-
-                                                                @csrf
-                                                                <input type="hidden" id="username" name="username"
-                                                                    value="{{ $unregistered_student->username }}">
-                                                                <label for="username">
-                                                                    <button class="btn btn-outline-primary btn-sm"><i
-                                                                            class="bi bi-plus-lg"></i></button>
-                                                                </label>
-
-                                                                <input type="submit" class="d-none">
-                                                            </form>
-                                                        </td>
-                                                    </tr>
-                                                @empty
-                                                    <p class="my-3 py-0">All students are already in this class.</p>
-                                                @endforelse
-                                            </tbody>
-                                        </table>
-                                    </div>
-
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-primary"
-                                            data-bs-dismiss="modal">Tutup</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
 
                         <table class="table table-borderless">
                             <thead>
@@ -305,11 +248,10 @@
                                     <th scope="col">Username</th>
                                     <th scope="col">Email</th>
                                     <th scope="col">Last Active</th>
-                                    <th scope="col">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse ($registered_students as $registered_student)
+                                @forelse ($students as $student)
                                     <tr>
                                         <th scope="row" class="text-center">
                                             <a href="#">
@@ -317,58 +259,12 @@
                                                     style="width:40px; height:40px" alt="">
                                             </a>
                                         </th>
-                                        <td>{{ $registered_student->student->first_name . ' ' . $registered_student->student->last_name }}
+                                        <td>{{ $student->first_name . ' ' . $student->last_name }}
                                         </td>
-                                        <td class="text-center">{{ $registered_student->student->username }}</td>
-                                        <td class="text-center">{{ $registered_student->student->email }}</td>
+                                        <td class="text-center">{{ $student->username }}</td>
+                                        <td class="text-center">{{ $student->email }}</td>
                                         <td class="text-secondary text-center">5 minutes ago</td>
-                                        <td style="vertical-align: middle">
-                                            <a href="#" class="btn btn-warning btn-sm text-white my-1"
-                                                title="Edit"><i class="bi bi-pencil-fill"></i></a>
-                                            <button type="button" class="btn btn-danger btn-sm my-1" title="Delete"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#deleteStudentModal{{ $registered_student->id }}">
-                                                <i class="bi bi-trash3-fill"></i>
-                                            </button>
 
-                                            <div class="modal fade"
-                                                id="deleteStudentModal{{ $registered_student->id }}" tabindex="-1"
-                                                aria-labelledby="deleteStudentModal{{ $registered_student->id }}Label"
-                                                aria-hidden="true">
-                                                <div class="modal-dialog modal-dialog-centered">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h1 class="modal-title fs-5"
-                                                                id="deleteStudentModal{{ $registered_student->id }}Label">
-                                                                Are
-                                                                You Sure ?
-                                                            </h1>
-                                                            <button type="button" class="btn-close"
-                                                                data-bs-dismiss="modal" aria-label="Close"></button>
-                                                        </div>
-                                                        <div class="modal-body lh-lg">
-                                                            Are you sure you want to delete student with username
-                                                            <b>{{ $registered_student->student->username }}</b>?
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button type="button" class="btn btn-secondary"
-                                                                data-bs-dismiss="modal">Close</button>
-                                                            <form
-                                                                action="/admin/course/{{ $course->slug }}/registered-student/delete"
-                                                                method="post">
-                                                                @csrf
-                                                                @method('DELETE')
-                                                                <input type="hidden" name="username"
-                                                                    value="{{ $registered_student->student->username }}">
-                                                                <button type="submit"
-                                                                    class="btn btn-danger">Delete</button>
-                                                            </form>
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
                                     </tr>
                                 @empty
                                     <tr>
@@ -390,13 +286,13 @@
             <div class="col-md-4">
                 <div class="row">
                     <div class="col-sm-6 col-md-12">
-                        <x-admin.course.card-course-detail :course="$course" :num_modules="$num_modules"
-                            :num_tasks="$num_tasks"></x-admin.course.card-course-detail>
+                        <x-admin.courses.card-course-detail :course="$course" :num_modules="$num_modules" :num_tasks="$num_tasks">
+                        </x-admin.courses.card-course-detail>
                     </div>
 
                     <div class="col-sm-6 col-md-12">
-                        <x-admin.course.card-latest-student-access
-                            :latest_student_accesses="$latest_student_accesses"></x-admin.course.card-latest-student-access>
+                        <x-admin.courses.card-latest-student-access
+                            :latest_student_accesses="$latest_student_accesses"></x-admin.courses.card-latest-student-access>
 
                         <div class="card">
                             <div class="card-body">

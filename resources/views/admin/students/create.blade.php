@@ -1,4 +1,4 @@
-<x-admin.layout :classes="$classes">
+<x-admin.layout>
 
     <div class="pagetitle">
         <h1>Dashboard</h1>
@@ -28,7 +28,7 @@
                                             <input type="text"
                                                 class="form-control @error('first_name') is-invalid @enderror"
                                                 id="first_name" name="first_name" placeholder="First Name"
-                                                value="{{ old('first_name') }}">
+                                                value="{{ old('first_name') }}" required>
                                             <label for="first_name">First Name</label>
                                             @error('first_name')
                                                 <div class="form-text text-danger">
@@ -62,6 +62,9 @@
                                         <div class="form-floating">
                                             <select class="form-select @error('gender') is-invalid @enderror"
                                                 id="gender" name="gender" required>
+                                                <option value="" disabled {{ !old('gender') ? 'selected' : '' }}>
+                                                    -- Select Gender --
+                                                </option>
                                                 <option value="male" {{ old('gender') === 'male' ? 'selected' : '' }}>
                                                     Male
                                                 </option>
@@ -72,6 +75,33 @@
                                             </select>
                                             <label for="gender">Gender</label>
                                             @error('gender')
+                                                <div class="form-text text-danger">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        <div class="form-floating">
+                                            <select class="form-select @error('student_class') is-invalid @enderror"
+                                                id="student_class" name="student_class" required>
+                                                <option value="" disabled selected>
+                                                    -- Select Class --
+                                                </option>
+                                                @foreach ($student_classes as $student_class)
+                                                    <option value="{{ $student_class->slug }}"
+                                                        {{ old('student_class') === $student_class->slug ? 'selected' : '' }}>
+                                                        {{ $student_class->class_name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            <label for="student_class">Class</label>
+                                            @error('student_class')
                                                 <div class="form-text text-danger">
                                                     {{ $message }}
                                                 </div>
@@ -106,7 +136,7 @@
                                             <input type="text"
                                                 class="form-control @error('username') is-invalid @enderror"
                                                 id="username" name="username" placeholder="Username"
-                                                value="{{ old('username') }}">
+                                                value="{{ old('username') }}" required>
                                             <label for="username">Username</label>
                                             @error('username')
                                                 <div class="form-text text-danger">
@@ -125,7 +155,7 @@
                                             <input type="password"
                                                 class="form-control @error('password') is-invalid @enderror"
                                                 id="password" name="password" placeholder="Password"
-                                                value="{{ old('password') }}">
+                                                value="{{ old('password') }}" required>
                                             <label for="password">Password</label>
                                             @error('password')
                                                 <div class="form-text text-danger">
@@ -145,7 +175,7 @@
                                                 class="form-control @error('password_confirmation') is-invalid @enderror"
                                                 id="password_confirmation" name="password_confirmation"
                                                 placeholder="Confirm Password"
-                                                value="{{ old('password_confirmation') }}">
+                                                value="{{ old('password_confirmation') }}" required>
                                             <label for="password_confirmation">Confirm Password</label>
                                             @error('password_confirmation')
                                                 <div class="form-text text-danger">

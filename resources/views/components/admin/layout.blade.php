@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>MonitorEduSystem</title>
 
@@ -29,6 +30,7 @@
     <link href="/assets/admin/vendor/quill/quill.bubble.css" rel="stylesheet">
     <link href="/assets/admin/vendor/remixicon/remixicon.css" rel="stylesheet">
     <link href="/assets/admin/vendor/simple-datatables/style.css" rel="stylesheet">
+    <link href="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone.css" rel="stylesheet" type="text/css" />
 
     <!-- Template Main CSS File -->
     <link href="/assets/admin/css/style.css" rel="stylesheet">
@@ -60,6 +62,8 @@
     <script src="/assets/admin/vendor/simple-datatables/simple-datatables.js"></script>
     <script src="/assets/admin/vendor/tinymce/tinymce.min.js"></script>
     <script src="/assets/admin/vendor/php-email-form/validate.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
 
     <script src="/assets/admin/js/main.js"></script>
 

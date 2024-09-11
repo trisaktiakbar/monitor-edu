@@ -48,6 +48,21 @@ class User extends Authenticatable
         return $this->belongsTo(StudentClass::class);
     }
 
+    public function courses(): HasMany
+    {
+        return $this->hasMany(Course::class, 'teacher_id');
+    }
+
+    public function latestStudentAccess(): HasMany
+    {
+        return $this->hasMany(Course::class, 'student_id');
+    }
+
+    public function recentActivity(): HasMany
+    {
+        return $this->hasMany(RecentActivity::class, 'updated_by_id');
+    }
+
 
     /**
      * The attributes that should be hidden for serialization.
@@ -70,25 +85,5 @@ class User extends Authenticatable
             // 'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
-    }
-
-    public function registeredStudent(): HasMany
-    {
-        return $this->hasMany(RegisteredStudent::class, 'student_id');
-    }
-
-    public function courses(): HasMany
-    {
-        return $this->hasMany(Course::class, 'teacher_id');
-    }
-
-    public function latestStudentAccesses(): HasMany
-    {
-        return $this->hasMany(Course::class, 'student_id');
-    }
-
-    public function recentActivities(): HasMany
-    {
-        return $this->hasMany(RecentActivity::class, 'updated_by_id');
     }
 }

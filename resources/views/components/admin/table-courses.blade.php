@@ -21,8 +21,8 @@
                             <i class="bi bi-person-fill text-primary"></i> {{ $course->teacher->name }}
                         </a>
                     </td>
-                    <td class="text-nowrap">{{ count($course->registeredStudent) }}
-                        student{{ count($course->registeredStudent) > 1 ? 's' : '' }}</td>
+                    <td class="text-nowrap">{{ count($course->studentClass->student) }}
+                        student{{ count($course->studentClass->student) > 1 ? 's' : '' }}</td>
                 </tr>
             @endforeach
         </tbody>

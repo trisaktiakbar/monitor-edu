@@ -5,6 +5,7 @@
         <nav>
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="/course">Course</a></li>
+                <li class="breadcrumb-item"><a href="/course">{{ $student_class->class_name }}</a></li>
                 <li class="breadcrumb-item active">New Course</li>
             </ol>
         </nav>
@@ -19,7 +20,8 @@
                         <h5 class="card-title">New Course</h5>
 
                         <!-- Floating Labels Form -->
-                        <form action="/admin/course/store" method="post" enctype="multipart/form-data">
+                        <form action="/admin/{{ $student_class->slug }}/courses/store" method="post"
+                            enctype="multipart/form-data">
 
                             @csrf
 

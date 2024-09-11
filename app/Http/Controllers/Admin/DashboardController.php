@@ -3,43 +3,48 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\User;
-use Illuminate\Http\Request;
 use App\Models\Course;
+use App\Models\StudentClass;
+use Illuminate\Http\Request;
+use App\Models\RecentActivity;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use App\Models\RecentActivity;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $registeredStudentsCount = DB::table('registered_students')
-            ->join('courses', 'registered_students.course_id', '=', 'courses.id')
-            ->join('users', 'registered_students.student_id', '=', 'users.id')
+        $student_statistic = DB::table('users')
+            ->join('student_classes', 'users.student_class_id', '=', 'student_classes.id')
             ->where('users.role', '=', 'student')
-            ->select('courses.title', DB::raw('COUNT(registered_students.student_id) as student_count'))
-            ->groupBy('courses.title')
+            ->select('student_classes.class_name', DB::raw('COUNT(users.id) as student_count'))
+            ->groupBy('student_classes.class_name')
             ->get();
 
-        $course_title_labels = [];
+        $class_name_labels = [];
         $students_count = [];
 
-        foreach ($registeredStudentsCount as $record) {
-            $course_title_labels[] = $record->title;
+        foreach ($student_statistic as $record) {
+            $class_name_labels[] = $record->class_name;
             $students_count[] = $record->student_count;
         }
 
-        $course = Course::latest()->get();
+        $student_classes = StudentClass::latest()->get();
+        $courses = Course::latest()->get();
         $students = User::where('role', 'student')->get();
+
+        $students_last_seen = User::where('role', 'student')->where('last_seen', '<>', 'null')->get();
 
         $recent_activities = RecentActivity::latest()->get();
 
         $teachers = User::where('role', 'teacher')->get();
 
         return view('admin.dashboard.index', compact(
-            'course',
+            'student_classes',
+            'courses',
             'students',
-            'course_title_labels',
+            'students_last_seen',
+            'class_name_labels',
             'students_count',
             'recent_activities',
             'teachers'

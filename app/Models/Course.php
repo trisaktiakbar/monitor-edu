@@ -37,17 +37,17 @@ class Course extends Model
         return $this->belongsTo(StudentClass::class);
     }
 
+    public function recentActivity(): HasMany
+    {
+        return $this->hasMany(RecentActivity::class, 'course_id');
+    }
+
     public function courseEntry(): HasMany
     {
         return $this->hasMany(CourseEntry::class, 'course_id');
     }
 
-    public function registeredStudent(): HasMany
-    {
-        return $this->hasMany(RegisteredStudent::class, 'course_id');
-    }
-
-    public function lastStudentAccess(): HasMany
+    public function latestStudentAccess(): HasMany
     {
         return $this->hasMany(LatestStudentAccess::class, 'course_id');
     }

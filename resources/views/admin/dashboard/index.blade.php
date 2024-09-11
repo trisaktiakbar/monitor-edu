@@ -27,12 +27,12 @@
                                         <h6>Menu</h6>
                                     </li>
 
-                                    <li><a class="dropdown-item" href="/admin/course">View Classes</a></li>
+                                    <li><a class="dropdown-item" href="/admin/courses">View Classes</a></li>
                                 </ul>
                             </div>
 
                             <div class="card-body">
-                                <a href="/admin/course">
+                                <a href="/admin/courses">
                                     <h5 class="card-title">Class <span>| Kelas</span></h5>
 
                                     <div class="d-flex align-items-center">
@@ -41,11 +41,10 @@
                                             <i class="bi bi-mortarboard"></i>
                                         </div>
                                         <div class="ps-3">
-                                            <h6>{{ count($course) }}</h6>
-                                            <span class="text-primary small pt-1 fw-bold">{{ count($course) }}
-                                                class{{ count($course) > 1 ? 'es' : '' }}</span>
+                                            <h6>{{ count($courses) }}</h6>
+                                            <span class="text-primary small pt-1 fw-bold">{{ count($courses) }}
+                                                course{{ count($courses) > 1 ? 's' : '' }}</span>
                                             <span class="text-muted small pt-2 ps-1">exist</span>
-
                                         </div>
                                     </div>
                                 </a>
@@ -153,7 +152,7 @@
                             <div class="card-body">
                                 <h5 class="card-title">Students Statistic <span>| By Class</span></h5>
 
-                                <x-admin.bar-chart :labels="$course_title_labels" :data="$students_count">
+                                <x-admin.bar-chart :labels="$class_name_labels" :data="$students_count">
                                 </x-admin.bar-chart>
                             </div>
 
@@ -179,7 +178,7 @@
                             <div class="card-body pb-0 overflow-x-hidden">
                                 <h5 class="card-title">Online Classes <span>| Kelas Online</span></h5>
 
-                                <x-admin.table-courses :courses="$course"></x-admin.table-courses>
+                                <x-admin.table-courses :courses="$courses"></x-admin.table-courses>
 
                             </div>
 
@@ -217,7 +216,7 @@
                     </div>
                 </div>
 
-                <x-admin.card-last-seen :users="$students"></x-admin.card-last-seen>
+                <x-admin.card-last-seen :users="$students_last_seen"></x-admin.card-last-seen>
             </div>
 
         </div>

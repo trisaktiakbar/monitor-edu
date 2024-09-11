@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CourseEntryController;
 use App\Http\Controllers\Admin\ContentEntryController;
 use App\Http\Controllers\Admin\StudentClassController;
+use App\Http\Controllers\Admin\ContentEntryFileController;
 use App\Http\Controllers\Admin\RegisteredStudentController;
 
 Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
@@ -21,24 +22,33 @@ Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
     Route::get('admin', [DashboardController::class, 'index']);
 
     Route::post('admin/student-class/store', [StudentClassController::class, 'store']);
+    Route::put('admin/student-class/update/{student_class_slug}', [StudentClassController::class, 'update']);
+    Route::delete('admin/student-class/delete/{student_class_slug}', [StudentClassController::class, 'destroy']);
 
-    Route::get('admin/course/new-course', [CourseController::class, 'create']);
-    Route::get('admin/course', [CourseController::class, 'index'])->name('admin.course');
-    Route::get('/admin/course/edit/{course_slug}', [CourseController::class, 'edit'])->name('admin.course.edit');
-    Route::post('admin/course/store', [CourseController::class, 'store']);
-    Route::get('admin/course/show/{course_slug}', [CourseController::class, 'show'])->name('admin.course.show');
-    Route::delete('admin/course/delete/{course_slug}', [CourseController::class, 'destroy']);
-    Route::put('admin/course/update/{course_slug}', [CourseController::class, 'update']);
+    Route::get('admin/courses/new-course', [CourseController::class, 'create']);
+    Route::get('admin/courses/{student_class_slug}/new-course', [CourseController::class, 'create']);
+    Route::get('admin/courses', [CourseController::class, 'index'])->name('admin.courses');
+    Route::get('admin/courses/{student_class_slug}/edit/{course_slug}', [CourseController::class, 'edit'])->name('admin.courses.edit');
+    Route::post('admin/{student_class_slug}/courses/store', [CourseController::class, 'store']);
+    Route::get('admin/courses/{student_class_slug}/show/{course_slug}', [CourseController::class, 'show'])->name('admin.courses.show');
+    Route::delete('admin/courses/{student_class_slug}/delete/{course_slug}', [CourseController::class, 'destroy']);
+    Route::put('admin/courses/{student_class_slug}/update/{course_slug}', [CourseController::class, 'update']);
 
-    Route::post('admin/new-entries/store', [CourseEntryController::class, 'store']);
-    Route::put('admin/course/{course_slug}/update/{course_entry_slug}', [CourseEntryController::class, 'update']);
-    Route::delete('admin/course/{course_slug}/delete/{course_entry_slug}', [CourseEntryController::class, 'destroy']);
+    Route::post('admin/courses/{student_class_slug}/{course_slug}/store', [CourseEntryController::class, 'store']);
+    Route::put('admin/courses/{student_class_slug}/{course_slug}/update/{course_entry_slug}', [CourseEntryController::class, 'update']);
+    Route::delete('admin/courses/{student_class_slug}/{course_slug}/delete/{course_entry_slug}', [CourseEntryController::class, 'destroy']);
 
-    Route::get('admin/course/{course_slug}/new-content/{course_entry_slug}', [ContentEntryController::class, 'create']);
-    Route::get('admin/course/{course_slug}/{course_entry_slug}/detail/{content_entry_slug}', [ContentEntryController::class, 'show']);
-    Route::get('admin/course/{course_slug}/{course_entry_slug}/edit/{content_entry_slug}', [ContentEntryController::class, 'edit']);
-    Route::post('admin/course/{course_slug}/new-content/{course_entry_slug}/store', [ContentEntryController::class, 'store']);
-    Route::delete('admin/course/{course_slug}/{course_entry_slug}/delete/{content_entry_slug}', [ContentEntryController::class, 'destroy']);
+    Route::get('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/new-content', [ContentEntryController::class, 'create']);
+    Route::get('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/show/{content_entry_slug}', [ContentEntryController::class, 'show'])->name('admin.courses.course-entry.content-entry.show');
+    Route::get('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/edit/{content_entry_slug}', [ContentEntryController::class, 'edit'])->name('admin.courses.course-entry.content-entry.edit');
+    Route::delete('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/delete/{content_entry_slug}', [ContentEntryController::class, 'destroy']);
+    Route::post('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/store', [ContentEntryController::class, 'store']);
+    Route::put('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/update/{content_entry_slug}', [ContentEntryController::class, 'update']);
+    Route::post('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/upload-file/{content_entry_slug}', [ContentEntryController::class, 'uploadFile']);
+    Route::delete('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/delete-file/{content_entry_slug}', [ContentEntryController::class, 'deleteFile']);
+
+    Route::post('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/upload-file', [ContentEntryFileController::class, 'store']);
+    Route::post('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/remove-file', [ContentEntryFileController::class, 'destroy']);
 
     Route::get('admin/students', [StudentController::class, 'index'])->name('admin.students');
     Route::get('admin/students/new-student', [StudentController::class, 'create']);
@@ -53,9 +63,6 @@ Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
     Route::put('admin/teachers/update/{teacher_username}', [TeacherController::class, 'update']);
     Route::delete('admin/teachers/delete/{teacher_username}', [TeacherController::class, 'destroy']);
     Route::post('admin/teachers/store', [TeacherController::class, 'store']);
-
-    Route::post('admin/course/{course_slug}/register-student/store', [RegisteredStudentController::class, 'store']);
-    Route::delete('admin/course/{course_slug}/registered-student/delete', [RegisteredStudentController::class, 'destroy']);
 
     Route::get('admin/profile', [ProfileController::class, 'index'])->name('admin.profile');
     Route::put('admin/profile/update', [ProfileController::class, 'update']);

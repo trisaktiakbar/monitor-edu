@@ -13,14 +13,37 @@ class RecentActivity extends Model
 
     protected $fillable = [
         'updated_by_id',
-        'description',
-        'redirect_link'
+        'student_class_id',
+        'course_id',
+        'course_entry_id',
+        'content_entry_id',
+        'action'
     ];
 
-    protected $with = ['updatedBy'];
+    protected $with = ['updatedBy', 'studentClass', 'course', 'courseEntry', 'contentEntry'];
 
     public function updatedBy(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function studentClass(): BelongsTo
+    {
+        return $this->belongsTo(StudentClass::class);
+    }
+
+    public function course(): BelongsTo
+    {
+        return $this->belongsTo(Course::class);
+    }
+
+    public function courseEntry(): BelongsTo
+    {
+        return $this->belongsTo(CourseEntry::class);
+    }
+
+    public function contentEntry(): BelongsTo
+    {
+        return $this->belongsTo(ContentEntry::class);
     }
 }

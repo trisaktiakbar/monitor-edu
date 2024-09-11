@@ -27,7 +27,6 @@ class DoughnutChartStudentsByGender extends Component
             ];
         })->toArray();
 
-        // dd($students_by_gender);
         return view('components.admin.doughnut-chart-students-by-gender', compact('students_by_gender'));
     }
 }

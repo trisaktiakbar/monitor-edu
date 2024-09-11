@@ -1,5 +1,9 @@
 <x-student.layout>
-    <h4 class="fw-bold py-3 mb-4"><a href="/student" class="text-muted fw-light">Dashboard /</a> Online Class</h4>
+    <h5 class="fw-bold py-3 mb-3">
+        <a href="/student" class="text-muted fw-light">Dashboard /</a>
+        <a href="/student/courses" class="text-muted fw-light">Courses /</a>
+        <span>{{ $course->title }}</span>
+    </h5>
 
     <div class="row">
         <div class="col-lg-8 mb-4">
@@ -59,7 +63,7 @@
                             </tr>
                         </table>
 
-                        <p class="fw-bold mb-1">Class Description</p>
+                        <p class="fw-bold mb-1">Course Description</p>
                         <p>
                             {{ $course->description }}
                         </p>
@@ -75,7 +79,7 @@
                 </div>
             </div>
 
-            <h5 class="mt-4">Class Entries</h5>
+            <h5 class="mt-4">Course Entries</h5>
 
             <div class="accordion mt-3" id="accordionExample">
 
@@ -97,7 +101,8 @@
                                 <div class="demo-inline-spacing mt-3">
                                     <div class="list-group list-group-flush">
                                         @forelse ($course_entry->contentEntry as $content_entry)
-                                            <a href="#" class="list-group-item list-group-item-action py-2">
+                                            <a href="/student/courses/{{ $course->slug }}/{{ $course_entry->slug }}/show/{{ $content_entry->slug }}"
+                                                class="list-group-item list-group-item-action py-2">
                                                 <div class="d-flex my-2 gap-2 justify-content-between">
                                                     <div class="d-flex gap-2">
                                                         <div>

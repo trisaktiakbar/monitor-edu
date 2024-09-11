@@ -17,6 +17,15 @@
                         is in beast beginning signs open.
                     </p>
                     <a class="primary_btn" href="/assets/guest/#"><span class="fs-large">Learn More</span></a>
+
+                    {{-- <form method="post" action="{{ route('logout') }}">
+                        @csrf
+                        <a :href="route('logout')" class="btn btn-danger"
+                            onclick="event.preventDefault();
+                        this.closest('form').submit();">Log
+                            Out</a>
+                    </form> --}}
+
                 </div>
             </div>
         </div>

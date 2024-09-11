@@ -15,7 +15,6 @@ use App\Models\LatestStudentAccess;
 use App\Models\RecentActivity;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\RedirectResponse;
-use App\Models\RegisteredStudent;
 use App\Models\StudentClass;
 use Illuminate\Support\Facades\Storage;
 
@@ -25,11 +24,10 @@ class CourseController extends Controller
     {
         $courses = Course::latest()->get();
 
-        $course = Course::where('slug', $request->course_slug)->first();
         $recent_activities = RecentActivity::latest()->get();
         $student_classes = StudentClass::latest()->get();
 
-        return view('admin.course.index', compact(
+        return view('admin.courses.index', compact(
             'courses',
             'student_classes',
             'recent_activities'
@@ -38,35 +36,37 @@ class CourseController extends Controller
 
     public function create(Request $request): View
     {
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
         $teachers = User::where('role', "teacher")->orderBy('first_name')->get();
-        $recent_activities = RecentActivity::latest()->get();
 
-        return view('admin.course.create', compact(
+        return view('admin.courses.create', compact(
             'teachers',
-            'recent_activities',
+            'student_class',
         ));
     }
 
     public function edit(Request $request): View
     {
-        // $classes = Course::latest()->get();
-
         $teachers = User::where('role', "teacher")->orderBy('first_name')->get();
 
-        $course = Course::where('slug', $request->route('course_slug'))->first();
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
+
+        $course = Course::where('slug', $request->route('course_slug'))->where('student_class_id', $student_class->id)->firstOrFail();
 
         $recent_activities = RecentActivity::latest()->get();
 
-        return view('admin.course.edit', compact(
-            // 'classes',
+        return view('admin.courses.edit', compact(
             'course',
             'teachers',
-            'recent_activities'
+            'recent_activities',
+            'student_class'
         ));
     }
 
     public function store(Request $request): RedirectResponse
     {
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
+
         $request->validate([
             'cover_image' => 'image|mimes:jpeg,jpg,png|max:5129',
             'title' => 'required',
@@ -82,27 +82,29 @@ class CourseController extends Controller
             $cover_image = null;
         }
 
-        Course::create([
+        $course = Course::create([
             'cover_image' => $cover_image,
             'title' => $request->title,
             'description' => $request->description,
             'academic_year' => $request->academic_year,
             'teacher_id' => $request->teacher,
+            'student_class_id' => $student_class->id,
         ]);
 
         RecentActivity::create([
             'updated_by_id' => Auth::user()->id,
-            'description' => 'menambahkan kelas <b>' . $request->title . '</b>',
-            'redirect_link' => '/admin/dashboard',
+            'action' => 'insert',
+            'course_id' => $course->id
         ]);
 
-        return redirect()->route('admin.course');
+        return redirect()->route('admin.courses');
     }
 
     public function update(Request $request): RedirectResponse
     {
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
 
-        $course = Course::where('slug', $request->route('course_slug'))->firstOrFail();
+        $course = Course::where('slug', $request->route('course_slug'))->where('student_class_id', $student_class->id)->firstOrFail();
 
         $request->validate([
             'cover_image' => 'image|mimes:jpeg,jpg,png|max:5120',
@@ -141,30 +143,17 @@ class CourseController extends Controller
             'redirect_link' => '/admin/dashboard',
         ]);
 
-        return redirect()->route('admin.course');
+        return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
     }
 
-    public function show(string $slug): View
+    public function show(Request $request): View
     {
-        // $classes = Course::latest()->get();
-        $course = Course::where('slug', $slug)->firstOrFail();
-        $students = User::where('role', 'student')->get();
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
+        $course = Course::where('slug', $request->route('course_slug'))->where('student_class_id', $student_class->id)->firstOrFail();
+        $students = User::where('role', 'student')->where('student_class_id', $student_class->id)->get();
         $latest_student_accesses = LatestStudentAccess::where('course_id', $course->id)->get();
 
         $course_entries = CourseEntry::where('course_id', $course->id)->get();
-
-        $registered_students = RegisteredStudent::where('course_id', $course->id)->get();
-
-        $unregistered_students = DB::table('users')
-            ->leftJoin('registered_students', function ($join) use ($course) {
-                $join->on('users.id', '=', 'registered_students.student_id')
-                    ->where('registered_students.course_id', '=', $course->id);
-            })
-            ->whereNull('registered_students.student_id')
-            ->where('users.role', '=', 'student')
-            ->select('users.*')
-            ->orderBy('users.first_name')
-            ->get();
 
         $num_tasks = 0;
         $num_modules = 0;
@@ -183,15 +172,14 @@ class CourseController extends Controller
         }
 
         return view(
-            'admin.course.show',
+            'admin.courses.show',
             compact(
-                // 'classes',
+                'student_class',
                 'course',
                 'num_tasks',
                 'num_modules',
                 'students',
-                'registered_students',
-                'unregistered_students',
+                'students',
                 'latest_student_accesses'
             )
         );
@@ -199,12 +187,14 @@ class CourseController extends Controller
 
     public function destroy(Request $request): RedirectResponse
     {
-        $course = Course::where('slug', $request->route('course_slug'))->first();
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
+
+        $course = Course::where('slug', $request->route('course_slug'))->where('student_class_id', $student_class->id)->firstOrFail();
 
         Storage::delete('public/course/cover-image/' . $course->cover_image);
 
         $course->delete();
 
-        return redirect()->route('admin.course');
+        return redirect()->route('admin.courses');
     }
 }

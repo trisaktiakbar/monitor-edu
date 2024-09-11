@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
-use Illuminate\Http\Request;
-use App\Models\CourseEntry;
-use App\Http\Controllers\Controller;
 use App\Models\Course;
+use App\Models\CourseEntry;
+use App\Models\StudentClass;
+use Illuminate\Http\Request;
+use App\Models\RecentActivity;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\RedirectResponse;
 
 class CourseEntryController extends Controller
@@ -14,17 +17,23 @@ class CourseEntryController extends Controller
     {
         $request->validate([
             'title' => 'required',
-            'course_slug' => 'required',
         ]);
 
-        $course = Course::where('slug', $request->course_slug)->firstOrFail();
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
+        $course = Course::where('slug', $request->route('course_slug'))->firstOrFail();
 
-        CourseEntry::create([
+        $course_entry = CourseEntry::create([
             'title' => $request->title,
             'course_id' => $course->id
         ]);
 
-        return redirect()->route('admin.course.show', $course->slug);
+        RecentActivity::create([
+            'updated_by_id' => Auth::user()->id,
+            'action' => 'insert',
+            'course_entry_id' => $course_entry->id
+        ]);
+
+        return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
     }
 
     public function update(Request $request): RedirectResponse
@@ -33,25 +42,39 @@ class CourseEntryController extends Controller
             'title' => 'required',
         ]);
 
-        $course = Course::where('slug', $request->route('course_slug'))->first();
-        $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))->first();
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
+        $course = Course::where('slug', $request->route('course_slug'))
+            ->where('student_class_id', $student_class->id)
+            ->firstOrFail();
+        $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
+            ->where('course_id', $course->id)
+            ->firstOrFail();
 
         $course_entry->update([
             'title' => $request->title,
         ]);
 
 
-        return redirect()->route('admin.course.show', $course->slug);
+        return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
     }
 
     public function destroy(Request $request): RedirectResponse
     {
-        $course = Course::where('slug', $request->route('course_slug'))->first();
-        $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))->first();
+
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))
+            ->firstOrFail();
+        $course = Course::where('slug', $request->route('course_slug'))
+            ->where('student_class_id', $student_class->id)
+            ->firstOrFail();
+        $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
+            ->where('course_id', $course->id)
+            ->firstOrFail();
+
+
 
         $course_entry->delete();
 
 
-        return redirect()->route('admin.course.show', $course->slug);
+        return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
     }
 }

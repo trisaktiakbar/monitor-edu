@@ -22,8 +22,6 @@ class TableStudents extends Component
      */
     public function render(): View|Closure|string
     {
-        $students = User::where('role', "=", "student")->orderBy('first_name')->get();
-
-        return view('components.admin.table-students', compact('students'));
+        return view('components.admin.table-students');
     }
 }
