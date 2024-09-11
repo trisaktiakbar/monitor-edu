@@ -19,6 +19,17 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
+        StudentClass::create([
+            'class_name' => 'VII 3',
+            'slug' => 'vii-3',
+            'description' => 'Berisi materi untuk kelas VII 3'
+        ]);
+
+        StudentClass::create([
+            'class_name' => 'VIII 3',
+            'slug' => 'viii-3',
+            'description' => 'Berisi materi untuk kelas VIII 3'
+        ]);
 
         User::create([
             'first_name' => 'Trisakti',
@@ -67,6 +78,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'budiferdi@gmail.com',
             'gender' => 'male',
             'password' => Hash::make('budiferdi'),
+            'student_class_id' => 1,
             'role' => 'student',
         ]);
 
@@ -77,6 +89,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'wahdaarfiana@gmail.com',
             'gender' => 'female',
             'password' => Hash::make('wahdaarfiana'),
+            'student_class_id' => 1,
             'role' => 'student',
         ]);
 
@@ -87,20 +100,11 @@ class DatabaseSeeder extends Seeder
             'email' => 'cantikazahra@gmail.com',
             'gender' => 'female',
             'password' => Hash::make('cantikazahra'),
+            'student_class_id' => 1,
             'role' => 'student',
         ]);
 
-        StudentClass::create([
-            'class_name' => 'VII 3',
-            'slug' => 'vii-3',
-            'description' => 'Berisi materi untuk kelas VII 3'
-        ]);
 
-        StudentClass::create([
-            'class_name' => 'VIII 3',
-            'slug' => 'viii-3',
-            'description' => 'Berisi materi untuk kelas VIII 3'
-        ]);
 
         Course::create([
             'teacher_id' => 1,

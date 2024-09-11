@@ -139,8 +139,8 @@ class CourseController extends Controller
 
         RecentActivity::create([
             'updated_by_id' => Auth::user()->id,
-            'description' => 'memperbarui kelas <b>' . $course->title . '</b>',
-            'redirect_link' => '/admin/dashboard',
+            'action' => 'update',
+            'course_id' => $course->id
         ]);
 
         return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
