@@ -186,13 +186,13 @@
                                             <div class="modal-body text-center">
                                                 @if ($content_entry_file->file_ext === 'pdf')
                                                     <embed
-                                                        src="{{ asset('/storage/course/content-entry/' . $content_entry_file->filename) }}"
+                                                        src="{{ asset(env('STORAGE_PATH') . '/course/content-entry/' . $content_entry_file->filename) }}"
                                                         type="application/pdf" class="w-100" style="height: 60vh">
                                                 @elseif (
                                                     $content_entry_file->file_ext === 'jpg' ||
                                                         $content_entry_file->file_ext === 'jpeg' ||
                                                         $content_entry_file->file_ext === 'png')
-                                                    <img src="{{ asset('/storage/course/content-entry/' . $content_entry_file->filename) }}"
+                                                    <img src="{{ asset(env('STORAGE_PATH') . '/course/content-entry/' . $content_entry_file->filename) }}"
                                                         alt="" style="height: 60vh">
                                                 @elseif (
                                                     $content_entry_file->file_ext === 'mp4' ||
@@ -202,11 +202,11 @@
                                                         $content_entry_file->file_ext === 'mpeg')
                                                     <video controls style="height: 60vh">
                                                         <source
-                                                            src="{{ asset('/storage/course/content-entry/' . $content_entry_file->filename) }}">
+                                                            src="{{ asset(env('STORAGE_PATH') . '/course/content-entry/' . $content_entry_file->filename) }}">
                                                         Your browser does not support to play video.
                                                     </video>
                                                 @else
-                                                    <a href="{{ asset('/storage/course/content-entry/' . $content_entry_file->filename) }}"
+                                                    <a href="{{ asset(env('STORAGE_PATH') . '/course/content-entry/' . $content_entry_file->filename) }}"
                                                         download="{{ $content_entry_file->file_display_name }}">
                                                         <div class="d-flex align-items-center gap-2 py-2 mb-1">
                                                             <h2 class="mb-0">
@@ -229,7 +229,7 @@
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-danger" data-bs-toggle="modal"
                                                     data-bs-target="#deleteFile{{ $content_entry_file->id }}Modal">Delete</button>
-                                                <a href="{{ asset('/storage/course/content-entry/' . $content_entry_file->filename) }}"
+                                                <a href="{{ asset(env('STORAGE_PATH') . '/course/content-entry/' . $content_entry_file->filename) }}"
                                                     class="btn btn-primary"
                                                     download="{{ $content_entry_file->file_display_name }}">Download
                                                 </a>

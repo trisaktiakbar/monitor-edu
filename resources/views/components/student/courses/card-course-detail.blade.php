@@ -2,7 +2,7 @@
 
 <div class="card">
     <img class="card-img-top rounded"
-        src="{{ $course->cover_image ? asset('/storage/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}"
+        src="{{ $course->cover_image ? asset(env('STORAGE_PATH') . '/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}"
         alt="Card image cap" />
     <div class="card-body">
         <h5 class="card-title">{{ $course->title }}</h5>

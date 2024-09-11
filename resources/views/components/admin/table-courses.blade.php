@@ -8,7 +8,7 @@
 
                     <td>
                         <a href="/admin/course/show/{{ $course->slug }}" class="text-start">
-                            <div style="background-image: url('{{ $course->cover_image ? asset('/storage/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}'); width:100px; height:80px"
+                            <div style="background-image: url('{{ $course->cover_image ? asset(env('STORAGE_PATH') . '/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}'); width:100px; height:80px"
                                 class="bg-cover rounded"></div>
                         </a>
                     </td>

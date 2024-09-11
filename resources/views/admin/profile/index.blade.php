@@ -138,7 +138,7 @@
 
                             <label for="photo" class="w-100">
                                 <div id="bgPreview"
-                                    style=" background-image: url('{{ $profile->photo ? asset('/storage/profile/photo/' . $profile->photo) : '/assets/admin/img/img.png' }}')"
+                                    style=" background-image: url('{{ $profile->photo ? asset(env('STORAGE_PATH') . '/profile/photo/' . $profile->photo) : '/assets/admin/img/img.png' }}')"
                                     class="bg-cover border rounded mb-3 link-custom-hover cursor-pointer">
 
                                     <div class="custom-hover-overlay rounded overflow-hidden">

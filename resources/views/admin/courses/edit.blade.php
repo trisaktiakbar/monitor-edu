@@ -103,7 +103,7 @@
                                 <div class="col-lg-4">
                                     <div class="mb-3 text-center">
                                         <label for="cover_image" class="form-label">
-                                            <img src="{{ $course->cover_image ? asset('/storage/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}"
+                                            <img src="{{ $course->cover_image ? asset(env('STORAGE_PATH') . '/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}"
                                                 id="imgPreview" class="object-cover w-100 border rounded">
                                         </label>
                                         <input type="file" class="form-control" id="cover_image" name="cover_image"
