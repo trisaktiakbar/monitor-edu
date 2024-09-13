@@ -85,14 +85,14 @@
 
                 @foreach ($course->courseEntry as $course_entry)
                     <div class="card accordion-item">
-                        <h2 class="accordion-header" id="headingTwo">
+                        <h2 class="accordion-header" id="headingCourseEntry{{ $course_entry->id }}">
                             <button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
-                                data-bs-target="#accordionTwo" aria-expanded="false" aria-controls="accordionTwo">
+                                data-bs-target="#accordionCourseEntry{{ $course_entry-> }}" aria-expanded="false" aria-controls="accordionCourseEntry{{ $course_entry-> }}">
                                 {{ $course_entry->title }}
                             </button>
                         </h2>
-                        <div id="accordionTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
-                            data-bs-parent="#accordionExample">
+                        <div id="accordionCourseEntry{{ $course_entry-> }}" class="accordion-collapse collapse"
+                            aria-labelledby="headingCourseEntry{{ $course_entry->id }}" data-bs-parent="#accordionExample">
                             <div class="accordion-body">
 
                                 <p> <small class="text-light fw-semibold pb-2">{{ $course_entry->title }}</small>
