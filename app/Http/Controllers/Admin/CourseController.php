@@ -25,7 +25,7 @@ class CourseController extends Controller
         $courses = Course::latest()->get();
 
         $recent_activities = RecentActivity::latest()->get();
-        $student_classes = StudentClass::latest()->get();
+        $student_classes = StudentClass::orderBy('id')->get();
 
         return view('admin.courses.index', compact(
             'courses',
