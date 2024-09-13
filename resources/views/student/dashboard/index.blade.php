@@ -92,25 +92,29 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="card-title d-flex align-items-start justify-content-between">
-                                <div class="avatar flex-shrink-0">
-                                    <img src="/assets/student/img/icons/unicons/chart-success.png" alt="chart success"
-                                        class="rounded" />
-                                </div>
+                                <a href="/student/courses">
+                                    <div class="avatar flex-shrink-0">
+                                        <span class="badge bg-label-primary"><i class="bx bx-layout"></i></span>
+                                    </div>
+                                </a>
                                 <div class="dropdown">
                                     <button class="btn p-0" type="button" id="cardOpt3" data-bs-toggle="dropdown"
                                         aria-haspopup="true" aria-expanded="false">
                                         <i class="bx bx-dots-vertical-rounded"></i>
                                     </button>
                                     <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
-                                        <a class="dropdown-item" href="javascript:void(0);">View
-                                            More</a>
-                                        <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                        <a class="dropdown-item" href="javascript:void(0);">
+                                            View Courses
+                                        </a>
                                     </div>
                                 </div>
                             </div>
-                            <span class="fw-semibold d-block mb-1">Online Classes</span>
-                            <h4 class="card-title mb-2">3 Classes</h4>
-                            <small class="text-success fw-semibold">72.80%</small>
+                            <a href="/student/courses">
+                                <span class="fw-semibold d-block mb-1 text-gray">Online Classes</span>
+                                <h4 class="card-title mb-2">
+                                    {{ count($courses) }}&nbsp;{{ count($courses) > 1 ? 'Courses' : 'Course' }}</h4>
+                                <small class="text-success fw-semibold">72,5%</small>
+                            </a>
                         </div>
                     </div>
 
@@ -121,25 +125,28 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="card-title d-flex align-items-start justify-content-between">
-                                <div class="avatar flex-shrink-0">
-                                    <img src="/assets/student/img/icons/unicons/chart-success.png" alt="chart success"
-                                        class="rounded" />
-                                </div>
+                                <a href="#">
+                                    <div class="avatar flex-shrink-0">
+                                        <span class="badge bg-label-success"><i class="bx bx-book-content"></i></span>
+                                    </div>
+                                </a>
                                 <div class="dropdown">
                                     <button class="btn p-0" type="button" id="cardOpt3" data-bs-toggle="dropdown"
                                         aria-haspopup="true" aria-expanded="false">
                                         <i class="bx bx-dots-vertical-rounded"></i>
                                     </button>
                                     <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
-                                        <a class="dropdown-item" href="javascript:void(0);">View
-                                            More</a>
+                                        <a class="dropdown-item" href="javascript:void(0);">
+                                            View Tasks
+                                        </a>
                                         <a class="dropdown-item" href="javascript:void(0);">Delete</a>
                                     </div>
                                 </div>
                             </div>
-                            <span class="fw-semibold d-block mb-1">Online Classes</span>
-                            <h4 class="card-title mb-2">3 Classes</h4>
-                            <small class="text-success fw-semibold">72.80%</small>
+                            <span class="fw-semibold d-block mb-1">Tasks</span>
+                            <h4 class="card-title mb-2">{{ $num_tasks }} Tasks</h4>
+                            <small class="text-success fw-semibold">100%</small>
+
                         </div>
                     </div>
 

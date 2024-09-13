@@ -7,16 +7,15 @@
 
             <div class="offset-lg-1 col-lg-5">
                 <div>
-                    <h1 class="mb-4">let’s Introduce about Buhek</h1>
+                    <h2 class="mb-4">Belajar-mengajar lebih efektif dengan solusi inovatif</h2>
                     <p class="lead">
-                        Whose given. Were gathered. There first subdue greater. Bearing you Whales heaven
-                        midst their.
+                        Dengan fitur monitoring siswa yang inovatif, kami mendukung pengelolaan pendidikan dan
+                        pembelajaran digital yang efektif.
                     </p>
                     <p class="lead mb-4">
-                        Is give may shall likeness made yielding spirit a itself together created after sea
-                        is in beast beginning signs open.
+                        Proses belajar-mengajar lebih inovatif dengan akses materi yang mudah dan terarah.
                     </p>
-                    <a class="primary_btn" href="/assets/guest/#"><span class="fs-large">Learn More</span></a>
+                    <a class="primary_btn" href="/about"><span class="fs-large">Learn More</span></a>
 
                     {{-- <form method="post" action="{{ route('logout') }}">
                         @csrf

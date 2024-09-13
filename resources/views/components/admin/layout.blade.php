@@ -66,6 +66,7 @@
     <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
 
     <script src="/assets/admin/js/main.js"></script>
+    <script src="/assets/admin/js/initialize-dropzone.js"></script>
 
 
 </body>

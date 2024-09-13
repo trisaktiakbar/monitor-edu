@@ -189,66 +189,68 @@
 
                 </div>
 
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title mb-2">
-                            <div class="lh-lg">
-                                Students Submission
-                            </div>
-                        </h5>
+                @if ($content_entry->enable_submission)
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-2">
+                                <div class="lh-lg">
+                                    Students Submission
+                                </div>
+                            </h5>
 
 
-                        <table class="table table-borderless">
-                            <thead>
-                                <tr class="text-center">
-                                    <th scope="col">Submission Time</th>
-                                    <th scope="col">Name</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Score</th>
-                                    <th scope="col">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @for ($i = 0; $i < 3; $i++)
-                                    <tr>
-                                        <td style="vertical-align: middle" class="text-center">
-                                            {{ '4 Agustus 2020 03:40' }}
-                                        </td>
-                                        <td style="vertical-align: middle" class="text-center">
-                                            {{ 'Trisakti Akbar' }}
-                                        </td>
-                                        <td style="vertical-align: middle" class="text-center">
-                                            <span class="badge rounded-pill bg-success">Selesai</span>
-                                        </td>
-                                        <td style="vertical-align: middle" class="text-center">
-                                            <b>80</b>
-                                        </td>
-                                        <td style="vertical-align: middle" class="text-center">
-                                            <a href="#" class="btn btn-primary btn-sm my-1" title="Edit"><i
-                                                    class="bi bi-eye-fill"></i>&ensp;Detail
-                                            </a>
-
-                                        </td>
+                            <table class="table table-borderless">
+                                <thead>
+                                    <tr class="text-center">
+                                        <th scope="col">Submission Time</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Score</th>
+                                        <th scope="col">Action</th>
                                     </tr>
-                                    {{-- @empty
+                                </thead>
+                                <tbody>
+                                    @for ($i = 0; $i < 3; $i++)
+                                        <tr>
+                                            <td style="vertical-align: middle" class="text-center">
+                                                {{ '4 Agustus 2020 03:40' }}
+                                            </td>
+                                            <td style="vertical-align: middle" class="text-center">
+                                                {{ 'Trisakti Akbar' }}
+                                            </td>
+                                            <td style="vertical-align: middle" class="text-center">
+                                                <span class="badge rounded-pill bg-success">Selesai</span>
+                                            </td>
+                                            <td style="vertical-align: middle" class="text-center">
+                                                <b>80</b>
+                                            </td>
+                                            <td style="vertical-align: middle" class="text-center">
+                                                <a href="#" class="btn btn-primary btn-sm my-1"
+                                                    title="Edit"><i class="bi bi-eye-fill"></i>&ensp;Detail
+                                                </a>
+
+                                            </td>
+                                        </tr>
+                                        {{-- @empty
                                     <tr>
                                         <td colspan="6">
                                             <p class="py-2 my-2 text-center">There is no students in this class</p>
                                         </td>
                                     </tr> --}}
-                                @endfor
+                                    @endfor
 
 
-                            </tbody>
-                        </table>
+                                </tbody>
+                            </table>
 
 
 
 
+
+                        </div>
 
                     </div>
-
-                </div>
+                @endif
 
             </div>
             <div class="col-md-4">

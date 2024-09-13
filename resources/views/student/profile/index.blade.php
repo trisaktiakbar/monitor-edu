@@ -11,8 +11,15 @@
 
                 <div class="card-body">
                     <div class="d-flex align-items-start align-items-sm-center gap-4">
-                        <img src="/assets/student/img/avatars/1.png" alt="user-avatar" class="d-block rounded"
-                            height="100" width="100" id="uploadedAvatar" />
+                        @if (Auth::user()->gender == 'male')
+                            <img src="/assets/student/img/avatars/avatar-male.svg" alt="user-avatar"
+                                class="d-block rounded" height="100" width="100" id="uploadedAvatar" />
+                        @else
+                            <img src="/assets/student/img/avatars/avatar-female.svg" alt="user-avatar"
+                                class="d-block rounded" height="100" width="100" id="uploadedAvatar" />
+                        @endif
+
+
                         <div class="button-wrapper">
                             <label for="upload" class="btn btn-primary me-2 mb-4" tabindex="0">
                                 <span class="d-none d-sm-block">Upload new photo</span>

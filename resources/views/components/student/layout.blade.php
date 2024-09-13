@@ -5,6 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>MonitorEduSystem</title>
 
@@ -27,6 +28,8 @@
     <link rel="stylesheet" href="/assets/student/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
 
     <link rel="stylesheet" href="/assets/student/vendor/libs/apex-charts/apex-charts.css" />
+
+    <link href="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone.css" rel="stylesheet" type="text/css" />
 
     <script src="/assets/student/vendor/js/helpers.js"></script>
 
@@ -76,6 +79,10 @@
     <script src="/assets/student/js/dashboards-analytics.js"></script>
 
     <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
+    <script src="/assets/student/js/initialize-dropzone.js"></script>
+
 </body>
 
 </html>

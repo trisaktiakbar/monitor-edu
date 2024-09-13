@@ -48,6 +48,11 @@ class User extends Authenticatable
         return $this->belongsTo(StudentClass::class);
     }
 
+    public function studentSubmission(): HasMany
+    {
+        return $this->hasMany(StudentSubmission::class, 'student_id');
+    }
+
     public function courses(): HasMany
     {
         return $this->hasMany(Course::class, 'teacher_id');

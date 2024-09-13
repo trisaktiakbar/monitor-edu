@@ -106,9 +106,15 @@
                                                 <div class="d-flex my-2 gap-2 justify-content-between">
                                                     <div class="d-flex gap-2">
                                                         <div>
-                                                            <i class="bx bx-file h3 mb-0 text-primary"></i>
+                                                            @if ($content_entry->enable_submission)
+                                                                <i class="bx bx-book h3 mb-0 text-primary"></i>
+                                                            @else
+                                                                <i class="bx bx-book-content h3 mb-0 text-primary"></i>
+                                                            @endif
                                                         </div>
-                                                        <div>{{ $content_entry->title }}</div>
+                                                        <div>
+                                                            <div>{{ $content_entry->title }}</div>
+                                                        </div>
                                                     </div>
                                                     <div class="form-check d-flex justify-content-center">
                                                         <input class="form-check-input" type="checkbox"
@@ -117,7 +123,12 @@
                                                 </div>
                                             </a>
                                         @empty
+                                            <p class="text-center text-light mb-4">
+                                                <small>There is no content in this entry</small>
+                                            </p>
                                         @endforelse
+
+
                                     </div>
                                 </div>
 

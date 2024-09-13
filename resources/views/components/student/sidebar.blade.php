@@ -81,6 +81,13 @@
             </ul>
         </li>
 
+        <li class="menu-item {{ request()->is('student/tasks') ? 'active' : '' }}">
+            <a href="/student" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-book-content"></i>
+                <div data-i18n="Analytics">Tasks</div>
+            </a>
+        </li>
+
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">Account</span>
         </li>

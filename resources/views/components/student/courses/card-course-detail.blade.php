@@ -19,7 +19,7 @@
             </div>
             <div>
                 <p class="text-nowrap pe-3 py-0 my-1">
-                    <i class="bx bx-book-open text-primary"></i>
+                    <i class="bx bx-book-content text-primary"></i>
                     &nbsp;{{ $course->num_tasks }} tasks
                 </p>
                 <p class="text-nowrap pe-3 py-0 my-1">
