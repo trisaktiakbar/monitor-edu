@@ -91,7 +91,7 @@
                                 {{ $course_entry->title }}
                             </button>
                         </h2>
-                        <div id="accordionCourseEntry{{ $course_entry-> }}" class="accordion-collapse collapse"
+                        <div id="accordionCourseEntry{{ $course_entry->id }}" class="accordion-collapse collapse"
                             aria-labelledby="headingCourseEntry{{ $course_entry->id }}" data-bs-parent="#accordionExample">
                             <div class="accordion-body">
 

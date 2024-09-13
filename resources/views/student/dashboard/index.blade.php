@@ -125,7 +125,7 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="card-title d-flex align-items-start justify-content-between">
-                                <a href="#">
+                                <a href="/student/tasks">
                                     <div class="avatar flex-shrink-0">
                                         <span class="badge bg-label-success"><i class="bx bx-book-content"></i></span>
                                     </div>
@@ -136,16 +136,18 @@
                                         <i class="bx bx-dots-vertical-rounded"></i>
                                     </button>
                                     <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
-                                        <a class="dropdown-item" href="javascript:void(0);">
+                                        <a class="dropdown-item" href="/student/tasks">
                                             View Tasks
                                         </a>
-                                        <a class="dropdown-item" href="javascript:void(0);">Delete</a>
                                     </div>
                                 </div>
                             </div>
-                            <span class="fw-semibold d-block mb-1">Tasks</span>
-                            <h4 class="card-title mb-2">{{ $num_tasks }} Tasks</h4>
-                            <small class="text-success fw-semibold">100%</small>
+
+                            <a href="/student/tasks">
+                                <span class="fw-semibold d-block mb-1 text-gray">Tasks</span>
+                                <h4 class="card-title mb-2">{{ $num_tasks }} Tasks</h4>
+                                <small class="text-success fw-semibold">100%</small>
+                            </a>
 
                         </div>
                     </div>

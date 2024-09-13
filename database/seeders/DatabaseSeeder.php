@@ -72,7 +72,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'bukharinaufal@gmail.com',
             'gender' => 'male',
             'password' => Hash::make('bukharinaufal'),
-            'role' => 'teacher',
+            'role' => 'admin',
         ]);
 
         User::create([
