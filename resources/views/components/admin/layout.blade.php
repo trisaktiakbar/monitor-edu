@@ -65,7 +65,7 @@
     <script src="/assets/admin/vendor/tinymce/tinymce.min.js"></script>
     <script src="/assets/admin/vendor/php-email-form/validate.js"></script>
     <script src="/assets/admin/vendor/dropzone/dropzone-min.js"></script>
-    <script src="/assets/admin/js/initialize-dropzone.js"></script>
+    <script src="/assets/admin/js/initialize-dropzone.js" type="module"></script>
 
     <script src="/assets/admin/js/main.js"></script>
 
