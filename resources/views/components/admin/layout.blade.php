@@ -55,8 +55,6 @@
     <x-admin.btn-to-top></x-admin.btn-to-top>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
-    <script src="/assets/admin/js/initialize-dropzone.js"></script>
 
     <script src="/assets/admin/vendor/apexcharts/apexcharts.min.js"></script>
     <script src="/assets/admin/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -66,6 +64,8 @@
     <script src="/assets/admin/vendor/simple-datatables/simple-datatables.js"></script>
     <script src="/assets/admin/vendor/tinymce/tinymce.min.js"></script>
     <script src="/assets/admin/vendor/php-email-form/validate.js"></script>
+    <script src="/assets/admin/vendor/dropzone/dropzone-min.js"></script>
+    <script src="/assets/admin/js/initialize-dropzone.js"></script>
 
     <script src="/assets/admin/js/main.js"></script>
 

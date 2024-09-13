@@ -73,6 +73,7 @@
     <script src="/assets/student/vendor/js/menu.js"></script>
 
     <script src="/assets/student/vendor/libs/apex-charts/apexcharts.js"></script>
+    <script src="/assets/student/vendor/libs/dropzone/dropzone-min.js"></script>
 
     <script src="/assets/student/js/main.js"></script>
 
