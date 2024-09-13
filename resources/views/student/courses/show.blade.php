@@ -87,7 +87,7 @@
                     <div class="card accordion-item">
                         <h2 class="accordion-header" id="headingCourseEntry{{ $course_entry->id }}">
                             <button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
-                                data-bs-target="#accordionCourseEntry{{ $course_entry-> }}" aria-expanded="false" aria-controls="accordionCourseEntry{{ $course_entry-> }}">
+                                data-bs-target="#accordionCourseEntry{{ $course_entry->id }}" aria-expanded="false" aria-controls="accordionCourseEntry{{ $course_entry-> }}">
                                 {{ $course_entry->title }}
                             </button>
                         </h2>
