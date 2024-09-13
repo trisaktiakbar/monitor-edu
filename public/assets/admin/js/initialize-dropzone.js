@@ -11,7 +11,6 @@ function initializeDropzone(selector, initCallback) {
         dictCancelUpload: `<button class="btn btn-danger btn-sm rounded-pill mt-1 w-100 cursor-pointer">Cancel Upload</button>`,
 
         init: function () {
-            // Menjalankan callback init jika diberikan
             if (typeof initCallback === "function") {
                 initCallback.call(this);
             }
