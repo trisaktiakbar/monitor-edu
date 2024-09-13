@@ -109,9 +109,9 @@
                                                     <div class="d-flex gap-2">
                                                         <div>
                                                             @if ($content_entry->enable_submission)
-                                                                <i class="bx bx-book h3 mb-0 text-primary"></i>
-                                                            @else
                                                                 <i class="bx bx-book-content h3 mb-0 text-primary"></i>
+                                                            @else
+                                                                <i class="bx bx-book h3 mb-0 text-primary"></i>
                                                             @endif
                                                         </div>
                                                         <div>
