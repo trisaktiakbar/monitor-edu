@@ -13,10 +13,8 @@ class CctvController extends Controller
     public function index()
     {
         $cctvs = Cctv::latest()->get();
-        $response = Http::get('http://127.0.0.1:8000/api/stream-url/');
-        $streamUrl = $response->json('stream_url');
 
-    return view('admin.cctv.index', compact('cctvs', 'streamUrl'));
+    return view('admin.cctv.index', compact('cctvs'));
     }
 
     public function store(Request $request)
