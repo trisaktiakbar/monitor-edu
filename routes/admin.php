@@ -17,6 +17,7 @@ Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
 
     Route::get('admin/cctv', [CctvController::class, 'index'])->name('admin.cctv');
     Route::post('admin/cctv/store', [CctvController::class, 'store']);
+    Route::get('/video-stream', [CctvController::class, 'showStream']);
 
     Route::get('admin/dashboard', [DashboardController::class, 'index']);
     Route::get('admin', [DashboardController::class, 'index']);

@@ -54,8 +54,10 @@
                     <div class="card cursor-pointer" data-bs-toggle="modal"
                         data-bs-target="#cctv-{{ $cctv->id }}Modal">
                         <div class="card-body p-3">
-                            <video src="https://youtu.be/Pp2p4WABjos?list=RDPp2p4WABjos"
-                                class="bg-dark rounded w-100"></video>
+                            <video class="bg-dark rounded w-100">
+                                <source src="{{ $streamUrl }}" type="video/mp4">
+                                    Browser Anda tidak mendukung tag video.
+                            </video>
                             <h4 class="card-title pb-0 pt-1 mb-0">{{ $cctv->name }}</h4>
                         </div>
                     </div>
@@ -168,8 +170,10 @@
                     </div>
                     <div class="modal-body">
                         <div class="d-flex h-100 w-100 justify-content-center">
-                            <video src="https://youtu.be/Pp2p4WABjos?list=RDPp2p4WABjos"
-                                class="bg-dark rounded"></video>
+                            <video class="bg-dark rounded w-100">
+                                <source src="{{ $streamUrl }}" type="video/mp4">
+                                    Browser Anda tidak mendukung tag video.
+                            </video>
                         </div>
                     </div>
                     <div class="modal-footer">
