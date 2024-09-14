@@ -24,7 +24,7 @@ class Sidebar extends Component
      */
     public function render(): View|Closure|string
     {
-        $courses = Course::where('id', Auth::user()->student_class_id)->get();
+        $courses = Course::where('student_class_id', Auth::user()->student_class_id)->get();
         return view('components.student.sidebar', compact('courses'));
     }
 }

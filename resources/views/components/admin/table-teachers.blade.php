@@ -14,18 +14,29 @@
             @forelse ($teachers as $teacher)
                 <tr class="text-nowrap">
                     <td style="vertical-align: middle">
+                        <a href="/admin/teachers/show/{{ $teacher->username }}">
 
-                        @if ($teacher->gender === 'male')
-                            <img style="width:40px; height:40px" src="/assets/admin/img/icons/avatar-male.svg"
-                                alt="">
-                        @else
-                            <img style="width:40px; height:40px" src="/assets/admin/img/icons/avatar-female.svg"
-                                alt="">
-                        @endif
-
+                            @if ($teacher->photo)
+                                <img style="width:40px; height:40px; object-position: center top"
+                                    src="{{ @asset(env('STORAGE_PATH') . '/profile/photo/' . $teacher->photo) }}"
+                                    class="rounded-circle object-cover">
+                            @elseif ($teacher->gender === 'male')
+                                <img style="width:40px; height:40px" src="/assets/admin/img/icons/avatar-male.svg">
+                            @else
+                                <img style="width:40px; height:40px" src="/assets/admin/img/icons/avatar-female.svg">
+                            @endif
+                        </a>
                     </td>
-                    <td style="vertical-align: middle">{{ $teacher->first_name . ' ' . $teacher->last_name }}</td>
-                    <td style="vertical-align: middle">{{ $teacher->username }}</td>
+                    <td style="vertical-align: middle">
+                        <a class="text-dark" href="/admin/teachers/show/{{ $teacher->username }}">
+                            {{ $teacher->first_name . ' ' . $teacher->last_name }}
+                        </a>
+                    </td>
+                    <td style="vertical-align: middle">
+                        <a class="text-dark" href="/admin/teachers/show/{{ $teacher->username }}">
+                            {{ $teacher->username }}
+                        </a>
+                    </td>
                     <td style="vertical-align: middle">{{ $teacher->email }}</td>
                     <td style="vertical-align: middle">{{ $teacher->last_seen }}</td>
                     <td style="vertical-align: middle">

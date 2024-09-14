@@ -23,9 +23,14 @@ class ProfileController extends Controller
 
         $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
-            'last_name' => ['max:255'],
+            'last_name' => ['nullable', 'string', 'max:255'],
             'gender' => ['required', 'string'],
-            'email' => ['string', 'email', 'max:255'],
+            'email' => ['nullable', 'string', 'email', 'max:255'],
+            'phone_number' => ['nullable', 'numeric', 'digits_between:8,15'],
+            'birth_place' => ['nullable', 'string'],
+            'nis' => ['nullable', 'numeric'],
+            'address' => ['nullable', 'string'],
+            'username' => ['required', 'string'],
         ]);
 
         if ($profile->username != Str::lower($request->username)) {
@@ -40,11 +45,19 @@ class ProfileController extends Controller
             $photo->storeAs('public/profile/photo', $photo->hashName());
             $photo = $photo->hashName();
 
-            $old_photo_path = 'public/course/cover-image/' . $profile->photo;
+            $old_photo_path = 'public/profile/photo/' . $profile->photo;
 
             if (Storage::exists($old_photo_path)) {
                 Storage::delete($old_photo_path);
             }
+        } else if ($request->reset) {
+            $old_photo_path = 'public/profile/photo/' . $profile->photo;
+
+            if (Storage::exists($old_photo_path)) {
+                Storage::delete($old_photo_path);
+            }
+
+            $photo = null;
         } else {
             $photo = $profile->photo;
         }
@@ -52,12 +65,17 @@ class ProfileController extends Controller
         $profile->update([
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
+            'birth_place' => $request->birth_place,
+            'birth_date' => $request->birth_date,
             'gender' => $request->gender,
+            'address' => $request->address,
             'email' => Str::lower($request->email),
+            'phone_number' => $request->phone_number,
             'username' => Str::lower($request->username),
+            'nis' => Str::lower($request->nis),
             'photo' => $photo,
         ]);
 
-        return redirect()->route('admin.profile')->with(['success' => true]);
+        return redirect()->back()->with(['success' => true]);
     }
 }

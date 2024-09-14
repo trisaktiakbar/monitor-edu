@@ -71,7 +71,8 @@ class StudentController extends Controller
             'gender' => ['required', 'string'],
             'username' => ['required', 'string', 'max:255', 'unique:' . User::class],
             'email' => ['max:255'],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'password' => ['required', 'min:8',  Rules\Password::defaults()],
+            'password_confirmation' => ['required', 'same:password'],
         ]);
 
         $student_class = StudentClass::where('slug', $request->student_class)->firstOrFail();
@@ -97,5 +98,12 @@ class StudentController extends Controller
         $student = User::where('username', $request->route('student_username'));
         $student->delete();
         return redirect()->route('admin.students');
+    }
+
+    public function show(Request $req): View
+    {
+        $student = User::where('role', 'student')->where('username', $req->route('student_username'))
+            ->firstOrFail();
+        return view('admin.students.show', compact('student'));
     }
 }

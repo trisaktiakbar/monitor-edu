@@ -15,20 +15,30 @@
         @forelse ($students as $student)
             <tr>
                 <td style="vertical-align: middle">
+                    <a class="text-dark" href="/admin/students/show/{{ $student->username }}">
 
-                    @if ($student->gender === 'male')
-                        <img style="width:40px; height:40px" src="/assets/admin/img/icons/avatar-male.svg" alt="">
-                    @else
-                        <img style="width:40px; height:40px" src="/assets/admin/img/icons/avatar-female.svg"
-                            alt="">
-                    @endif
-
+                        @if ($student->photo)
+                            <img style="width:40px; height:40px; object-position: center top"
+                                src="{{ @asset(env('STORAGE_PATH') . '/profile/photo/' . $student->photo) }}"
+                                class="rounded-circle object-cover">
+                        @elseif ($student->gender === 'male')
+                            <img style="width:40px; height:40px" src="/assets/admin/img/icons/avatar-male.svg">
+                        @else
+                            <img style="width:40px; height:40px" src="/assets/admin/img/icons/avatar-female.svg">
+                        @endif
+                    </a>
                 </td>
                 <td style="vertical-align: middle">
-                    {{ $student->first_name . ' ' . $student->last_name }}
+                    <a class="text-dark" href="/admin/students/show/{{ $student->username }}">
+                        {{ $student->first_name . ' ' . $student->last_name }}
+                    </a>
                 </td>
                 <td style="vertical-align: middle">{{ $student->studentClass->class_name }}</td>
-                <td style="vertical-align: middle">{{ $student->username }}</td>
+                <td style="vertical-align: middle">
+                    <a class="text-dark" href="/admin/students/show/{{ $student->username }}">
+                        {{ $student->username }}
+                    </a>
+                </td>
                 <td style="vertical-align: middle">{{ $student->last_seen }}</td>
                 <td style="vertical-align: middle">
                     <a href="/admin/students/edit/{{ $student->username }}"

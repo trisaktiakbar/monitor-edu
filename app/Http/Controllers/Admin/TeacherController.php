@@ -33,7 +33,8 @@ class TeacherController extends Controller
             'gender' => ['required', 'string'],
             'username' => ['required', 'string', 'max:255', 'unique:' . User::class],
             'email' => ['string', 'email', 'max:255'],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'password' => ['required', 'min:8',  Rules\Password::defaults()],
+            'password_confirmation' => ['required', 'same:password'],
         ]);
 
         $user = User::create([
@@ -42,7 +43,8 @@ class TeacherController extends Controller
             'gender' => $request->gender,
             'username' => Str::lower($request->username),
             'email' => Str::lower($request->email),
-            'password' => Hash::make($request->password),
+            'password' => ['required', 'min:8',  Rules\Password::defaults()],
+            'password_confirmation' => ['required', 'same:password'],
             'role' => 'teacher',
         ]);
 
@@ -90,5 +92,12 @@ class TeacherController extends Controller
         $teacher = User::where('username', $request->route('teacher_username'));
         $teacher->delete();
         return redirect()->route('admin.teachers');
+    }
+
+    public function show(Request $req): View
+    {
+        $teacher = User::where('role', 'teacher')->where('username', $req->route('teacher_username'))
+            ->firstOrFail();
+        return view('admin.teachers.show', compact('teacher'));
     }
 }

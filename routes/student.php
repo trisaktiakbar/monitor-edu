@@ -21,7 +21,10 @@ Route::middleware(['auth', 'student', 'updateLastSeen'])->group(function () {
     Route::get('student/courses/{course_slug}/{course_entry_slug}/show/{content_entry_slug}', [ContentEntryController::class, 'show'])->name('student.courses.course-entry.content-entry.show');
 
     Route::get('student/profile', [ProfileController::class, 'index']);
+    Route::put('student/profile/update', [ProfileController::class, 'update']);
+
     Route::get('student/change-password', [ChangePasswordController::class, 'index']);
+    Route::put('student/change-password/update', [ChangePasswordController::class, 'update']);
 
     Route::get('/student/courses/{course_slug}/{course_entry_slug}/{content_entry_slug}/add-submission', [StudentSubmissionController::class, 'index']);
     Route::get('/student/courses/{course_slug}/{course_entry_slug}/{content_entry_slug}/edit-submission', [StudentSubmissionController::class, 'edit']);

@@ -11,7 +11,7 @@ use App\Http\Controllers\Admin\CourseEntryController;
 use App\Http\Controllers\Admin\ContentEntryController;
 use App\Http\Controllers\Admin\StudentClassController;
 use App\Http\Controllers\Admin\ContentEntryFileController;
-use App\Http\Controllers\Admin\RegisteredStudentController;
+use App\Http\Controllers\Admin\ChangePasswordController;
 
 Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
 
@@ -52,6 +52,7 @@ Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
 
     Route::get('admin/students', [StudentController::class, 'index'])->name('admin.students');
     Route::get('admin/students/new-student', [StudentController::class, 'create']);
+    Route::get('admin/students/show/{student_username}', [StudentController::class, 'show']);
     Route::get('admin/students/edit/{student_username}', [StudentController::class, 'edit']);
     Route::put('admin/students/update/{student_username}', [StudentController::class, 'update']);
     Route::delete('admin/students/delete/{student_username}', [StudentController::class, 'destroy']);
@@ -59,6 +60,7 @@ Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
 
     Route::get('admin/teachers', [TeacherController::class, 'index'])->name('admin.teachers');
     Route::get('admin/teachers/new-teacher', [TeacherController::class, 'create']);
+    Route::get('admin/teachers/show/{teacher_username}', [TeacherController::class, 'show']);
     Route::get('admin/teachers/edit/{teacher_username}', [TeacherController::class, 'edit']);
     Route::put('admin/teachers/update/{teacher_username}', [TeacherController::class, 'update']);
     Route::delete('admin/teachers/delete/{teacher_username}', [TeacherController::class, 'destroy']);
@@ -66,4 +68,7 @@ Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
 
     Route::get('admin/profile', [ProfileController::class, 'index'])->name('admin.profile');
     Route::put('admin/profile/update', [ProfileController::class, 'update']);
+
+    Route::get('admin/change-password', [ChangePasswordController::class, 'index']);
+    Route::put('admin/change-password/update', [ChangePasswordController::class, 'update']);
 });

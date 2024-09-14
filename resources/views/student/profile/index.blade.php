@@ -11,13 +11,20 @@
 
                 <div class="card-body">
                     <div class="d-flex align-items-start align-items-sm-center gap-4">
-                        @if (Auth::user()->gender == 'male')
-                            <img src="/assets/student/img/avatars/avatar-male.svg" alt="user-avatar"
-                                class="d-block rounded" height="100" width="100" id="uploadedAvatar" />
+                        @if (Auth::user()->photo)
+                            <img src="{{ asset(env('STORAGE_PATH') . '/profile/photo/' . Auth::user()->photo) }}"
+                                alt="user-avatar" class="d-block rounded object-cover" height="100" width="100"
+                                id="imgPreview" />
                         @else
-                            <img src="/assets/student/img/avatars/avatar-female.svg" alt="user-avatar"
-                                class="d-block rounded" height="100" width="100" id="uploadedAvatar" />
+                            @if (Auth::user()->gender == 'male')
+                                <img src="/assets/student/img/avatars/avatar-male.svg" alt="user-avatar"
+                                    class="d-block object-cover" height="100" width="100" id="imgPreview" />
+                            @else
+                                <img src="/assets/student/img/avatars/avatar-female.svg" alt="user-avatar"
+                                    class="d-block object-cover" height="100" width="100" id="imgPreview" />
+                            @endif
                         @endif
+
 
 
                         <div class="button-wrapper">
@@ -26,7 +33,8 @@
                                 <i class="bx bx-upload d-block d-sm-none"></i>
 
                             </label>
-                            <button type="button" class="btn btn-outline-secondary account-image-reset mb-4">
+                            <button type="button" id="btn-reset"
+                                class="btn btn-outline-secondary account-image-reset mb-4">
                                 <i class="bx bx-reset d-block d-sm-none"></i>
                                 <span class="d-none d-sm-block">Reset</span>
                             </button>
@@ -37,10 +45,14 @@
                 </div>
                 <hr class="my-0" />
                 <div class="card-body">
-                    <form action="" method="POST">
+                    <form action="/student/profile/update" method="POST" enctype="multipart/form-data">
                         @csrf
-                        <input type="file" id="photo" name="photo" class="account-file-input" hidden
-                            accept="image/png, image/jpeg" />
+                        @method('PUT')
+
+                        <input type="file" id="photo" name="photo" onchange="loadImage(event)"
+                            class="account-file-input" accept="image/png, image/jpeg" hidden />
+
+                        <input type="checkbox" id="reset" name="reset" hidden>
 
                         <div class="row">
                             <div class="mb-3 col-md-6">
@@ -135,12 +147,16 @@
 
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="phone_number">Phone Number</label>
-                                <div class="input-group input-group-merge">
-                                    <input type="phone" id="phone_number" name="phone_number"
-                                        class="form-control @error('phone_number') is-invalid @enderror"
-                                        placeholder="Phone Number"
-                                        value="{{ old('phone_number', $profile->phone_number) }}" />
-                                </div>
+                                <input type="phone" id="phone_number" name="phone_number"
+                                    class="form-control @error('phone_number') is-invalid @enderror"
+                                    placeholder="Phone Number"
+                                    value="{{ old('phone_number', $profile->phone_number) }}" />
+
+                                @error('phone_number')
+                                    <div class="form-text text-danger text-start">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
 
                             <div class="mb-3 col-md-6">
@@ -182,6 +198,19 @@
         </div>
     </div>
 
-
-
 </x-student.layout>
+
+<script>
+    $('#photo').on('change', () => {
+        $('#reset').prop('checked', false);
+    })
+    $('#btn-reset').on('click', function() {
+        $('#photo').val('');
+        $('#reset').prop('checked', true);
+        @if (Auth::user()->gender === 'male')
+            $('#imgPreview').attr('src', '/assets/student/img/avatars/avatar-male.svg');
+        @else
+            $('#imgPreview').attr('src', '/assets/student/img/avatars/avatar-female.svg');
+        @endif
+    })
+</script>

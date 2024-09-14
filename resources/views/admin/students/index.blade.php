@@ -82,7 +82,7 @@
                                     class="bi bi-plus-lg"></i>&ensp;Add New Student</a>
 
 
-                            <x-admin.table-students :students="$student_class->student"></x-admin.table-students>
+                            <x-admin.table-students :students="$student_class->student->sortBy('first_name')"></x-admin.table-students>
 
                         </div>
 

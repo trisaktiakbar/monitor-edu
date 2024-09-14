@@ -9,9 +9,11 @@ use Illuminate\Support\Arr;
 use App\Models\ContentEntry;
 use App\Models\StudentClass;
 use Illuminate\Http\Request;
+use App\Models\RecentActivity;
 use App\Models\ContentEntryFile;
 use App\Models\LatestStudentAccess;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 
@@ -166,6 +168,12 @@ class ContentEntryController extends Controller
                 ]);
             }
         }
+
+        RecentActivity::create([
+            'updated_by_id' => Auth::user()->id,
+            'action' => 'insert',
+            'content_entry_id' => $content_entry->id
+        ]);
 
         return response()->json(['success' =>  $files]);
     }

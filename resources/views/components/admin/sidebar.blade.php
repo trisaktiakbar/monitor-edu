@@ -67,7 +67,7 @@
             </a>
         </li>
 
-        <li class="nav-heading">Accounts</li>
+        <li class="nav-heading">Settings</li>
 
         <li class="nav-item">
             <a class="nav-link collapsed" href="/admin/profile">

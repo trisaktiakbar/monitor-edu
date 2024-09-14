@@ -62,19 +62,19 @@
                         <div class="dropdown-divider"></div>
                     </li>
                     <li>
-                        <a class="dropdown-item" href="#">
+                        <a class="dropdown-item" href="/student/courses">
                             <i class="bx bx-layout me-2"></i>
                             <span class="align-middle">My Class</span>
                         </a>
                     </li>
                     <li>
-                        <a class="dropdown-item" href="#">
+                        <a class="dropdown-item" href="/student/profile">
                             <i class="bx bx-user me-2"></i>
                             <span class="align-middle">My Profile</span>
                         </a>
                     </li>
                     <li>
-                        <a class="dropdown-item" href="#">
+                        <a class="dropdown-item" href="/student/change-password">
                             <i class="bx bx-lock-open-alt me-2"></i>
                             <span class="align-middle">Change Password</span>
                         </a>
