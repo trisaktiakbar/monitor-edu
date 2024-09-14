@@ -4,10 +4,10 @@
             <div class="row justify-content-center align-items-center">
                 <div class="col-lg-8 text-center">
                     <div class="main_title">
-                        <h2 class="mt-5 pt-5 mt-lg-0 pt-xl-0 text-purple">Contact Us </h2>
+                        <h2 class="mt-5 pt-5 mt-lg-0 pt-xl-0 text-purple font-weight-normal">Kontak Kami</h2>
                         <p>
-                            Is give may shall likeness made yielding spirit a itself togeth created
-                            after sea <br> is in beast beginning signs open god you're gathering ithe
+                            Jika Anda memiliki pertanyaan, masukan, atau membutuhkan bantuan terkait layanan e-learning
+                            kami, silahkan menghubungi kami melalui form berikut ini.
                         </p>
                     </div>
                 </div>
@@ -17,18 +17,18 @@
                     <div class="contact_info">
                         <div class="info_item">
                             <i class="lnr lnr-home"></i>
-                            <h6>California, United States</h6>
-                            <p>Santa monica bullevard</p>
+                            <h6>UNM Makassar</h6>
+                            <p>Makassar</p>
                         </div>
                         <div class="info_item">
                             <i class="lnr lnr-phone-handset"></i>
-                            <h6><a href="#">00 (440) 9865 562</a></h6>
-                            <p>Mon to Fri 9am to 6 pm</p>
+                            <h6><a href="#">085251706721</a></h6>
+                            <p>Trisakti Akbar</p>
                         </div>
                         <div class="info_item">
                             <i class="lnr lnr-envelope"></i>
-                            <h6><a href="#">support@colorlib.com</a></h6>
-                            <p>Send us your query anytime!</p>
+                            <h6><a href="#">monitoredu@gmail.com</a></h6>
+                            <p>Send us your email anytime!</p>
                         </div>
                     </div>
                 </div>

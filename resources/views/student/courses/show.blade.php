@@ -85,13 +85,15 @@
 
                 @foreach ($course->courseEntry as $course_entry)
                     <div class="card accordion-item">
-                        <h2 class="accordion-header" id="headingTwo">
+                        <h2 class="accordion-header" id="headingCourseEntry{{ $course_entry->id }}">
                             <button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
-                                data-bs-target="#accordionTwo" aria-expanded="false" aria-controls="accordionTwo">
+                                data-bs-target="#accordionCourseEntry{{ $course_entry->id }}" aria-expanded="false"
+                                aria-controls="accordionCourseEntry{{ $course_entry->id }}">
                                 {{ $course_entry->title }}
                             </button>
                         </h2>
-                        <div id="accordionTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                        <div id="accordionCourseEntry{{ $course_entry->id }}" class="accordion-collapse collapse"
+                            aria-labelledby="headingCourseEntry{{ $course_entry->id }}"
                             data-bs-parent="#accordionExample">
                             <div class="accordion-body">
 
@@ -106,9 +108,15 @@
                                                 <div class="d-flex my-2 gap-2 justify-content-between">
                                                     <div class="d-flex gap-2">
                                                         <div>
-                                                            <i class="bx bx-file h3 mb-0 text-primary"></i>
+                                                            @if ($content_entry->enable_submission)
+                                                                <i class="bx bx-book-content h3 mb-0 text-primary"></i>
+                                                            @else
+                                                                <i class="bx bx-book h3 mb-0 text-primary"></i>
+                                                            @endif
                                                         </div>
-                                                        <div>{{ $content_entry->title }}</div>
+                                                        <div>
+                                                            <div>{{ $content_entry->title }}</div>
+                                                        </div>
                                                     </div>
                                                     <div class="form-check d-flex justify-content-center">
                                                         <input class="form-check-input" type="checkbox"
@@ -117,7 +125,12 @@
                                                 </div>
                                             </a>
                                         @empty
+                                            <p class="text-center text-light mb-4">
+                                                <small>There is no content in this entry</small>
+                                            </p>
                                         @endforelse
+
+
                                     </div>
                                 </div>
 

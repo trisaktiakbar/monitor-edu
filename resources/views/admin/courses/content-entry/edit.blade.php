@@ -127,7 +127,8 @@
                                             method="post" id="upload-form">
                                             @csrf
                                             <input type="hidden" name="uploaded_files" id="uploaded_files">
-                                            <button type="submit" class="btn btn-primary">Upload</button>
+                                            <button type="submit" id="btn-upload"
+                                                class="btn btn-primary">Upload</button>
                                         </form>
                                     </div>
                                 </div>
@@ -344,65 +345,53 @@
     let uploadedFiles = [];
     let deletedFiles = [];
 
-    new Dropzone("#file-upload", {
-        // maxFilesize: 5,
-        dictDefaultMessage: `
-            <div class="text-primary">
-                <h3><i class="bi bi-plus-square"></i></h3>
-                <p class="mb-0">Drop your files here or click to upload</p>
-            </div>
-        `,
-        addRemoveLinks: true,
-        dictRemoveFile: `<button class="btn btn-danger btn-sm rounded-pill mt-1 w-100">Remove</button>`,
-        dictCancelUpload: `<button class="btn btn-danger btn-sm rounded-pill mt-1 w-100">Cancel Upload</button>`,
+    initializeDropzone("#file-upload", function() {
+        let dropzoneMessage = document.getElementById('dropzone-message'); // Referensi elemen pesan
 
-        init: function() {
-            let dropzoneMessage = document.getElementById('dropzone-message'); // Referensi elemen pesan
+        this.on("addedfile", function() {
+            dropzoneMessage.style.display = "block";
+            $("#btn-submit").prop('disabled', true);
+            $("#btn-upload").prop('disabled', true);
+        });
 
-            this.on("addedfile", function() {
-                dropzoneMessage.style.display = "block";
-                $("#btn-submit").prop('disabled', true);
+        this.on("removedfile", function() {
+            if (this.files.length === 0) { // Tampilkan pesan jika tidak ada file
+                dropzoneMessage.style.display = "none";
+            }
+        });
+
+        this.on("success", function(file, response) {
+            file.upload.filename = response.filename;
+            uploadedFiles.push({
+                "filename": response.filename,
+                "file_display_name": response.file_display_name,
             });
+            $("#btn-submit").prop('disabled', false);
+            $("#btn-upload").prop('disabled', false);
+        });
 
-            this.on("removedfile", function() {
-                if (this.files.length === 0) { // Tampilkan pesan jika tidak ada file
-                    dropzoneMessage.style.display = "none";
+        this.on("removedfile", function(file) {
+            $.ajax({
+                type: 'POST',
+                url: '/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/remove-file',
+                data: {
+                    filename: file.upload.filename
+                },
+                success: function(data) {
+                    console.log("File dihapus: " + data.message);
+                    uploadedFiles = uploadedFiles.filter(f => f !== file.upload
+                        .filename);
+                },
+                error: function(e) {
+                    console.log("Gagal menghapus file: " + e.responseJSON.message);
                 }
             });
-
-            this.on("success", function(file, response) {
-                file.upload.filename = response.filename;
-                uploadedFiles.push({
-                    "filename": response.filename,
-                    "file_display_name": response.file_display_name,
-                });
-                $("#btn-submit").prop('disabled', false);
-            });
-
-            this.on("removedfile", function(file) {
-                $.ajax({
-                    type: 'POST',
-                    url: '/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/remove-file',
-                    data: {
-                        filename: file.upload.filename
-                    },
-                    success: function(data) {
-                        console.log("File dihapus: " + data.message);
-                        uploadedFiles = uploadedFiles.filter(f => f !== file.upload
-                            .filename);
-                    },
-                    error: function(e) {
-                        console.log("Gagal menghapus file: " + e.responseJSON.message);
-                    }
-                });
-            });
-        }
+        });
     });
 
     $('#btn-submit').on("click", function(e) {
         $('#form').submit();
     });
-
 
     $('#upload-form').on('submit', function(e) {
         $('#uploaded_files').val(JSON.stringify(uploadedFiles));

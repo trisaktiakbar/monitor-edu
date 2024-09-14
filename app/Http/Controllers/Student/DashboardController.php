@@ -11,7 +11,20 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $courses = Course::where('id', Auth::user()->student_class_id)->get();
-        return view('student.dashboard.index', compact('courses'));
+        $courses = Course::where('student_class_id', Auth::user()->student_class_id)->get();
+
+        $num_tasks = 0;
+
+        foreach ($courses as $course) {
+            foreach ($course->courseEntry as $courseEntry) {
+                foreach ($courseEntry->contentEntry as $contentEntry) {
+                    if ($contentEntry->enable_submission) {
+                        $num_tasks++;
+                    }
+                }
+            }
+        }
+
+        return view('student.dashboard.index', compact('courses', 'num_tasks'));
     }
 }

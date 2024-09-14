@@ -8,14 +8,12 @@
 
             <div class=" col-lg-5">
                 <div>
-                    <h1 class="mb-4">let’s Introduce about myself</h1>
+                    <h1 class="mb-4">Pembelajaran Online Melalui E-Learning</h1>
                     <p class="lead">
-                        Whose given. Were gathered. There first subdue greater. Bearing you Whales heaven
-                        midst their.
+                        Dengan e-learning, siswa dapat belajar kapan saja dan di mana saja.
                     </p>
                     <p class="lead mb-4">
-                        Is give may shall likeness made yielding spirit a itself together created after sea
-                        is in beast beginning signs open.
+                        Platform e-learning dirancang untuk mendukung pembelajaran yang lebih personal dan adaptif
                     </p>
                 </div>
             </div>
@@ -29,14 +27,13 @@
 
             <div class="offset-lg-1 col-lg-5">
                 <div>
-                    <h1 class="mb-4">let’s Introduce about myself</h1>
+                    <h1 class="mb-4">Identifikasi Keaktifan Siswa dengan AI</h1>
                     <p class="lead">
-                        Whose given. Were gathered. There first subdue greater. Bearing you Whales heaven
-                        midst their.
+                        Pantau keaktifan siswa melalui kamera CCTV yang telah terintegrasi dengan Artificial
+                        Intelligence (AI)
                     </p>
                     <p class="lead mb-4">
-                        Is give may shall likeness made yielding spirit a itself together created after sea
-                        is in beast beginning signs open.
+                        Berbagai teknologi terkini seperti face recognition telah terintegrasi pada sistem ini.
                     </p>
                 </div>
             </div>
@@ -50,14 +47,14 @@
 
             <div class="col-lg-5">
                 <div>
-                    <h1 class="mb-4">let’s Introduce about myself</h1>
+                    <h1 class="mb-4">Kemudahan Akses Materi Pembelajaran</h1>
                     <p class="lead">
-                        Whose given. Were gathered. There first subdue greater. Bearing you Whales heaven
-                        midst their.
+                        Platform kami menyediakan berbagai materi pembelajaran yang interaktif dan mudah dipahami,
+                        berupa teks, video, forum diskusi, dan tugas.
                     </p>
                     <p class="lead mb-4">
-                        Is give may shall likeness made yielding spirit a itself together created after sea
-                        is in beast beginning signs open.
+                        Dengan begitu, interaksi antara guru dan siswa dapat berlangsung tanpa hambatan tempat dan
+                        waktu.
                     </p>
                 </div>
             </div>

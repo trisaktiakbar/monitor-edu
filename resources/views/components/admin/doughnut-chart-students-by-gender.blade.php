@@ -1,6 +1,6 @@
 @props(['data'])
 
-<div id="studentChartByGender" style="min-height: 400px;" class="echart"></div>
+<div id="studentChartByGender" style="min-height: 300px;" class="echart"></div>
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {

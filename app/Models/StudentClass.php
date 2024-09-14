@@ -29,6 +29,11 @@ class StudentClass extends Model
         return $this->hasMany(User::class, 'student_class_id');
     }
 
+    public function studentSubmission(): HasMany
+    {
+        return $this->hasMany(StudentSubmission::class, 'student_class_id');
+    }
+
     public function recentActivity(): HasMany
     {
         return $this->hasMany(RecentActivity::class, 'student_class_id');

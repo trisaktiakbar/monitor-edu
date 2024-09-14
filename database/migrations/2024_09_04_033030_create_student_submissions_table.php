@@ -13,10 +13,18 @@ return new class extends Migration
     {
         Schema::create('student_submissions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('student_id')->constrained(
+                table: 'users',
+                indexName: 'student_submissions_student_id'
+            )->onUpdate('cascade')->onDelete('cascade');
+            $table->foreignId('content_entry_id')->constrained(
+                table: 'content_entries',
+                indexName: 'student_submissions_content_entry_id'
+            )->onUpdate('cascade')->onDelete('cascade');
             $table->string('submission_status')->nullable();
             $table->integer('score')->nullable();
             $table->timestamp('submission_time')->nullable();
-            $table->timestamp('deadline')->nullable();
+            $table->text('submission_description')->nullable();
             $table->timestamp('last_updated')->nullable();
             $table->timestamps();
         });

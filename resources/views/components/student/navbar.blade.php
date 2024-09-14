@@ -19,15 +19,20 @@
 
         <ul class="navbar-nav flex-row align-items-center ms-auto">
             <li class="nav-item lh-1 me-3">
-                <a class="github-button" href="https://github.com/themeselection/sneat-html-admin-template-free"
-                    data-icon="octicon-star" data-size="large" data-show-count="true"
-                    aria-label="Star themeselection/sneat-html-admin-template-free on GitHub">Star</a>
+                <a class="btn btn-outline-primary  btn-sm" href="#" data-icon="octicon-star" data-size="large"
+                    data-show-count="true"><i class="bx bx-star"></i>&nbsp;Starred Course</a>
             </li>
 
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar avatar-online">
-                        <img src="/assets/student/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                        @if (Auth::user()->gender == 'male')
+                            <img src="/assets/student/img/avatars/avatar-male.svg" alt
+                                class="w-px-40 h-auto rounded-circle" />
+                        @else
+                            <img src="/assets/student/img/avatars/avatar-female.svg" alt
+                                class="w-px-40 h-auto rounded-circle" />
+                        @endif
                     </div>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
@@ -36,8 +41,13 @@
                             <div class="d-flex">
                                 <div class="flex-shrink-0 me-3">
                                     <div class="avatar avatar-online">
-                                        <img src="/assets/student/img/avatars/1.png" alt
-                                            class="w-px-40 h-auto rounded-circle" />
+                                        @if (Auth::user()->gender == 'male')
+                                            <img src="/assets/student/img/avatars/avatar-male.svg" alt
+                                                class="w-px-40 h-auto rounded-circle" />
+                                        @else
+                                            <img src="/assets/student/img/avatars/avatar-female.svg" alt
+                                                class="w-px-40 h-auto rounded-circle" />
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="flex-grow-1">
@@ -53,7 +63,7 @@
                     </li>
                     <li>
                         <a class="dropdown-item" href="#">
-                            <i class="bx bx-user me-2"></i>
+                            <i class="bx bx-layout me-2"></i>
                             <span class="align-middle">My Class</span>
                         </a>
                     </li>
