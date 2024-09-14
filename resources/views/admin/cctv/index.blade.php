@@ -54,10 +54,9 @@
                     <div class="card cursor-pointer" data-bs-toggle="modal"
                         data-bs-target="#cctv-{{ $cctv->id }}Modal">
                         <div class="card-body p-3">
-                            <video class="bg-dark rounded w-100">
-                                <source src="http://127.0.0.1:8000//api/video-stream/" type="video/mp4">
-                                    Browser Anda tidak mendukung tag video.
-                            </video>
+                            <iframe class="bg-dark rounded w-100" src="http://127.0.0.1:8000/api/video-stream/" frameborder="0" allowfullscreen>
+                                Browser Anda tidak mendukung tag iframe.
+                            </iframe>
                             <h4 class="card-title pb-0 pt-1 mb-0">{{ $cctv->name }}</h4>
                         </div>
                     </div>
@@ -170,10 +169,9 @@
                     </div>
                     <div class="modal-body">
                         <div class="d-flex h-100 w-100 justify-content-center">
-                            <video class="bg-dark rounded w-100">
-                                <source src="http://127.0.0.1:8000//api/video-stream/" type="video/mp4">
-                                    Browser Anda tidak mendukung tag video.
-                            </video>
+                            <iframe class="bg-dark rounded w-100" src="http://127.0.0.1:8000/api/video-stream/" frameborder="0" allowfullscreen>
+                                Browser Anda tidak mendukung tag iframe.
+                            </iframe>
                         </div>
                     </div>
                     <div class="modal-footer">
