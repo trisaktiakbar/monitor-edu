@@ -13,18 +13,10 @@ class CctvController extends Controller
     public function index()
     {
         $cctvs = Cctv::latest()->get();
-        $client = new Client();
-        $response = $client->get('http://127.0.0.1:8000//api/video-stream/', [
-            'stream' => true,
-            'headers' => [
-                'Accept' => 'multipart/x-mixed-replace; boundary=frame',
-            ],
-        ]);
+        $response = Http::get('http://127.0.0.1:8000/api/stream-url/');
+        $streamUrl = $response->json('stream_url');
 
-        return response($response->getBody(), 200)
-            ->header('Content-Type', 'multipart/x-mixed-replace; boundary=frame');
-
-    return view('admin.cctv.index', compact('cctvs'));
+    return view('admin.cctv.index', compact('cctvs', 'streamUrl'));
     }
 
     public function store(Request $request)

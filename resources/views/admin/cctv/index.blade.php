@@ -55,7 +55,7 @@
                         data-bs-target="#cctv-{{ $cctv->id }}Modal">
                         <div class="card-body p-3">
                             <video class="bg-dark rounded w-100">
-                                <source src="{{ $streamUrl }}" type="video/mp4">
+                                <source src="{{ url('/video-stream') }}" type="video/mp4">
                                     Browser Anda tidak mendukung tag video.
                             </video>
                             <h4 class="card-title pb-0 pt-1 mb-0">{{ $cctv->name }}</h4>
@@ -171,7 +171,7 @@
                     <div class="modal-body">
                         <div class="d-flex h-100 w-100 justify-content-center">
                             <video class="bg-dark rounded w-100">
-                                <source src="{{ $streamUrl }}" type="video/mp4">
+                                <source src="{{ url('/video-stream') }}" type="video/mp4">
                                     Browser Anda tidak mendukung tag video.
                             </video>
                         </div>
