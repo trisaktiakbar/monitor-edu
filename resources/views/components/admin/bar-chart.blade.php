@@ -1,4 +1,4 @@
-@props(['labels' => [], 'data' => [], 'id' => $id])
+@props(['labels', 'data', 'id'])
 
 <canvas id="{{ $id }}" style="max-height: 400px;"></canvas>
 <script>

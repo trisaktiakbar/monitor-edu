@@ -20,60 +20,17 @@
 
                         <h5 class="card-title">Modules & Tasks <span>| By Course</span></h5>
 
-                        <!-- Column Chart -->
-                        <div id="modulesTaskChart"></div>
-
-                        <script>
-                            document.addEventListener("DOMContentLoaded", () => {
-                                new ApexCharts(document.querySelector("#modulesTaskChart"), {
-                                    series: [{
-                                        name: 'Modules',
-                                        data: [44, 55, 57]
-                                    }, {
-                                        name: 'Tasks',
-                                        data: [76, 85, 101]
-                                    }],
-                                    chart: {
-                                        type: 'bar',
-                                        height: 250,
-                                        toolbar: {
-                                            show: true,
-                                            tools: {
-                                                download: false,
-                                            }
-                                        }
-                                    },
-                                    plotOptions: {
-                                        bar: {
-                                            horizontal: false,
-                                            columnWidth: '55%',
-                                            endingShape: 'rounded'
-                                        },
-                                    },
-                                    dataLabels: {
-                                        enabled: false
-                                    },
-                                    stroke: {
-                                        show: true,
-                                        width: 2,
-                                        colors: ['transparent']
-                                    },
-                                    xaxis: {
-                                        categories: ['Pemrograman Mobile', 'Pemrograman Web', 'Analisis Data'],
-                                    },
-                                    fill: {
-                                        opacity: 1
-                                    },
-                                    tooltip: {
-                                        y: {
-                                            formatter: function(val) {
-                                                return val
-                                            }
-                                        }
-                                    }
-                                }).render();
-                            });
-                        </script>
+                        <x-admin.column-chart :id="'modulesTasksChart'" :data="[
+                            [
+                                'name' => 'Modules',
+                                'data' => [44, 55, 57],
+                            ],
+                            [
+                                'name' => 'Tasks',
+                                'data' => [76, 85, 101],
+                            ],
+                        ]"
+                            :labels="['Pemrograman Mobile', 'Pemrograman Web', 'Analisis Data']"></x-admin.column-chart>
                     </div>
 
                 </div>
