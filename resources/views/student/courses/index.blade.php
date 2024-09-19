@@ -29,11 +29,33 @@
                                                 {{ $course->teacher->first_name . ' ' . $course->teacher->last_name }}
                                             </p>
                                         </div>
-                                        <p class="mb-0 text-secondary"><small>Progress Belajar</small></p>
+                                        <p class="mb-0 text-secondary">
+                                            <small>
+                                                Progress Belajar
+                                            </small>
+                                        </p>
+
+                                        @php
+                                            $totalFinishedContent = $course->courseEntry
+                                                ->pluck('contentEntry.*.finishedContentByStudent')
+                                                ->flatten()
+                                                ->where('student_id', Auth::user()->id)
+                                                ->count();
+
+                                            $totalContentEntries = $course->courseEntry
+                                                ->pluck('contentEntry')
+                                                ->flatten()
+                                                ->count();
+
+                                            $progressPercentage =
+                                                $totalContentEntries > 0
+                                                    ? round(($totalFinishedContent * 100) / $totalContentEntries)
+                                                    : 0;
+                                        @endphp
+
                                         <div class="progress mb-3">
                                             <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary"
-                                                role="progressbar" style="width: 20%" aria-valuenow="20"
-                                                aria-valuemin="0" aria-valuemax="100"></div>
+                                                role="progressbar" style="width: {{ $progressPercentage }}%"></div>
                                         </div>
 
                                         <p class="card-text"><small class="text-muted">Last updated 3 mins

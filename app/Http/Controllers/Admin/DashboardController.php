@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\User;
 use App\Models\Course;
+use Illuminate\Support\Str;
 use App\Models\StudentClass;
 use Illuminate\Http\Request;
 use App\Models\RecentActivity;
@@ -39,6 +40,15 @@ class DashboardController extends Controller
 
         $teachers = User::where('role', 'teacher')->get();
 
+        $chart_data_students_by_gender = User::where('role', 'student')->select('gender', DB::raw('COUNT(*) as total'))->groupBy('gender')->get();
+
+        $chart_data_students_by_gender = $chart_data_students_by_gender->map(function ($item) {
+            return [
+                'value' => $item->total,
+                'name' =>  Str::of($item->gender)->ucfirst()
+            ];
+        })->toArray();
+
         return view('admin.dashboard.index', compact(
             'student_classes',
             'courses',
@@ -47,7 +57,8 @@ class DashboardController extends Controller
             'class_name_labels',
             'students_count',
             'recent_activities',
-            'teachers'
+            'teachers',
+            'chart_data_students_by_gender'
         ));
     }
 }

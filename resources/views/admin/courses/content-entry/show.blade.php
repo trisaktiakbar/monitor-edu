@@ -1,7 +1,7 @@
 <x-admin.layout>
 
     <div class="pagetitle">
-        <h1>{{ $content_entry->courseEntry->title }}</h1>
+        <h1>{{ $content_entry->title }}</h1>
         <nav>
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
@@ -204,40 +204,46 @@
                                     <tr class="text-center">
                                         <th scope="col">Submission Time</th>
                                         <th scope="col">Name</th>
-                                        <th scope="col">Status</th>
                                         <th scope="col">Score</th>
                                         <th scope="col">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @for ($i = 0; $i < 3; $i++)
+                                    @forelse ($student_submissions as $student_submission)
                                         <tr>
                                             <td style="vertical-align: middle" class="text-center">
-                                                {{ '4 Agustus 2020 03:40' }}
+                                                {{ $student_submission->created_at->format('d F Y, H:i') }}
                                             </td>
                                             <td style="vertical-align: middle" class="text-center">
-                                                {{ 'Trisakti Akbar' }}
+                                                {{ $student_submission->student->first_name . ' ' . $student_submission->student->last_name }}
                                             </td>
                                             <td style="vertical-align: middle" class="text-center">
-                                                <span class="badge rounded-pill bg-success">Selesai</span>
+                                                @if ($student_submission->score)
+                                                    <b class="text-primary">{{ $student_submission->score }}</b>
+                                                @else
+                                                    <span
+                                                        class="badge rounded-pill bg-danger bg-opacity-25 text-danger">
+                                                        Not Scored
+                                                    </span>
+                                                @endif
                                             </td>
                                             <td style="vertical-align: middle" class="text-center">
-                                                <b>80</b>
-                                            </td>
-                                            <td style="vertical-align: middle" class="text-center">
-                                                <a href="#" class="btn btn-primary btn-sm my-1"
-                                                    title="Edit"><i class="bi bi-eye-fill"></i>&ensp;Detail
+                                                <a href="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/submission/{{ $student_submission->student->username }}"
+                                                    class="btn btn-primary btn-sm my-1" title="Detail">
+                                                    <i class="bi bi-eye-fill"></i>&ensp;Detail
                                                 </a>
 
                                             </td>
                                         </tr>
-                                        {{-- @empty
-                                    <tr>
-                                        <td colspan="6">
-                                            <p class="py-2 my-2 text-center">There is no students in this class</p>
-                                        </td>
-                                    </tr> --}}
-                                    @endfor
+                                    @empty
+                                        <tr>
+                                            <td colspan="6">
+                                                <p class="py-2 my-2 text-center">There is no submission from student in
+                                                    this course
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    @endforelse
 
 
                                 </tbody>
@@ -268,7 +274,7 @@
                             <div class="card-body">
                                 <h5 class="card-title">Students Statistics <span>| by Gender</span></h5>
 
-                                <x-admin.doughnut-chart-students-by-gender></x-admin.doughnut-chart-students-by-gender>
+                                <x-admin.doughnut-chart :id="'studentStatisticByGender'" :data="$chart_data_students_by_gender"></x-admin.doughnut-chart>
 
                             </div>
                         </div>

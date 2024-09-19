@@ -30,7 +30,8 @@ class CourseController extends Controller
         return view('admin.courses.index', compact(
             'courses',
             'student_classes',
-            'recent_activities'
+            'recent_activities',
+            'chart_data_students_by_gender'
         ));
     }
 
@@ -150,7 +151,7 @@ class CourseController extends Controller
     {
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
         $course = Course::where('slug', $request->route('course_slug'))->where('student_class_id', $student_class->id)->firstOrFail();
-        $students = User::where('role', 'student')->where('student_class_id', $student_class->id)->get();
+        $students = User::where('role', 'student')->where('student_class_id', $student_class->id)->orderBy('first_name')->get();
         $latest_student_accesses = LatestStudentAccess::where('course_id', $course->id)->get();
 
         $course_entries = CourseEntry::where('course_id', $course->id)->get();
@@ -171,6 +172,14 @@ class CourseController extends Controller
             }
         }
 
+        $chart_data_students_by_gender = User::where('role', 'student')->where('student_class_id', $student_class->id)->select('gender', DB::raw('COUNT(*) as total'))->groupBy('gender')->get();
+        $chart_data_students_by_gender = $chart_data_students_by_gender->map(function ($item) {
+            return [
+                'value' => $item->total,
+                'name' =>  Str::of($item->gender)->ucfirst()
+            ];
+        })->toArray();
+
         return view(
             'admin.courses.show',
             compact(
@@ -179,8 +188,8 @@ class CourseController extends Controller
                 'num_tasks',
                 'num_modules',
                 'students',
-                'students',
-                'latest_student_accesses'
+                'latest_student_accesses',
+                'chart_data_students_by_gender'
             )
         );
     }

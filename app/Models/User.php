@@ -53,6 +53,11 @@ class User extends Authenticatable
         return $this->hasMany(StudentSubmission::class, 'student_id');
     }
 
+    public function studentAttendance(): HasMany
+    {
+        return $this->hasMany(StudentAttendance::class, 'student_id');
+    }
+
     public function courses(): HasMany
     {
         return $this->hasMany(Course::class, 'teacher_id');
@@ -60,8 +65,19 @@ class User extends Authenticatable
 
     public function latestStudentAccess(): HasMany
     {
-        return $this->hasMany(Course::class, 'student_id');
+        return $this->hasMany(LatestStudentAccess::class, 'student_id');
     }
+
+    public function studentActivityPoint(): HasMany
+    {
+        return $this->hasMany(StudentActivityPoint::class, 'student_id');
+    }
+
+    public function seenNotification(): HasMany
+    {
+        return $this->hasMany(SeenNotification::class, 'seen_by_id');
+    }
+
 
     public function recentActivity(): HasMany
     {

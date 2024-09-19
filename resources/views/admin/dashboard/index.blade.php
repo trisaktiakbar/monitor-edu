@@ -152,7 +152,7 @@
                             <div class="card-body">
                                 <h5 class="card-title">Students Statistic <span>| By Class</span></h5>
 
-                                <x-admin.bar-chart :labels="$class_name_labels" :data="$students_count">
+                                <x-admin.bar-chart :id="'studentStatisticByClass'" :labels="$class_name_labels" :data="$students_count">
                                 </x-admin.bar-chart>
                             </div>
 
@@ -209,9 +209,7 @@
 
                     <div class="card-body pb-0">
                         <h5 class="card-title">Students Statistic <span>| By Gender</span></h5>
-
-                        <x-admin.doughnut-chart-students-by-gender
-                            :data="[]"></x-admin.doughnut-chart-students-by-gender>
+                        <x-admin.doughnut-chart :id="'studentStatisticByGender'" :data="$chart_data_students_by_gender"></x-admin.doughnut-chart>
 
                     </div>
                 </div>

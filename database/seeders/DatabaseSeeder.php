@@ -94,7 +94,7 @@ class DatabaseSeeder extends Seeder
             User::create([
                 'first_name' => $faker_first_name,
                 'last_name' => $faker_last_name,
-                'username' => Str::lower(str_replace(' ', '', $faker_full_name)),
+                'username' => Str::lower(str_replace(' ', '', $faker_full_name))  . rand(1, 100),
                 'email' => Str::lower(str_replace(' ', '', $faker_full_name)) . "@gmail.com",
                 'gender' => 'female',
                 'password' => Hash::make(Str::lower(str_replace(' ', '', $faker_full_name))),
@@ -110,7 +110,7 @@ class DatabaseSeeder extends Seeder
             User::create([
                 'first_name' => $faker_first_name,
                 'last_name' => $faker_last_name,
-                'username' => Str::lower(str_replace(' ', '', $faker_full_name)),
+                'username' => Str::lower(str_replace(' ', '', $faker_full_name))  . rand(1, 100),
                 'email' => Str::lower(str_replace(' ', '', $faker_full_name)) . "@gmail.com",
                 'gender' => 'male',
                 'password' => Hash::make(Str::lower(str_replace(' ', '', $faker_full_name))),
@@ -127,7 +127,7 @@ class DatabaseSeeder extends Seeder
                 User::create([
                     'first_name' => $faker_first_name,
                     'last_name' => $faker_last_name,
-                    'username' => Str::lower(str_replace(' ', '', $faker_full_name)),
+                    'username' => Str::lower(str_replace(' ', '', $faker_full_name))  . rand(1, 100),
                     'email' => Str::lower(str_replace(' ', '', $faker_full_name)) . "@gmail.com",
                     'gender' => 'male',
                     'password' => Hash::make(Str::lower(str_replace(' ', '', $faker_full_name))),

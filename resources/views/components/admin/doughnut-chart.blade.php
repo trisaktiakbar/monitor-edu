@@ -1,10 +1,10 @@
-@props(['data'])
+@props(['data', 'id'])
 
-<div id="studentChartByGender" style="min-height: 300px;" class="echart"></div>
+<div id="{{ $id }}" style="min-height: 300px;" class="echart"></div>
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
-        echarts.init(document.querySelector("#studentChartByGender")).setOption({
+        echarts.init(document.querySelector("#{{ $id }}")).setOption({
             tooltip: {
                 trigger: 'item'
             },
@@ -12,6 +12,11 @@
                 top: '5%',
                 left: 'center'
             },
+            color: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)'
+            ],
             series: [{
                 name: 'Gender',
                 type: 'pie',
@@ -31,7 +36,7 @@
                 labelLine: {
                     show: false
                 },
-                data: {!! json_encode($students_by_gender) !!}
+                data: {!! json_encode($data) !!}
             }]
         });
     });

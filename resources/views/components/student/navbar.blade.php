@@ -26,7 +26,11 @@
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar avatar-online">
-                        @if (Auth::user()->gender == 'male')
+                        @if (Auth::user()->photo)
+                            <img src="{{ env('STORAGE_PATH') . '/profile/photo/' . Auth::user()->photo }}" alt
+                                class="w-px-40 h-px-40 rounded-circle object-cover "
+                                style="object-position:center top" />
+                        @elseif (Auth::user()->gender == 'male')
                             <img src="/assets/student/img/avatars/avatar-male.svg" alt
                                 class="w-px-40 h-auto rounded-circle" />
                         @else
@@ -41,7 +45,11 @@
                             <div class="d-flex">
                                 <div class="flex-shrink-0 me-3">
                                     <div class="avatar avatar-online">
-                                        @if (Auth::user()->gender == 'male')
+                                        @if (Auth::user()->photo)
+                                            <img src="{{ env('STORAGE_PATH') . '/profile/photo/' . Auth::user()->photo }}"
+                                                alt class="w-px-40 h-px-40 rounded-circle object-cover"
+                                                style="object-position:center top" />
+                                        @elseif (Auth::user()->gender == 'male')
                                             <img src="/assets/student/img/avatars/avatar-male.svg" alt
                                                 class="w-px-40 h-auto rounded-circle" />
                                         @else

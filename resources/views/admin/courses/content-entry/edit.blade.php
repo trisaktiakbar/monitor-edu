@@ -14,7 +14,13 @@
                 <li class="breadcrumb-item"><a
                         href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">{{ $course_entry->title }}</a>
                 </li>
-                <li class="breadcrumb-item active">{{ $content_entry->title }}</li>
+                <li class="breadcrumb-item">
+                    <a
+                        href="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/show/{{ $content_entry->slug }}">
+                        {{ $content_entry->title }}
+                    </a>
+                </li>
+                <li class="breadcrumb-item active">Edit</li>
             </ol>
         </nav>
     </div>
@@ -307,7 +313,7 @@
                             <div class="card-body">
                                 <h5 class="card-title">Students Statistics <span>| by Gender</span></h5>
 
-                                <x-admin.doughnut-chart-students-by-gender></x-admin.doughnut-chart-students-by-gender>
+                                <x-admin.doughnut-chart :id="'studentStatisticByGender'" :data="$chart_data_students_by_gender"></x-admin.doughnut-chart>
 
                             </div>
                         </div>

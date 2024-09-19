@@ -1,14 +1,14 @@
-@props(['labels' => [], 'data' => []])
+@props(['labels' => [], 'data' => [], 'id' => $id])
 
-<canvas id="barChart" style="max-height: 400px;"></canvas>
+<canvas id="{{ $id }}" style="max-height: 400px;"></canvas>
 <script>
     document.addEventListener("DOMContentLoaded", () => {
-        new Chart(document.querySelector('#barChart'), {
+        new Chart(document.querySelector('#{{ $id }}'), {
             type: 'bar',
             data: {
                 labels: {!! json_encode($labels) !!},
                 datasets: [{
-                    label: "Bar Chart",
+                    label: "Value",
                     data: {!! json_encode($data) !!},
                     backgroundColor: [
                         'rgba(255, 99, 132, 0.2)',

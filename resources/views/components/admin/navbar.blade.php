@@ -26,12 +26,25 @@
 
             <li class="nav-item dropdown">
 
-                <a class="nav-link nav-icon mx-2" href="#" data-bs-toggle="dropdown" title="Notification">
-                    <i class="bi bi-bell"></i>
-                    <span class="badge bg-primary badge-number">3</span>
+                <a class="nav-link nav-icon mx-2" href="/admin/profile" title="Settings">
+                    <i class="bi bi-gear"></i>
                 </a>
 
-                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow messages">
+            </li>
+
+            <li class="nav-item dropdown">
+
+                <a id="btn-notification" class="nav-link nav-icon ms-2" href="#" data-bs-toggle="dropdown"
+                    title="Notification">
+                    <i class="bi bi-bell"></i>
+                    <span id="notification-number" class="badge bg-primary badge-number"
+                        {{ count($recent_activities) - count($seen_notifications) === 0 ? 'hidden' : '' }}>
+                        {{ count($recent_activities) - count($seen_notifications) }}
+                    </span>
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow messages overflow-y-scroll"
+                    style="max-height: 80vh">
                     <li class="dropdown-header pe-5 me-5">
                         <span class="pe-5 me-4">Recent Activities</span>
                     </li>
@@ -39,34 +52,106 @@
                         <hr class="dropdown-divider">
                     </li>
 
-                    <li class="message-item">
-                        <a href="#">
-                            <img src="/assets/admin/img/messages-3.jpg" alt="" class="rounded-circle">
-                            <div>
-                                <h4>David Muldon</h4>
-                                <p>Velit asperiores et ducimus soluta repudiandae labore officia est ut...</p>
-                                <p>8 hrs. ago</p>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <hr class="dropdown-divider">
-                    </li>
+
+
+                    @foreach ($recent_activities as $recent_activity)
+                        <li
+                            class="message-item {{ $recent_activity->seenNotification->count() ? '' : 'bg-primary bg-opacity-10' }} ">
+                            <a
+                                href="
+                            {{ $recent_activity->studentClass ? '/admin/students' : '' }}
+                            {{ $recent_activity->course ? '/admin/courses/' . $recent_activity->course->studentClass->slug . '/show/' . $recent_activity->course->slug : '' }}
+                            {{ $recent_activity->courseEntry ? '/admin/courses/' . $recent_activity->courseEntry->course->studentClass->slug . '/show/' . $recent_activity->courseEntry->course->slug : '' }}
+                            {{ $recent_activity->contentEntry ? '/admin/courses/' . $recent_activity->contentEntry->courseEntry->course->studentClass->slug . '/' . $recent_activity->contentEntry->courseEntry->course->slug . '/' . $recent_activity->contentEntry->courseEntry->slug . '/show/' . $recent_activity->contentEntry->slug : '' }}
+                            ">
+                                <img src="/assets/admin/img/messages-3.jpg" alt="" class="rounded-circle">
+                                <div>
+
+                                    <h4>{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
+                                    </h4>
+                                    <p>
+                                        @if ($recent_activity->studentClass)
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}</span>
+                                            @if ($recent_activity->action === 'insert')
+                                                menambahkan
+                                            @elseif ($recent_activity->action === 'update')
+                                                memperbarui
+                                            @endif
+                                            kelas
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->studentClass->class_name }}</span>
+                                        @endif
+
+                                        @if ($recent_activity->course)
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}</span>
+                                            @if ($recent_activity->action === 'insert')
+                                                menambahkan
+                                            @elseif ($recent_activity->action === 'update')
+                                                memperbarui
+                                            @endif
+                                            course
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->course->title }}</span>
+                                        @endif
+
+                                        @if ($recent_activity->courseEntry)
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}</span>
+                                            @if ($recent_activity->action === 'insert')
+                                                menambahkan
+                                            @elseif ($recent_activity->action === 'update')
+                                                memperbarui
+                                            @endif
+                                            entry
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->courseEntry->title }}</span>
+                                            pada course
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->courseEntry->course->title }}</span>
+                                        @endif
+
+                                        @if ($recent_activity->contentEntry)
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}</span>
+                                            @if ($recent_activity->action === 'insert')
+                                                menambahkan
+                                            @elseif ($recent_activity->action === 'update')
+                                                memperbarui
+                                            @endif
+                                            konten
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentEntry->title }}</span>
+                                            pada entry
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentEntry->courseEntry->title }}</span>
+                                            course
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentEntry->courseEntry->course->title }}</span>
+                                        @endif
+                                    </p>
+                                    <p>{{ $recent_activity->created_at->diffForHumans() }} - </p>
+
+                                </div>
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                    @endforeach
 
                     <li class="dropdown-footer">
-                        <a href="#">Show all messages</a>
+                        <a href="#">Show All</a>
                     </li>
+
+
 
                 </ul>
             </li>
 
-            <li class="nav-item dropdown">
 
-                <a class="nav-link nav-icon ms-2" href="/admin/profile" title="Settings">
-                    <i class="bi bi-gear"></i>
-                </a>
-
-            </li>
 
             <li class="nav-item dropdown pe-3">
 
@@ -143,3 +228,30 @@
     </nav>
 
 </header>
+
+<script>
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    $('#btn-notification').click(function() {
+        $('#notification-number').hide();
+
+        $.ajax({
+            url: '/admin/update-seen-notification',
+            type: 'POST',
+            success: function(response) {
+                console.log('Success');
+            },
+            error: function(xhr) {
+                console.log(xhr.responseJSON.message);
+            }
+        });
+
+        $('#btn-notification').click(function() {
+            $('.message-item').removeClass('bg-primary');
+        })
+    });
+</script>

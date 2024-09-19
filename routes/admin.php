@@ -6,12 +6,15 @@ use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
+use App\Http\Controllers\Admin\AnalyticController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CourseEntryController;
 use App\Http\Controllers\Admin\ContentEntryController;
 use App\Http\Controllers\Admin\StudentClassController;
-use App\Http\Controllers\Admin\ContentEntryFileController;
 use App\Http\Controllers\Admin\ChangePasswordController;
+use App\Http\Controllers\Admin\ContentEntryFileController;
+use App\Http\Controllers\Admin\SeenNotificationController;
+use App\Http\Controllers\Admin\StudentSubmissionController;
 
 Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
 
@@ -21,6 +24,8 @@ Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
 
     Route::get('admin/dashboard', [DashboardController::class, 'index']);
     Route::get('admin', [DashboardController::class, 'index']);
+
+    Route::post('admin/update-seen-notification', [SeenNotificationController::class, 'update']);
 
     Route::post('admin/student-class/store', [StudentClassController::class, 'store']);
     Route::put('admin/student-class/update/{student_class_slug}', [StudentClassController::class, 'update']);
@@ -48,8 +53,13 @@ Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
     Route::post('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/upload-file/{content_entry_slug}', [ContentEntryController::class, 'uploadFile']);
     Route::delete('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/delete-file/{content_entry_slug}', [ContentEntryController::class, 'deleteFile']);
 
+    Route::get('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/{content_entry_slug}/submission/{student_username}', [StudentSubmissionController::class, 'show'])->name('admin.courses.course-entry.content-entry.student-submission.show');
+    Route::post('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/{content_entry_slug}/submission/score-task/{student_username}', [StudentSubmissionController::class, 'updateScore']);
+
     Route::post('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/upload-file', [ContentEntryFileController::class, 'store']);
     Route::post('admin/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/remove-file', [ContentEntryFileController::class, 'destroy']);
+
+    Route::get('admin/analytics/show/{student_class_slug}', [AnalyticController::class, 'index']);
 
     Route::get('admin/students', [StudentController::class, 'index'])->name('admin.students');
     Route::get('admin/students/new-student', [StudentController::class, 'create']);

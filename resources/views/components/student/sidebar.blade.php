@@ -48,6 +48,13 @@
             </a>
         </li>
 
+        <li class="menu-item {{ request()->is('student/to-do-lists') ? 'active' : '' }}">
+            <a href="/student/to-do-lists" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-customize"></i>
+                <div data-i18n="Analytics">To Do List</div>
+            </a>
+        </li>
+
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">Account</span>
         </li>

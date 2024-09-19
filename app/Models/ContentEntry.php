@@ -36,9 +36,14 @@ class ContentEntry extends Model
         return $this->hasMany(RecentActivity::class, 'content_entry_id');
     }
 
+    public function finishedContentByStudent(): HasMany
+    {
+        return $this->hasMany(FinishedContentByStudent::class, 'content_entry_id');
+    }
+
     public function contentEntryFile(): HasMany
     {
-        return $this->HasMany(ContentEntryFile::class);
+        return $this->HasMany(ContentEntryFile::class, 'content_entry_id');
     }
 
     public function sluggable(): array

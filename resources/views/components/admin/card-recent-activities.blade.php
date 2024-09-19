@@ -21,7 +21,8 @@
                 <div class="activity-content lh-lg">
 
                     @if ($recent_activity->studentClass)
-                        <a href="" class="text-dark fw-bold">
+                        <a href="/admin/teachers/show/{{ $recent_activity->updatedBy->username }}"
+                            class="text-dark fw-bold">
                             {{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
                         </a>
                         @if ($recent_activity->action === 'insert')
@@ -35,7 +36,8 @@
                     @endif
 
                     @if ($recent_activity->course)
-                        <a href="" class="text-dark fw-bold">
+                        <a href="/admin/students/show/{{ $recent_activity->updatedBy->username }}"
+                            class="text-dark fw-bold">
                             {{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
                         </a>
                         @if ($recent_activity->action === 'insert')
@@ -48,7 +50,8 @@
                     @endif
 
                     @if ($recent_activity->courseEntry)
-                        <a href="" class="text-dark fw-bold">
+                        <a href="/admin/students/show/{{ $recent_activity->updatedBy->username }}"
+                            class="text-dark fw-bold">
                             {{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
                         </a>
                         @if ($recent_activity->action === 'insert')
@@ -64,7 +67,8 @@
                     @endif
 
                     @if ($recent_activity->contentEntry)
-                        <a href="#" class="text-dark fw-bold">
+                        <a href="/admin/students/show/{{ $recent_activity->updatedBy->username }}"
+                            class="text-dark fw-bold">
                             {{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
                         </a>
                         @if ($recent_activity->action === 'insert')

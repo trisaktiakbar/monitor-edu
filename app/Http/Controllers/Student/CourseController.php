@@ -13,10 +13,11 @@ class CourseController extends Controller
 {
     public function index()
     {
-        $courses = Course::where('id', Auth::user()->student_class_id)->get();
+        $courses = Course::where('student_class_id', Auth::user()->student_class_id)->get();
 
         return view('student.courses.index', compact('courses'));
     }
+
     public function show(Request $request)
     {
         $course = Course::where('slug', $request->route('course_slug'))->firstOrFail();

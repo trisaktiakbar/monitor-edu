@@ -135,7 +135,7 @@
                     <div class="card-body">
                         <h5 class="card-title">Students by Gender</h5>
 
-                        <x-admin.doughnut-chart-students-by-gender></x-admin.doughnut-chart-students-by-gender>
+                        <x-admin.doughnut-chart :id="'studentStatisticByGender'"></x-admin.doughnut-chart>
 
                     </div>
                 </div>

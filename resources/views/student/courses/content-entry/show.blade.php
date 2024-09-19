@@ -215,6 +215,18 @@
                                 </tr>
                                 <tr>
                                     <td>
+                                        <strong>Last Updated</strong>
+                                    </td>
+                                    <td>
+                                        @if (isset($student_submission->last_updated))
+                                            {{ Carbon\Carbon::parse($student_submission->last_updated)->format('d F Y H:i') }}
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
                                         <strong>Deadline</strong>
                                     </td>
                                     <td>{{ Carbon\Carbon::parse($content_entry->deadline)->format('d F Y H:i') }}
@@ -228,16 +240,16 @@
                                         @if (isset($student_submission->last_updated))
 
 
-                                            @if (Carbon\Carbon::parse($content_entry->deadline)->diff(Carbon\Carbon::parse($content_entry->last_updated))->invert)
+                                            @if (Carbon\Carbon::parse($content_entry->deadline)->diff(Carbon\Carbon::parse($student_submission->last_updated))->invert)
                                                 <span>
                                                     The assignment was submitted
-                                                    {{ Carbon\Carbon::parse($content_entry->deadline)->diff(Carbon\Carbon::parse($content_entry->last_updated)) }}
+                                                    {{ Carbon\Carbon::parse($content_entry->deadline)->diff(Carbon\Carbon::parse($student_submission->last_updated)) }}
                                                     early
                                                 </span>
                                             @else
                                                 <span class="text-danger">
                                                     The assignment was submitted
-                                                    {{ Carbon\Carbon::parse($content_entry->deadline)->diff(Carbon\Carbon::parse($content_entry->last_updated)) }}
+                                                    {{ Carbon\Carbon::parse($content_entry->deadline)->diff(Carbon\Carbon::parse($student_submission->last_updated)) }}
                                                     late
                                                 </span>
                                             @endif

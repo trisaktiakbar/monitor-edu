@@ -119,8 +119,9 @@
                                                         </div>
                                                     </div>
                                                     <div class="form-check d-flex justify-content-center">
-                                                        <input class="form-check-input" type="checkbox"
-                                                            id="defaultCheck4" checked />
+                                                        <input class="form-check-input content-entry-checkbox"
+                                                            type="checkbox" data-slug="{{ $content_entry->slug }}"
+                                                            {{ $content_entry->finishedContentByStudent->where('content_entry_id', $content_entry->id)->where('student_id', Auth::user()->id)->count() > 0? 'checked': '' }} />
                                                     </div>
                                                 </div>
                                             </a>
@@ -161,3 +162,35 @@
 
 
 </x-student.layout>
+
+<script>
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    $('.content-entry-checkbox').on('change', function() {
+
+        let isChecked = $(this).is(':checked');
+        let slug = $(this).data('slug');
+
+        let formData = {
+            status: isChecked ? 1 : 0, // Jika checked, kirim 1, jika tidak, kirim 0
+            slug: slug,
+        };
+
+        // Kirim data via AJAX
+        $.ajax({
+            url: '/finished-content-by-student/update',
+            type: 'POST',
+            data: formData,
+            success: function(response) {
+                console.log('Success finished content entry');
+            },
+            error: function(xhr) {
+                console.log(xhr.responseJSON.message);
+            }
+        });
+    });
+</script>

@@ -34,9 +34,7 @@
 
     <!-- Template Main CSS File -->
     <link href="/assets/admin/css/style.css" rel="stylesheet">
-
-    <style>
-    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body>
@@ -54,7 +52,7 @@
     <x-admin.logout-modal></x-admin.logout-modal>
     <x-admin.btn-to-top></x-admin.btn-to-top>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 
     <script src="/assets/admin/vendor/apexcharts/apexcharts.min.js"></script>
     <script src="/assets/admin/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>

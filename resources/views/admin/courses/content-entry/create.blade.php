@@ -21,7 +21,7 @@
 
     <section class="section dashboard">
         <div class="row">
-            <div class="col-12 col-md-8 col-lg-8">
+            <div class="col-md-8">
                 <div class="card">
                     <div class="card-body">
                         <form id="form" enctype="multipart/form-data">
@@ -112,6 +112,31 @@
                         </div>
                     </div>
 
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="row">
+                    <div class="col-sm-6 col-md-12">
+                        <x-admin.courses.card-course-detail :course="$course" :num_modules="$num_modules"
+                            :num_tasks="$num_tasks"></x-admin.courses.card-course-detail>
+                    </div>
+
+                    <div class="col-sm-6 col-md-12">
+                        <x-admin.courses.card-latest-student-access
+                            :latest_student_accesses="$latest_student_accesses"></x-admin.courses.card-latest-student-access>
+
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Students Statistics <span>| by Gender</span></h5>
+
+                                <x-admin.doughnut-chart :id="'studentStatisticByGender'" :data="$chart_data_students_by_gender"></x-admin.doughnut-chart>
+
+                            </div>
+                        </div>
+
+
+                    </div>
                 </div>
             </div>
         </div>

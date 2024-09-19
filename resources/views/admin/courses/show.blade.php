@@ -240,43 +240,7 @@
                     <div class="card-body pb-0">
                         <h5 class="card-title">Students <span>| This Class</span></h5>
 
-                        <table class="table table-borderless">
-                            <thead>
-                                <tr class="text-center">
-                                    <th scope="col">Photo</th>
-                                    <th scope="col">Name</th>
-                                    <th scope="col">Username</th>
-                                    <th scope="col">Email</th>
-                                    <th scope="col">Last Active</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($students as $student)
-                                    <tr>
-                                        <th scope="row" class="text-center">
-                                            <a href="#">
-                                                <img src="/assets/admin/img/icons/avatar-male.svg"
-                                                    style="width:40px; height:40px" alt="">
-                                            </a>
-                                        </th>
-                                        <td>{{ $student->first_name . ' ' . $student->last_name }}
-                                        </td>
-                                        <td class="text-center">{{ $student->username }}</td>
-                                        <td class="text-center">{{ $student->email }}</td>
-                                        <td class="text-secondary text-center">5 minutes ago</td>
-
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="6">
-                                            <p class="py-2 my-2 text-center">There is no students in this class</p>
-                                        </td>
-                                    </tr>
-                                @endforelse
-
-
-                            </tbody>
-                        </table>
+                        <x-admin.table-students :students="$students"></x-admin.table-students>
 
                     </div>
 
@@ -298,7 +262,7 @@
                             <div class="card-body">
                                 <h5 class="card-title">Students Statistic <span>| by Gender</span></h5>
 
-                                <x-admin.doughnut-chart-students-by-gender></x-admin.doughnut-chart-students-by-gender>
+                                <x-admin.doughnut-chart :id="'studentStatisticByGender'" :data="$chart_data_students_by_gender"></x-admin.doughnut-chart>
 
                             </div>
                         </div>

@@ -7,8 +7,11 @@ use App\Http\Controllers\Student\ProfileController;
 use App\Http\Controllers\Student\DashboardController;
 use App\Http\Controllers\Student\ContentEntryController;
 use App\Http\Controllers\Student\ChangePasswordController;
+use App\Http\Controllers\Student\FinishedContentByStudentController;
 use App\Http\Controllers\Student\StudentSubmissionController;
 use App\Http\Controllers\Student\StudentSubmissionFileController;
+use App\Http\Controllers\Student\TaskController;
+use App\Http\Controllers\Student\ToDoListController;
 
 Route::middleware(['auth', 'student', 'updateLastSeen'])->group(function () {
 
@@ -19,6 +22,13 @@ Route::middleware(['auth', 'student', 'updateLastSeen'])->group(function () {
     Route::get('student/courses/show/{course_slug}', [CourseController::class, 'show']);
 
     Route::get('student/courses/{course_slug}/{course_entry_slug}/show/{content_entry_slug}', [ContentEntryController::class, 'show'])->name('student.courses.course-entry.content-entry.show');
+
+    Route::get('student/tasks', [TaskController::class, 'index']);
+
+    Route::get('student/to-do-lists', [ToDoListController::class, 'index']);
+    Route::post('student/to-do-lists/add', [ToDoListController::class, 'store']);
+    Route::delete('student/to-do-lists/delete/{to_do_list_id}', [ToDoListController::class, 'destroy']);
+    Route::post('student/to-do-lists/update', [ToDoListController::class, 'update']);
 
     Route::get('student/profile', [ProfileController::class, 'index']);
     Route::put('student/profile/update', [ProfileController::class, 'update']);
@@ -36,4 +46,6 @@ Route::middleware(['auth', 'student', 'updateLastSeen'])->group(function () {
 
     Route::post('/student/courses/{course_slug}/{course_entry_slug}/{content_entry_slug}/upload-file', [StudentSubmissionFileController::class, 'store']);
     Route::post('/student/courses/{course_slug}/{course_entry_slug}/{content_entry_slug}/remove-file', [StudentSubmissionFileController::class, 'destroy']);
+
+    Route::post('/finished-content-by-student/update', [FinishedContentByStudentController::class, 'update']);
 });

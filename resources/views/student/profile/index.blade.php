@@ -14,14 +14,16 @@
                         @if (Auth::user()->photo)
                             <img src="{{ asset(env('STORAGE_PATH') . '/profile/photo/' . Auth::user()->photo) }}"
                                 alt="user-avatar" class="d-block rounded object-cover" height="100" width="100"
-                                id="imgPreview" />
+                                id="imgPreview" style="object-position: center top" />
                         @else
                             @if (Auth::user()->gender == 'male')
                                 <img src="/assets/student/img/avatars/avatar-male.svg" alt="user-avatar"
-                                    class="d-block object-cover" height="100" width="100" id="imgPreview" />
+                                    class="d-block rounded object-cover" height="100" width="100" id="imgPreview"
+                                    style="object-position: center top" />
                             @else
                                 <img src="/assets/student/img/avatars/avatar-female.svg" alt="user-avatar"
-                                    class="d-block object-cover" height="100" width="100" id="imgPreview" />
+                                    class="d-block rounded object-cover" height="100" width="100" id="imgPreview"
+                                    style="object-position: center top" />
                             @endif
                         @endif
 
