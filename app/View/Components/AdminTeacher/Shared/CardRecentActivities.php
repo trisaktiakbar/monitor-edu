@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components\Admin;
+namespace App\View\Components\AdminTeacher\Shared;
 
 use App\Models\RecentActivity;
 use Closure;
@@ -16,6 +16,6 @@ class CardRecentActivities extends Component
     public function render(): View|Closure|string
     {
         $recent_activities = RecentActivity::latest()->limit(6)->get();
-        return view('components.admin.card-recent-activities', compact('recent_activities'));
+        return view('components.admin-teacher.shared.card-recent-activities', compact('recent_activities'));
     }
 }

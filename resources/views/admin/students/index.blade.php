@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>Dashboard</h1>
@@ -82,7 +82,8 @@
                                     class="bi bi-plus-lg"></i>&ensp;Add New Student</a>
 
 
-                            <x-admin.table-students :students="$student_class->student->sortBy('first_name')"></x-admin.table-students>
+                            <x-admin-teacher.shared.table-students
+                                :students="$student_class->student->sortBy('first_name')"></x-admin-teacher.shared.table-students>
 
                         </div>
 
@@ -171,8 +172,8 @@
 
             </div>
             <div class="col-md-4">
-                <x-admin.card-recent-activities></x-admin.card-recent-activities>
+                <x-admin-teacher.shared.card-recent-activities></x-admin-teacher.shared.card-recent-activities>
             </div>
     </section>
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>

@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>{{ $course->title }}</h1>
@@ -158,7 +158,8 @@
                                     <div class="modal-dialog modal-dialog-centered">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h1 class="modal-title fs-5" id="exampleModalLabel">Edit Entry</h1>
+                                                <h1 class="modal-title fs-5"
+                                                    id="editEntry{{ $course_entry->id }}Label">Edit Entry</h1>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                     aria-label="Close"></button>
                                             </div>
@@ -240,7 +241,8 @@
                     <div class="card-body pb-0">
                         <h5 class="card-title">Students <span>| This Class</span></h5>
 
-                        <x-admin.table-students :students="$students"></x-admin.table-students>
+                        <x-admin-teacher.shared.table-students
+                            :students="$students"></x-admin-teacher.shared.table-students>
 
                     </div>
 
@@ -250,19 +252,21 @@
             <div class="col-md-4">
                 <div class="row">
                     <div class="col-sm-6 col-md-12">
-                        <x-admin.courses.card-course-detail :course="$course" :num_modules="$num_modules" :num_tasks="$num_tasks">
-                        </x-admin.courses.card-course-detail>
+                        <x-admin-teacher.shared.courses.card-course-detail :course="$course" :num_modules="$num_modules"
+                            :num_tasks="$num_tasks">
+                        </x-admin-teacher.shared.courses.card-course-detail>
                     </div>
 
                     <div class="col-sm-6 col-md-12">
-                        <x-admin.courses.card-latest-student-access
-                            :latest_student_accesses="$latest_student_accesses"></x-admin.courses.card-latest-student-access>
+                        <x-admin-teacher.shared.courses.card-latest-student-access
+                            :latest_student_accesses="$latest_student_accesses"></x-admin-teacher.shared.courses.card-latest-student-access>
 
                         <div class="card">
                             <div class="card-body">
                                 <h5 class="card-title">Students Statistic <span>| by Gender</span></h5>
 
-                                <x-admin.doughnut-chart :id="'studentStatisticByGender'" :data="$chart_data_students_by_gender"></x-admin.doughnut-chart>
+                                <x-admin-teacher.shared.doughnut-chart :id="'studentStatisticByGender'"
+                                    :data="$chart_data_students_by_gender"></x-admin-teacher.shared.doughnut-chart>
 
                             </div>
                         </div>
@@ -274,7 +278,7 @@
 
 
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>
 
 @error('title')
     <script>

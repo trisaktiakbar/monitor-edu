@@ -7,7 +7,7 @@ use App\Http\Controllers\Student\ProfileController;
 use App\Http\Controllers\Student\DashboardController;
 use App\Http\Controllers\Student\ContentEntryController;
 use App\Http\Controllers\Student\ChangePasswordController;
-use App\Http\Controllers\Student\FinishedContentByStudentController;
+use App\Http\Controllers\Student\CompletedContentByStudentController;
 use App\Http\Controllers\Student\StudentSubmissionController;
 use App\Http\Controllers\Student\StudentSubmissionFileController;
 use App\Http\Controllers\Student\TaskController;
@@ -47,5 +47,5 @@ Route::middleware(['auth', 'student', 'updateLastSeen'])->group(function () {
     Route::post('/student/courses/{course_slug}/{course_entry_slug}/{content_entry_slug}/upload-file', [StudentSubmissionFileController::class, 'store']);
     Route::post('/student/courses/{course_slug}/{course_entry_slug}/{content_entry_slug}/remove-file', [StudentSubmissionFileController::class, 'destroy']);
 
-    Route::post('/finished-content-by-student/update', [FinishedContentByStudentController::class, 'update']);
+    Route::post('/completed-content-by-student/update', [CompletedContentByStudentController::class, 'update']);
 });

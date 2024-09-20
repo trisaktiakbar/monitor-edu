@@ -8,7 +8,7 @@
             series: {!! json_encode($data) !!},
             chart: {
                 type: 'bar',
-                height: 250,
+                height: 265,
                 toolbar: {
                     show: true,
                     tools: {

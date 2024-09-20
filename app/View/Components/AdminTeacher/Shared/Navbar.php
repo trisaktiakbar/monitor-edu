@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components\admin;
+namespace App\View\Components\AdminTeacher\Shared;
 
 use Closure;
 use App\Models\RecentActivity;
@@ -27,6 +27,6 @@ class Navbar extends Component
         $recent_activities = RecentActivity::latest()->get();
         $seen_notifications = SeenNotification::where('seen_by_id', Auth::user()->id)->get();
 
-        return view('components.admin.navbar', compact('recent_activities', 'seen_notifications'));
+        return view('components.admin-teacher.shared.navbar', compact('recent_activities', 'seen_notifications'));
     }
 }

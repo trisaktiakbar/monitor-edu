@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class FinishedContentByStudent extends Model
+class CompletedContentByStudent extends Model
 {
     use HasFactory;
 

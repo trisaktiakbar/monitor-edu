@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>Dashboard</h1>
@@ -129,13 +129,14 @@
                 </div>
             </div>
             <div class="col-md-4">
-                <x-admin.card-recent-activities></x-admin.card-recent-activities>
+                <x-admin-teacher.shared.card-recent-activities></x-admin-teacher.shared.card-recent-activities>
 
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">Students by Gender</h5>
 
-                        <x-admin.doughnut-chart :id="'studentStatisticByGender'"></x-admin.doughnut-chart>
+                        <x-admin-teacher.shared.doughnut-chart :id="'studentStatisticByGender'"
+                            :data="$chart_data_students_by_gender"></x-admin-teacher.shared.doughnut-chart>
 
                     </div>
                 </div>
@@ -160,4 +161,4 @@
         </div>
     </section>
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>

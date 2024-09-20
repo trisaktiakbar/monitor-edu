@@ -11,6 +11,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
@@ -68,9 +69,9 @@ class User extends Authenticatable
         return $this->hasMany(LatestStudentAccess::class, 'student_id');
     }
 
-    public function studentActivityPoint(): HasMany
+    public function studentActivityPoint(): HasOne
     {
-        return $this->hasMany(StudentActivityPoint::class, 'student_id');
+        return $this->HasOne(StudentActivityPoint::class, 'student_id');
     }
 
     public function seenNotification(): HasMany

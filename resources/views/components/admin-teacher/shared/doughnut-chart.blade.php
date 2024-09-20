@@ -1,6 +1,6 @@
 @props(['data', 'id'])
 
-<div id="{{ $id }}" style="min-height: 300px;" class="echart"></div>
+<div id="{{ $id }}" style="min-height: 280px;" class="echart"></div>
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -15,7 +15,11 @@
             color: [
                 'rgb(255, 99, 132)',
                 'rgb(54, 162, 235)',
-                'rgb(255, 205, 86)'
+                'rgb(255, 205, 86)',
+                'rgba(75, 192, 192)',
+                'rgba(255, 159, 64)',
+                'rgba(153, 102, 255)',
+                'rgba(201, 203, 207)'
             ],
             series: [{
                 name: 'Gender',

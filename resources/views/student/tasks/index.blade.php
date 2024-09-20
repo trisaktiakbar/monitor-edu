@@ -109,11 +109,11 @@
 
         // Kirim data via AJAX
         $.ajax({
-            url: '/finished-content-by-student/update',
+            url: '/completed-content-by-student/update',
             type: 'POST',
             data: formData,
             success: function(response) {
-                console.log('Success finished content entry');
+                console.log('Success');
             },
             error: function(xhr) {
                 console.log(xhr.responseJSON.message);

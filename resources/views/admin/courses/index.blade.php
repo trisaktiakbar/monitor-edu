@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>Courses</h1>
@@ -15,16 +15,11 @@
         <div class="row">
             <div class="col-md-8">
                 @forelse ($student_classes as $student_class)
-                    <div class="mb-2">
-                        <div class="d-flex justify-content-between align-items-center pt-3">
-                            <div>
-                                <h5 class="card-title py-0 ">{{ $student_class->class_name }}</h5>
-                                @if ($student_class->description)
-                                    <p class="small pb-0 mb-0">{{ $student_class->description }}</p>
-                                @endif
-                            </div>
-
-                        </div>
+                    <div class="mb-2 pt-3">
+                        <h5 class="card-title py-0 ">{{ $student_class->class_name }}</h5>
+                        @if ($student_class->description)
+                            <p class="small pb-0 mb-0">{{ $student_class->description }}</p>
+                        @endif
                     </div>
 
                     <div class="card mb-3 pt-3 px-3">
@@ -101,8 +96,8 @@
 
             </div>
             <div class="col-md-4">
-                <x-admin.card-recent-activities></x-admin.card-recent-activities>
+                <x-admin-teacher.shared.card-recent-activities></x-admin-teacher.shared.card-recent-activities>
             </div>
     </section>
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>

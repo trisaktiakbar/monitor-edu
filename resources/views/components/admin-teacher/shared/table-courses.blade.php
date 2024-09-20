@@ -17,12 +17,15 @@
                             style="text-align: start">{{ $course->title }}</a>
                     </td>
                     <td>
-                        <a href="" class="text-dark fw-bold text-nowrap" style="text-align: start">
-                            <i class="bi bi-person-fill text-primary"></i> {{ $course->teacher->name }}
+                        <a href="/admin/teachers/show/{{ $course->teacher->username }}"
+                            class="text-dark fw-bold text-nowrap" style="text-align: start">
+                            <i class="bi bi-person-fill text-primary"></i>
+                            {{ $course->teacher->first_name . ' ' . $course->teacher->last_name }}
                         </a>
                     </td>
-                    <td class="text-nowrap">{{ count($course->studentClass->student) }}
-                        student{{ count($course->studentClass->student) > 1 ? 's' : '' }}</td>
+                    <td class="text-nowrap">
+                        {{ count($course->studentClass->student) }}
+                        {{ count($course->studentClass->student) > 1 ? 'students' : 'student' }}</td>
                 </tr>
             @endforeach
         </tbody>

@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>{{ $content_entry->title }}</h1>
@@ -436,19 +436,20 @@
             <div class="col-md-4">
                 <div class="row">
                     <div class="col-sm-6 col-md-12">
-                        <x-admin.courses.card-course-detail :course="$content_entry->courseEntry->course" :num_modules="$num_modules"
-                            :num_tasks="$num_tasks"></x-admin.courses.card-course-detail>
+                        <x-admin-teacher.shared.courses.card-course-detail :course="$content_entry->courseEntry->course" :num_modules="$num_modules"
+                            :num_tasks="$num_tasks"></x-admin-teacher.shared.courses.card-course-detail>
                     </div>
 
                     <div class="col-sm-6 col-md-12">
-                        <x-admin.courses.card-latest-student-access
-                            :latest_student_accesses="$latest_student_accesses"></x-admin.courses.card-latest-student-access>
+                        <x-admin-teacher.shared.courses.card-latest-student-access
+                            :latest_student_accesses="$latest_student_accesses"></x-admin-teacher.shared.courses.card-latest-student-access>
 
                         <div class="card">
                             <div class="card-body">
                                 <h5 class="card-title">Students Statistics <span>| by Gender</span></h5>
 
-                                <x-admin.doughnut-chart :id="'studentStatisticByGender'"></x-admin.doughnut-chart>
+                                <x-admin-teacher.shared.doughnut-chart
+                                    :id="'studentStatisticByGender'"></x-admin-teacher.shared.doughnut-chart>
 
                             </div>
                         </div>
@@ -498,7 +499,7 @@
 
 
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>
 
 @error('title')
     <script>

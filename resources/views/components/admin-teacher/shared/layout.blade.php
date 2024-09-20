@@ -39,18 +39,18 @@
 
 <body>
 
-    <x-admin.navbar></x-admin.navbar>
+    <x-admin-teacher.shared.navbar></x-admin-teacher.shared.navbar>
 
-    <x-admin.sidebar></x-admin.sidebar>
+    <x-admin-teacher.shared.sidebar></x-admin-teacher.shared.sidebar>
 
 
     <main id="main" class="main">
         {{ $slot }}
     </main>
 
-    <x-admin.footer></x-admin.footer>
-    <x-admin.logout-modal></x-admin.logout-modal>
-    <x-admin.btn-to-top></x-admin.btn-to-top>
+    <x-admin-teacher.shared.footer></x-admin-teacher.shared.footer>
+    <x-admin-teacher.shared.logout-modal></x-admin-teacher.shared.logout-modal>
+    <x-admin-teacher.shared.btn-to-top></x-admin-teacher.shared.btn-to-top>
 
 
 

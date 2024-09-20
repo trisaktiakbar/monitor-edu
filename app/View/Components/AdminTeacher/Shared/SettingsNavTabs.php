@@ -1,13 +1,12 @@
 <?php
 
-namespace App\View\Components\Admin;
+namespace App\View\Components\AdminTeacher\Shared;
 
 use Closure;
-use App\Models\User;
-use Illuminate\View\Component;
 use Illuminate\Contracts\View\View;
+use Illuminate\View\Component;
 
-class TableStudents extends Component
+class SettingsNavTabs extends Component
 {
     /**
      * Create a new component instance.
@@ -22,6 +21,6 @@ class TableStudents extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.admin.table-students');
+        return view('components.admin-teacher.shared.settings-nav-tabs');
     }
 }

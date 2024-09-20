@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>Profile</h1>
@@ -16,7 +16,7 @@
         <div class="card recent-sales overflow-auto">
             <div class="card-body pt-3">
 
-                <x-admin.settings-nav-tabs></x-admin.settings-nav-tabs>
+                <x-admin-teacher.shared.settings-nav-tabs></x-admin-teacher.shared.settings-nav-tabs>
 
                 <form action="/admin/profile/update" method="post" enctype="multipart/form-data">
                     @csrf
@@ -268,7 +268,7 @@
 
     </section>
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>
 
 @if (session('success'))
     <div class="modal fade" id="alertModal" tabindex="-1" aria-labelledby="alertModalLabel" aria-hidden="true">

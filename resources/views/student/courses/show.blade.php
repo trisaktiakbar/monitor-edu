@@ -121,7 +121,7 @@
                                                     <div class="form-check d-flex justify-content-center">
                                                         <input class="form-check-input content-entry-checkbox"
                                                             type="checkbox" data-slug="{{ $content_entry->slug }}"
-                                                            {{ $content_entry->finishedContentByStudent->where('content_entry_id', $content_entry->id)->where('student_id', Auth::user()->id)->count() > 0? 'checked': '' }} />
+                                                            {{ $content_entry->completedContentByStudent->where('content_entry_id', $content_entry->id)->where('student_id', Auth::user()->id)->count() > 0? 'checked': '' }} />
                                                     </div>
                                                 </div>
                                             </a>
@@ -182,11 +182,11 @@
 
         // Kirim data via AJAX
         $.ajax({
-            url: '/finished-content-by-student/update',
+            url: '/completed-content-by-student/update',
             type: 'POST',
             data: formData,
             success: function(response) {
-                console.log('Success finished content entry');
+                console.log('Success');
             },
             error: function(xhr) {
                 console.log(xhr.responseJSON.message);

@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>Dashboard</h1>
@@ -93,4 +93,4 @@
         </div>
     </section>
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>

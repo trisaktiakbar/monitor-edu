@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>CCTV</h1>
@@ -189,4 +189,4 @@
 
 
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>

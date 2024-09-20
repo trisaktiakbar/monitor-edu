@@ -1,13 +1,12 @@
 <?php
 
-namespace App\View\Components\Admin;
+namespace App\View\Components\AdminTeacher\Shared;
 
 use Closure;
-use App\Models\User;
-use Illuminate\View\Component;
 use Illuminate\Contracts\View\View;
+use Illuminate\View\Component;
 
-class TableTeachers extends Component
+class DoughnutChart extends Component
 {
     /**
      * Create a new component instance.
@@ -22,8 +21,6 @@ class TableTeachers extends Component
      */
     public function render(): View|Closure|string
     {
-        $teachers = User::where('role', "=", "teacher")->orderBy('first_name')->get();
-
-        return view('components.admin.table-teachers', compact('teachers'));
+        return view('components.admin-teacher.shared.doughnut-chart');
     }
 }

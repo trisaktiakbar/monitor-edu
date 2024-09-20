@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>Dashboard</h1>
@@ -204,9 +204,9 @@
 
             </div>
             <div class="col-md-4">
-                <x-admin.card-recent-activities></x-admin.card-recent-activities>
+                <x-admin-teacher.shared.card-recent-activities></x-admin-teacher.shared.card-recent-activities>
             </div>
         </div>
     </section>
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>

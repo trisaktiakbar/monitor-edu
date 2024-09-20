@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components\Admin;
+namespace App\View\Components\AdminTeacher\Shared;
 
 use App\Models\Course;
 use App\Models\StudentClass;
@@ -19,6 +19,6 @@ class Sidebar extends Component
         $courses = Course::latest()->get();
         $student_classes = StudentClass::orderBy('class_name')->get();
 
-        return view('components.admin.sidebar', compact('courses', 'student_classes'));
+        return view('components.admin-teacher.shared.sidebar', compact('courses', 'student_classes'));
     }
 }

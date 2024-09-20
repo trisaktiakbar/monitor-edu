@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>Dashboard</h1>
@@ -33,7 +33,7 @@
                         <a href="/admin/teachers/new-teacher" class="btn btn-primary btn-sm mb-3"><i
                                 class="bi bi-plus-lg"></i>&ensp;Add New Teacher</a>
 
-                        <x-admin.table-teachers></x-admin.table-teachers>
+                        <x-admin-teacher.shared.table-teachers></x-admin-teacher.shared.table-teachers>
 
                     </div>
 
@@ -43,8 +43,8 @@
 
             </div>
             <div class="col-md-4">
-                <x-admin.card-recent-activities></x-admin.card-recent-activities>
+                <x-admin-teacher.shared.card-recent-activities></x-admin-teacher.shared.card-recent-activities>
             </div>
     </section>
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>

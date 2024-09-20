@@ -6,9 +6,9 @@ use App\Models\ContentEntry;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-use App\Models\FinishedContentByStudent;
+use App\Models\CompletedContentByStudent;
 
-class FinishedContentByStudentController extends Controller
+class CompletedContentByStudentController extends Controller
 {
     public function update(Request $req)
     {
@@ -20,7 +20,7 @@ class FinishedContentByStudentController extends Controller
         $content_entry = ContentEntry::where('slug', $req->slug)->firstOrFail();
 
         if ($req->status) {
-            FinishedContentByStudent::updateOrCreate(
+            CompletedContentByStudent::updateOrCreate(
                 [
                     'content_entry_id' => $content_entry->id,
                     'student_id' => Auth::user()->id
@@ -31,7 +31,7 @@ class FinishedContentByStudentController extends Controller
                 ]
             );
         } else {
-            FinishedContentByStudent::where('content_entry_id', $content_entry->id)->where('student_id', Auth::user()->id)->delete();
+            CompletedContentByStudent::where('content_entry_id', $content_entry->id)->where('student_id', Auth::user()->id)->delete();
         }
 
         return response()->json(['success' =>  'coba']);

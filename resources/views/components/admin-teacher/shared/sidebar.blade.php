@@ -52,11 +52,7 @@
             </a>
             <ul id="analytics-nav" class="nav-content {{ request()->is('admin/analytics*') ? '' : 'collapse' }}"
                 data-bs-parent="#sidebar-nav">
-                <li class="my-1">
-                    <a href="#">
-                        <i class="bi bi-plus fs-6"></i><span>New Class</span>
-                    </a>
-                </li>
+
                 @foreach ($student_classes as $student_class)
                     <li>
                         <a class="{{ request()->is('admin/analytics/show/' . $student_class->slug) ? 'active' : '' }}"

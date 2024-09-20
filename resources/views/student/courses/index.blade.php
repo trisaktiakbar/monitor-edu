@@ -36,8 +36,8 @@
                                         </p>
 
                                         @php
-                                            $totalFinishedContent = $course->courseEntry
-                                                ->pluck('contentEntry.*.finishedContentByStudent')
+                                            $totalCompletedContent = $course->courseEntry
+                                                ->pluck('contentEntry.*.completedContentByStudent')
                                                 ->flatten()
                                                 ->where('student_id', Auth::user()->id)
                                                 ->count();
@@ -49,7 +49,7 @@
 
                                             $progressPercentage =
                                                 $totalContentEntries > 0
-                                                    ? round(($totalFinishedContent * 100) / $totalContentEntries)
+                                                    ? round(($totalCompletedContent * 100) / $totalContentEntries)
                                                     : 0;
                                         @endphp
 

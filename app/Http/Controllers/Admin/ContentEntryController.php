@@ -40,9 +40,9 @@ class ContentEntryController extends Controller
         $num_tasks = 0;
         $num_modules = 0;
 
-        foreach ($course->courseEntry as $course_entry) {
+        foreach ($course->courseEntry as $courseEntry) {
 
-            $content_entries = $course_entry->contentEntry;
+            $content_entries = $courseEntry->contentEntry;
 
             foreach ($content_entries as $content_entry) {
                 if ($content_entry->enable_submission == true) {

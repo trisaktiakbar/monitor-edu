@@ -1,4 +1,4 @@
-<x-admin.layout>
+<x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
         <h1>Dashboard</h1>
@@ -152,8 +152,8 @@
                             <div class="card-body">
                                 <h5 class="card-title">Students Statistic <span>| By Class</span></h5>
 
-                                <x-admin.bar-chart :id="'studentStatisticByClass'" :labels="$class_name_labels" :data="$students_count">
-                                </x-admin.bar-chart>
+                                <x-admin-teacher.shared.bar-chart :id="'studentStatisticByClass'" :labels="$class_name_labels" :data="$students_count">
+                                </x-admin-teacher.shared.bar-chart>
                             </div>
 
                         </div>
@@ -165,7 +165,8 @@
                             <div class="card-body">
                                 <h5 class="card-title">Teachers <span>| Guru</span></h5>
 
-                                <x-admin.table-teachers :teachers="$teachers"></x-admin.table-teachers>
+                                <x-admin-teacher.shared.table-teachers
+                                    :teachers="$teachers"></x-admin-teacher.shared.table-teachers>
 
                             </div>
 
@@ -178,7 +179,8 @@
                             <div class="card-body pb-0 overflow-x-hidden">
                                 <h5 class="card-title">Online Classes <span>| Kelas Online</span></h5>
 
-                                <x-admin.table-courses :courses="$courses"></x-admin.table-courses>
+                                <x-admin-teacher.shared.table-courses
+                                    :courses="$courses"></x-admin-teacher.shared.table-courses>
 
                             </div>
 
@@ -189,7 +191,7 @@
             </div>
 
             <div class="col-lg-4">
-                <x-admin.card-recent-activities></x-admin.card-recent-activities>
+                <x-admin-teacher.shared.card-recent-activities></x-admin-teacher.shared.card-recent-activities>
 
 
                 <div class="card">
@@ -209,15 +211,16 @@
 
                     <div class="card-body pb-0">
                         <h5 class="card-title">Students Statistic <span>| By Gender</span></h5>
-                        <x-admin.doughnut-chart :id="'studentStatisticByGender'" :data="$chart_data_students_by_gender"></x-admin.doughnut-chart>
+                        <x-admin-teacher.shared.doughnut-chart :id="'studentStatisticByGender'"
+                            :data="$chart_data_students_by_gender"></x-admin-teacher.shared.doughnut-chart>
 
                     </div>
                 </div>
 
-                <x-admin.card-last-seen :users="$students_last_seen"></x-admin.card-last-seen>
+                <x-admin-teacher.shared.card-last-seen :users="$students_last_seen"></x-admin-teacher.shared.card-last-seen>
             </div>
 
         </div>
     </section>
 
-</x-admin.layout>
+</x-admin-teacher.shared.layout>

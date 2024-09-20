@@ -1,12 +1,12 @@
 <?php
 
-namespace App\View\Components\Admin;
+namespace App\View\Components\AdminTeacher\Shared;
 
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
-class SettingsNavTabs extends Component
+class RadialBarChart extends Component
 {
     /**
      * Create a new component instance.
@@ -21,6 +21,6 @@ class SettingsNavTabs extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.admin.settings-nav-tabs');
+        return view('components.admin-teacher.shared.radial-bar-chart');
     }
 }

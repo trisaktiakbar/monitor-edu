@@ -36,9 +36,9 @@ class ContentEntry extends Model
         return $this->hasMany(RecentActivity::class, 'content_entry_id');
     }
 
-    public function finishedContentByStudent(): HasMany
+    public function completedContentByStudent(): HasMany
     {
-        return $this->hasMany(FinishedContentByStudent::class, 'content_entry_id');
+        return $this->hasMany(CompletedContentByStudent::class, 'content_entry_id');
     }
 
     public function contentEntryFile(): HasMany

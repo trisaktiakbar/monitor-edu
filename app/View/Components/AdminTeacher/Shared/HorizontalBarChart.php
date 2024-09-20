@@ -1,12 +1,12 @@
 <?php
 
-namespace App\View\Components\Admin;
+namespace App\View\Components\AdminTeacher\Shared;
 
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
-class pie-chart extends Component
+class HorizontalBarChart extends Component
 {
     /**
      * Create a new component instance.
@@ -21,6 +21,6 @@ class pie-chart extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.admin.pie-chart');
+        return view('components.admin-teacher.shared.horizontal-bar-chart');
     }
 }
