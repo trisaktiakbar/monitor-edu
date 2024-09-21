@@ -19,19 +19,19 @@ class StudentController extends Controller
     public function index(): View
     {
         $student_classes = StudentClass::orderBy('class_name')->get();
-        return view('admin.students.index', compact('student_classes'));
+        return view('admin-teacher.shared.students.index', compact('student_classes'));
     }
 
     public function create(): View
     {
         $student_classes = StudentClass::orderBy('class_name')->get();
-        return view('admin.students.create', compact('student_classes'));
+        return view('admin-teacher.shared.students.create', compact('student_classes'));
     }
 
     public function edit(Request $request): View
     {
         $student = User::where('role', 'student')->where('username', $request->route('student_username'))->first();
-        return view('admin.students.edit', compact('student'));
+        return view('admin-teacher.shared.students.edit', compact('student'));
     }
 
     public function update(Request $request): RedirectResponse
@@ -104,6 +104,6 @@ class StudentController extends Controller
     {
         $student = User::where('role', 'student')->where('username', $req->route('student_username'))
             ->firstOrFail();
-        return view('admin.students.show', compact('student'));
+        return view('admin-teacher.shared.students.show', compact('student'));
     }
 }

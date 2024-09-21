@@ -35,6 +35,9 @@
                                 @elseif (Auth::user()->role === 'student')
                                     <a class="nav-link py-1 py-lg-0 text-purple" href="/student"><i
                                             class="fa fa-th-large"></i>&ensp;Dashboard</a>
+                                @elseif (Auth::user()->role === 'teacher')
+                                    <a class="nav-link py-1 py-lg-0 text-purple" href="/teacher"><i
+                                            class="fa fa-th-large"></i>&ensp;Dashboard</a>
                                 @endif
                             </li>
                         @else
@@ -51,6 +54,9 @@
                                             class="fs-large">Dashboard</span></a>
                                 @elseif (Auth::user()->role === 'student')
                                     <a class="primary_btn my-4 btn-navbar" href="/student"><span
+                                            class="fs-large">Dashboard</span></a>
+                                @elseif (Auth::user()->role === 'teacher')
+                                    <a class="primary_btn my-4 btn-navbar" href="/teacher"><span
                                             class="fs-large">Dashboard</span></a>
                                 @endif
                             </li>

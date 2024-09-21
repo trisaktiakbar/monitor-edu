@@ -21,7 +21,7 @@
                 <div class="activity-content lh-lg">
 
                     @if ($recent_activity->studentClass)
-                        <a href="/admin/teachers/show/{{ $recent_activity->updatedBy->username }}"
+                        <a href="/{{ Auth::user()->role }}/teachers/show/{{ $recent_activity->updatedBy->username }}"
                             class="text-dark fw-bold">
                             {{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
                         </a>
@@ -36,7 +36,7 @@
                     @endif
 
                     @if ($recent_activity->course)
-                        <a href="/admin/students/show/{{ $recent_activity->updatedBy->username }}"
+                        <a href="/{{ Auth::user()->role }}/students/show/{{ $recent_activity->updatedBy->username }}"
                             class="text-dark fw-bold">
                             {{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
                         </a>
@@ -50,7 +50,7 @@
                     @endif
 
                     @if ($recent_activity->courseEntry)
-                        <a href="/admin/students/show/{{ $recent_activity->updatedBy->username }}"
+                        <a href="/{{ Auth::user()->role }}/students/show/{{ $recent_activity->updatedBy->username }}"
                             class="text-dark fw-bold">
                             {{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
                         </a>
@@ -67,7 +67,7 @@
                     @endif
 
                     @if ($recent_activity->contentEntry)
-                        <a href="/admin/students/show/{{ $recent_activity->updatedBy->username }}"
+                        <a href="/{{ Auth::user()->role }}/students/show/{{ $recent_activity->updatedBy->username }}"
                             class="text-dark fw-bold">
                             {{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
                         </a>

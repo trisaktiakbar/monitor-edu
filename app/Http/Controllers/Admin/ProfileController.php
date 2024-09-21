@@ -14,7 +14,7 @@ class ProfileController extends Controller
     public function index()
     {
         $profile = User::where('id', Auth::user()->id)->firstOrFail();
-        return view('admin.profile.index', compact('profile'));
+        return view('admin-teacher.shared.profile.index', compact('profile'));
     }
 
 

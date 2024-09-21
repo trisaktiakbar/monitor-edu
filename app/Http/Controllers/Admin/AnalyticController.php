@@ -68,7 +68,7 @@ class AnalyticController extends Controller
             $studentActivityPointsChartData['labels'][] =  $student_activity_point->first_name . " " . $student_activity_point->last_name;
         }
 
-        return view('admin.analytics.index', compact(
+        return view('admin-teacher.shared.analytics.index', compact(
             'modulesTasksChartData',
             'numberOfContentsChartData',
             'studentActivityPointsChartData',

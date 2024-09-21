@@ -14,33 +14,37 @@
             @forelse ($teachers as $teacher)
                 <tr class="text-nowrap">
                     <td style="vertical-align: middle">
-                        <a href="/admin/teachers/show/{{ $teacher->username }}">
+                        <a href="/{{ Auth::user()->role }}/teachers/show/{{ $teacher->username }}">
 
                             @if ($teacher->photo)
                                 <img style="width:40px; height:40px; object-position: center top"
                                     src="{{ @asset(env('STORAGE_PATH') . '/profile/photo/' . $teacher->photo) }}"
                                     class="rounded-circle object-cover">
                             @elseif ($teacher->gender === 'male')
-                                <img style="width:40px; height:40px" src="/assets/admin/img/icons/avatar-male.svg">
+                                <img style="width:40px; height:40px"
+                                    src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg">
                             @else
-                                <img style="width:40px; height:40px" src="/assets/admin/img/icons/avatar-female.svg">
+                                <img style="width:40px; height:40px"
+                                    src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg">
                             @endif
                         </a>
                     </td>
                     <td style="vertical-align: middle">
-                        <a class="text-dark" href="/admin/teachers/show/{{ $teacher->username }}">
+                        <a class="text-dark" href="/{{ Auth::user()->role }}/teachers/show/{{ $teacher->username }}">
                             {{ $teacher->first_name . ' ' . $teacher->last_name }}
                         </a>
                     </td>
                     <td style="vertical-align: middle">
-                        <a class="text-dark" href="/admin/teachers/show/{{ $teacher->username }}">
+                        <a class="text-dark" href="/{{ Auth::user()->role }}/teachers/show/{{ $teacher->username }}">
                             {{ $teacher->username }}
                         </a>
                     </td>
                     <td style="vertical-align: middle">{{ $teacher->email }}</td>
-                    <td style="vertical-align: middle">{{ $teacher->last_seen }}</td>
                     <td style="vertical-align: middle">
-                        <a href="/admin/teachers/edit/{{ $teacher->username }}"
+                        {{ $teacher->last_seen ? \Carbon\Carbon::parse($teacher->last_seen)->diffForHumans() : '' }}
+                    </td>
+                    <td style="vertical-align: middle">
+                        <a href="/{{ Auth::user()->role }}/teachers/edit/{{ $teacher->username }}"
                             class="btn btn-warning btn-sm text-white my-1" title="Edit"><i
                                 class="bi bi-pencil-fill"></i></a>
                         <button type="button" class="btn btn-danger btn-sm my-1" title="Delete" data-bs-toggle="modal"
@@ -66,7 +70,9 @@
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary"
                                             data-bs-dismiss="modal">Close</button>
-                                        <form action="/admin/teachers/delete/{{ $teacher->username }}" method="post">
+                                        <form
+                                            action="/{{ Auth::user()->role }}/teachers/delete/{{ $teacher->username }}"
+                                            method="post">
                                             @csrf
                                             @method('DELETE')
 

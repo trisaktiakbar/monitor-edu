@@ -13,8 +13,8 @@
 
 
     <!-- Favicons -->
-    <link href="/assets/admin/img/favicon.png" rel="icon">
-    <link href="/assets/admin/img/apple-touch-icon.png" rel="apple-touch-icon">
+    <link href="/assets/{{ Auth::user()->role }}/img/favicon.png" rel="icon">
+    <link href="/assets/{{ Auth::user()->role }}/img/apple-touch-icon.png" rel="apple-touch-icon">
 
     <!-- Google Fonts -->
     <link href="https://fonts.gstatic.com" rel="preconnect">
@@ -23,17 +23,17 @@
         rel="stylesheet">
 
     <!-- Vendor CSS Files -->
-    <link href="/assets/admin/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="/assets/admin/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-    <link href="/assets/admin/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-    <link href="/assets/admin/vendor/quill/quill.snow.css" rel="stylesheet">
-    <link href="/assets/admin/vendor/quill/quill.bubble.css" rel="stylesheet">
-    <link href="/assets/admin/vendor/remixicon/remixicon.css" rel="stylesheet">
-    <link href="/assets/admin/vendor/simple-datatables/style.css" rel="stylesheet">
+    <link href="/assets/{{ Auth::user()->role }}/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/{{ Auth::user()->role }}/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="/assets/{{ Auth::user()->role }}/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="/assets/{{ Auth::user()->role }}/vendor/quill/quill.snow.css" rel="stylesheet">
+    <link href="/assets/{{ Auth::user()->role }}/vendor/quill/quill.bubble.css" rel="stylesheet">
+    <link href="/assets/{{ Auth::user()->role }}/vendor/remixicon/remixicon.css" rel="stylesheet">
+    <link href="/assets/{{ Auth::user()->role }}/vendor/simple-datatables/style.css" rel="stylesheet">
     <link href="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone.css" rel="stylesheet" type="text/css" />
 
     <!-- Template Main CSS File -->
-    <link href="/assets/admin/css/style.css" rel="stylesheet">
+    <link href="/assets/{{ Auth::user()->role }}/css/style.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
@@ -54,18 +54,18 @@
 
 
 
-    <script src="/assets/admin/vendor/apexcharts/apexcharts.min.js"></script>
-    <script src="/assets/admin/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="/assets/admin/vendor/chart.js/chart.umd.js"></script>
-    <script src="/assets/admin/vendor/echarts/echarts.min.js"></script>
-    <script src="/assets/admin/vendor/quill/quill.js"></script>
-    <script src="/assets/admin/vendor/simple-datatables/simple-datatables.js"></script>
-    <script src="/assets/admin/vendor/tinymce/tinymce.min.js"></script>
-    <script src="/assets/admin/vendor/php-email-form/validate.js"></script>
-    <script src="/assets/admin/vendor/dropzone/dropzone-min.js"></script>
-    <script src="/assets/admin/js/initialize-dropzone.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/vendor/apexcharts/apexcharts.min.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/vendor/chart.js/chart.umd.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/vendor/echarts/echarts.min.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/vendor/quill/quill.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/vendor/simple-datatables/simple-datatables.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/vendor/tinymce/tinymce.min.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/vendor/php-email-form/validate.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/vendor/dropzone/dropzone-min.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/js/initialize-dropzone.js"></script>
 
-    <script src="/assets/admin/js/main.js"></script>
+    <script src="/assets/{{ Auth::user()->role }}/js/main.js"></script>
 
 
 </body>

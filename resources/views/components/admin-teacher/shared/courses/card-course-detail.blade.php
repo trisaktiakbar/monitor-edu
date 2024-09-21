@@ -1,7 +1,7 @@
 @props(['course', 'num_modules', 'num_tasks'])
 
 <div class="card">
-    <img src="{{ $course->cover_image ? asset(env('STORAGE_PATH') . '/course/cover-image/' . $course->cover_image) : '/assets/admin/img/img.png' }}"
+    <img src="{{ $course->cover_image ? asset(env('STORAGE_PATH') . '/course/cover-image/' . $course->cover_image) : '/assets/' . Auth::user()->role . '/img/img.png' }}"
         class="card-img-top object-cover rounded">
     <div class="card-body">
         <h5 class="card-title pb-0">{{ $course->title }}</h5>
@@ -33,7 +33,7 @@
                 </div>
 
                 <div class="text-nowrap">
-                    <a href="/admin/courses/{{ $course->studentClass->slug }}/edit/{{ $course->slug }}"
+                    <a href="/{{ Auth::user()->role }}/courses/{{ $course->studentClass->slug }}/edit/{{ $course->slug }}"
                         class="btn btn-primary text-white btn-sm" title="Edit">
                         <i class="bi bi-pencil-fill"></i><span>&ensp;Edit</span>
                     </a>

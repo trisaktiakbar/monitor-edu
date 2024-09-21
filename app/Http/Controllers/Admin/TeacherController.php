@@ -17,12 +17,12 @@ class TeacherController extends Controller
 {
     public function index(): View
     {
-        return view('admin.teachers.index');
+        return view('admin-teacher.shared.teachers.index');
     }
 
     public function create(): View
     {
-        return view('admin.teachers.create');
+        return view('admin-teacher.shared.teachers.create');
     }
 
     public function store(Request $request): RedirectResponse
@@ -56,7 +56,7 @@ class TeacherController extends Controller
     public function edit(Request $request): View
     {
         $teacher = User::where('role', 'teacher')->where('username', $request->route('teacher_username'))->first();
-        return view('admin.teachers.edit', compact('teacher'));
+        return view('admin-teacher.shared.teachers.edit', compact('teacher'));
     }
 
     public function update(Request $request): RedirectResponse
@@ -98,6 +98,6 @@ class TeacherController extends Controller
     {
         $teacher = User::where('role', 'teacher')->where('username', $req->route('teacher_username'))
             ->firstOrFail();
-        return view('admin.teachers.show', compact('teacher'));
+        return view('admin-teacher.shared.teachers.show', compact('teacher'));
     }
 }

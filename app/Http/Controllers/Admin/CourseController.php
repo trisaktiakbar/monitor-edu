@@ -36,7 +36,7 @@ class CourseController extends Controller
             ];
         })->toArray();
 
-        return view('admin.courses.index', compact(
+        return view('admin-teacher.shared.courses.index', compact(
             'courses',
             'student_classes',
             'recent_activities',
@@ -58,7 +58,7 @@ class CourseController extends Controller
             ];
         })->toArray();
 
-        return view('admin.courses.create', compact(
+        return view('admin-teacher.shared.courses.create', compact(
             'teachers',
             'student_class',
             'chart_data_students_by_gender'
@@ -75,11 +75,21 @@ class CourseController extends Controller
 
         $recent_activities = RecentActivity::latest()->get();
 
-        return view('admin.courses.edit', compact(
+        $chart_data_students_by_gender = User::where('role', 'student')->select('gender', DB::raw('COUNT(*) as total'))->groupBy('gender')->get();
+
+        $chart_data_students_by_gender = $chart_data_students_by_gender->map(function ($item) {
+            return [
+                'value' => $item->total,
+                'name' =>  Str::of($item->gender)->ucfirst()
+            ];
+        })->toArray();
+
+        return view('admin-teacher.shared.courses.edit', compact(
             'course',
             'teachers',
             'recent_activities',
-            'student_class'
+            'student_class',
+            'chart_data_students_by_gender'
         ));
     }
 
@@ -117,7 +127,7 @@ class CourseController extends Controller
             'course_id' => $course->id
         ]);
 
-        return redirect()->route('admin.courses');
+        return redirect()->route('admin-teacher.shared.courses');
     }
 
     public function update(Request $request): RedirectResponse
@@ -163,7 +173,7 @@ class CourseController extends Controller
             'course_id' => $course->id
         ]);
 
-        return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
+        return redirect()->route('admin-teacher.shared.courses.show', [$student_class->slug, $course->slug]);
     }
 
     public function show(Request $request): View
@@ -200,7 +210,7 @@ class CourseController extends Controller
         })->toArray();
 
         return view(
-            'admin.courses.show',
+            'admin-teacher.shared.courses.show',
             compact(
                 'student_class',
                 'course',
@@ -223,6 +233,6 @@ class CourseController extends Controller
 
         $course->delete();
 
-        return redirect()->route('admin.courses');
+        return redirect()->route('admin-teacher.shared.courses');
     }
 }

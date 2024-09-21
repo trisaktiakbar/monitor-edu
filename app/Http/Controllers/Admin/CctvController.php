@@ -14,7 +14,7 @@ class CctvController extends Controller
     {
         $cctvs = Cctv::latest()->get();
 
-    return view('admin.cctv.index', compact('cctvs'));
+        return view('admin-teacher.shared.cctv.index', compact('cctvs'));
     }
 
     public function store(Request $request)

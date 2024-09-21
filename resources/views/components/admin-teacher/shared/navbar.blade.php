@@ -2,7 +2,7 @@
 
     <div class="d-flex align-items-center justify-content-between">
         <a href="index.html" class="logo d-flex align-items-center">
-            <img src="/assets/admin/img/logo.png" alt="">
+            <img src="/assets/{{ Auth::user()->role }}/img/logo.png" alt="">
             <span class="d-none d-lg-block">EduSystem</span>
         </a>
         <i class="bi bi-list toggle-sidebar-btn"></i>
@@ -26,7 +26,7 @@
 
             <li class="nav-item dropdown">
 
-                <a class="nav-link nav-icon mx-2" href="/admin/profile" title="Settings">
+                <a class="nav-link nav-icon mx-2" href="{{ Auth::user()->role }}/profile" title="Settings">
                     <i class="bi bi-gear"></i>
                 </a>
 
@@ -59,12 +59,13 @@
                             class="message-item {{ $recent_activity->seenNotification->count() ? '' : 'bg-primary bg-opacity-10' }} ">
                             <a
                                 href="
-                            {{ $recent_activity->studentClass ? '/admin/students' : '' }}
-                            {{ $recent_activity->course ? '/admin/courses/' . $recent_activity->course->studentClass->slug . '/show/' . $recent_activity->course->slug : '' }}
-                            {{ $recent_activity->courseEntry ? '/admin/courses/' . $recent_activity->courseEntry->course->studentClass->slug . '/show/' . $recent_activity->courseEntry->course->slug : '' }}
-                            {{ $recent_activity->contentEntry ? '/admin/courses/' . $recent_activity->contentEntry->courseEntry->course->studentClass->slug . '/' . $recent_activity->contentEntry->courseEntry->course->slug . '/' . $recent_activity->contentEntry->courseEntry->slug . '/show/' . $recent_activity->contentEntry->slug : '' }}
+                            {{ $recent_activity->studentClass ? '/' . Auth::user()->role . '/students' : '' }}
+                            {{ $recent_activity->course ? '/' . Auth::user()->role . '/courses/' . $recent_activity->course->studentClass->slug . '/show/' . $recent_activity->course->slug : '' }}
+                            {{ $recent_activity->courseEntry ? '/' . Auth::user()->role . '/courses/' . $recent_activity->courseEntry->course->studentClass->slug . '/show/' . $recent_activity->courseEntry->course->slug : '' }}
+                            {{ $recent_activity->contentEntry ? '/' . Auth::user()->role . '/courses/' . $recent_activity->contentEntry->courseEntry->course->studentClass->slug . '/' . $recent_activity->contentEntry->courseEntry->course->slug . '/' . $recent_activity->contentEntry->courseEntry->slug . '/show/' . $recent_activity->contentEntry->slug : '' }}
                             ">
-                                <img src="/assets/admin/img/messages-3.jpg" alt="" class="rounded-circle">
+                                <img src="/assets/{{ Auth::user()->role }}/img/messages-3.jpg" alt=""
+                                    class="rounded-circle">
                                 <div>
 
                                     <h4>{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
@@ -161,10 +162,10 @@
                             alt="Profile" class="rounded-circle shadow-sm">
                     @else
                         @if (Auth::user()->gender === 'male')
-                            <img src="/assets/admin/img/icons/avatar-male.svg" alt="Profile"
+                            <img src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg" alt="Profile"
                                 class="rounded-circle shadow-sm">
                         @else
-                            <img src="/assets/admin/img/icons/avatar-female.svg" alt="Profile"
+                            <img src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg" alt="Profile"
                                 class="rounded-circle shadow-sm">
                         @endif
                     @endif
@@ -184,7 +185,7 @@
                     </li>
 
                     <li>
-                        <a class="dropdown-item d-flex align-items-center" href="/admin/courses">
+                        <a class="dropdown-item d-flex align-items-center" href="{{ Auth::user()->role }}/courses">
                             <i class="bi bi-mortarboard"></i>
                             <span>Class</span>
                         </a>
@@ -194,7 +195,7 @@
                     </li>
 
                     <li>
-                        <a class="dropdown-item d-flex align-items-center" href="/admin/profile">
+                        <a class="dropdown-item d-flex align-items-center" href="{{ Auth::user()->role }}/profile">
                             <i class="bi bi-person"></i>
                             <span>Profile</span>
                         </a>
@@ -204,7 +205,8 @@
                     </li>
 
                     <li>
-                        <a class="dropdown-item d-flex align-items-center" href="/admin/change-password">
+                        <a class="dropdown-item d-flex align-items-center"
+                            href="{{ Auth::user()->role }}/change-password">
                             <i class="bi bi-key"></i>
                             <span>Change Password</span>
                         </a>
@@ -240,7 +242,7 @@
         $('#notification-number').hide();
 
         $.ajax({
-            url: '/admin/update-seen-notification',
+            url: '{{ Auth::user()->role }}/update-seen-notification',
             type: 'POST',
             success: function(response) {
                 console.log('Success');

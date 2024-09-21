@@ -33,6 +33,8 @@ class AuthenticatedSessionController extends Controller
             return redirect('admin/dashboard');
         } else if ($request->user()->role === 'student') {
             return redirect('student/dashboard');
+        } else if ($request->user()->role === 'teacher') {
+            return redirect('teacher/dashboard');
         }
 
         return redirect()->intended(route('login'));

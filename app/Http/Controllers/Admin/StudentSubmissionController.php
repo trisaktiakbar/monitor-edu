@@ -49,7 +49,7 @@ class StudentSubmissionController extends Controller
             }
         }
 
-        return view('admin.courses.content-entry.student-submission.show', compact(
+        return view('admin-teacher.shared.courses.content-entry.student-submission.show', compact(
             'student_class',
             'course',
             'course_entry',

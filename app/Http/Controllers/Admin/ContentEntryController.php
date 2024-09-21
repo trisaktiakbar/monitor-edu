@@ -61,7 +61,7 @@ class ContentEntryController extends Controller
             ];
         })->toArray();
 
-        return view('admin.courses.content-entry.create', compact(
+        return view('admin-teacher.shared.courses.content-entry.create', compact(
             'student_class',
             'course',
             'course_entry',
@@ -111,7 +111,7 @@ class ContentEntryController extends Controller
             ];
         })->toArray();
 
-        return view('admin.courses.content-entry.edit', compact(
+        return view('admin-teacher.shared.courses.content-entry.edit', compact(
             'student_class',
             'course',
             'course_entry',
@@ -164,7 +164,7 @@ class ContentEntryController extends Controller
             ];
         })->toArray();
 
-        return view('admin.courses.content-entry.show', compact(
+        return view('admin-teacher.shared.courses.content-entry.show', compact(
             'student_class',
             'course',
             'course_entry',

@@ -12,7 +12,7 @@ class ChangePasswordController extends Controller
 {
     public function index()
     {
-        return view('admin.change-password.index');
+        return view('admin-teacher.shared.change-password.index');
     }
 
     public function update(Request $request)

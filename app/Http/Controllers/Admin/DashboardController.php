@@ -49,7 +49,7 @@ class DashboardController extends Controller
             ];
         })->toArray();
 
-        return view('admin.dashboard.index', compact(
+        return view('admin-teacher.shared.dashboard.index', compact(
             'student_classes',
             'courses',
             'students',
