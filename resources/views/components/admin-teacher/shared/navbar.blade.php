@@ -71,8 +71,7 @@
 
                                 @if ($recent_activity->updatedBy->photo)
                                     <img src="{{ env('STORAGE_PATH') . '/profile/photo/' . $recent_activity->updatedBy->photo }}"
-                                        alt="" class="rounded-circle"
-                                        style="width: 40px; height: 40px; object-fit:cover">
+                                        alt="" style="width: 40px; height: 40px;" class="">
                                 @elseif($recent_activity->updatedBy->gender === 'male')
                                     <img src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
                                         alt="" class="rounded-circle" style="width: 40px; height: 40px">
