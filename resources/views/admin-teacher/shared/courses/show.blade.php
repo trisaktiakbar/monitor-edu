@@ -115,7 +115,7 @@
                                                 <a href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/show/{{ $content_entry->slug }}"
                                                     class="content-entry-hover">
                                                     <div class="py-2">
-                                                        <div class="my-2 d-flex gap-3 ">
+                                                        <div class="my-2 d-flex gap-3 align-items-start">
                                                             @if ($content_entry->enable_submission)
                                                                 <img src="/assets/{{ Auth::user()->role }}/img/icons/icon-task.svg"
                                                                     class="object-contain" style="width: 32px;">
