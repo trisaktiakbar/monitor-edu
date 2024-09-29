@@ -543,7 +543,7 @@ h6 {
 }
 
 .header-nav .messages .message-item img {
-    /* margin: 0 20px 0 10px; */
+    margin: 0;
     height: 40px;
     width: 40px;
     object-fit: cover;
