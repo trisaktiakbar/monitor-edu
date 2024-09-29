@@ -41,7 +41,8 @@
                         {{ $student->username }}
                     </a>
                 </td>
-                <td style="vertical-align: middle">{{ $student->last_seen }}</td>
+                <td style="vertical-align: middle" class="text-center">
+                    {{ $student->last_seen ? \Carbon\Carbon::parse($student->last_seen)->diffForHumans() : '-' }}</td>
                 <td style="vertical-align: middle">
 
                     @if (Auth::user()->role === 'teacher')
@@ -62,9 +63,8 @@
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        <h1 class="modal-title fs-5" id="deleteModal{{ $student->id }}Label">Are
-                                            You
-                                            Sure
+                                        <h1 class="modal-title fs-5" id="deleteModal{{ $student->id }}Label">
+                                            Are You Sure ?
                                         </h1>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal"
                                             aria-label="Close"></button>

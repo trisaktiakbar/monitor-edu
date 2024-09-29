@@ -4,15 +4,17 @@
         <h1>Dashboard</h1>
         <nav>
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
-                <li class="breadcrumb-item"><a href="/admin/courses">Courses</a></li>
-                <li class="breadcrumb-item"><a href="/admin/courses">{{ $student_class->class_name }}</a></li>
-                <li class="breadcrumb-item"><a href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
+                <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/dashboard">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/courses">Courses</a></li>
+                <li class="breadcrumb-item"><a
+                        href="/{{ Auth::user()->role }}/courses">{{ $student_class->class_name }}</a></li>
+                <li class="breadcrumb-item"><a
+                        href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
                         {{ $course->title }}
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a
-                        href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">{{ $course_entry->title }}</a>
+                        href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">{{ $course_entry->title }}</a>
                 </li>
                 <li class="breadcrumb-item active">New Content</li>
             </ol>
@@ -91,7 +93,7 @@
                         <h5 class="card-title">Attachment</h5>
 
                         <form
-                            action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/upload-file"
+                            action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/upload-file"
                             method="post" enctype="multipart/form-data" id="file-upload"
                             class="dropzone border border-1">
                             @csrf
@@ -103,7 +105,7 @@
                         </form>
 
                         <div class="mt-4">
-                            <a href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}"
+                            <a href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}"
                                 type="button" class="btn btn-outline-secondary" title="Back">
                                 <i class="bi bi-chevron-left"></i>
                             </a>
@@ -194,7 +196,7 @@
         this.on("removedfile", function(file) {
             $.ajax({
                 type: 'POST',
-                url: '/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/remove-file',
+                url: '/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/remove-file',
                 data: {
                     filename: file.upload.filename
                 },
@@ -226,11 +228,12 @@
 
         $.ajax({
             type: "POST",
-            url: "/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/store",
+            url: "/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/store",
             data: formData,
             success: function(response) {
                 window.location.replace(
-                    '/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}')
+                    '/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}'
+                )
 
             },
             error: function(xhr, status, error) {

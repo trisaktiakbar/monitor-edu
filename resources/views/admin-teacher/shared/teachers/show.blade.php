@@ -1,7 +1,7 @@
 <x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
-        <h1>Dashboard</h1>
+        <h1>Teacher</h1>
         <nav>
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/dashboard">Dashboard</a></li>

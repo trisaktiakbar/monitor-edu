@@ -58,7 +58,9 @@ class AnalyticController extends Controller
             'labels' => []
         ];
 
-        $student_activity_points = $students->sortByDesc(function ($student) {
+        $student_activity_points = $students->sortBy(function ($student) {
+            return $student->first_name;
+        })->sortByDesc(function ($student) {
             return $student->studentActivityPoint ? $student->studentActivityPoint->points : 0;
         });
 

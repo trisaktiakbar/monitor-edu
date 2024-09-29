@@ -159,13 +159,14 @@
                 </div>
             </div>
 
-            <div class="divider text-start-center mb-3">
-                <div class="divider-text">
-                    <i class="bx bx-star"></i>
-                </div>
-            </div>
 
             @if ($content_entry->enable_submission)
+                <div class="divider text-start-center mb-3">
+                    <div class="divider-text">
+                        <i class="bx bx-star"></i>
+                    </div>
+                </div>
+
                 <h5 class="mt-4">Student Submission</h5>
 
                 <div class="card overflow-hidden">
@@ -273,7 +274,7 @@
                                         <strong>File Submissions</strong>
                                     </td>
                                     <td>
-                                        @if (isset($student_submission->studentSubmissionFile))
+                                        @if (isset($student_submission->studentSubmissionFile) && $student_submission->studentSubmissionFile->count())
                                             @foreach ($student_submission->studentSubmissionFile as $student_submission_file)
                                                 @if ($loop->first)
                                                     <div class="pt-3"></div>
@@ -438,8 +439,17 @@
                                             -
                                         @endif
                                     </td>
-
                                 </tr>
+                                <td>
+                                    <strong>Submission Feedback</strong>
+                                </td>
+                                <td>
+                                    @if (isset($student_submission->submission_feedback))
+                                        {{ $student_submission->submission_feedback }}
+                                    @else
+                                        -
+                                    @endif
+                                </td>
                             </tbody>
                         </table>
                         <div class="text-center my-3">
@@ -448,14 +458,17 @@
                                     class="btn btn-primary mt-3 mb-4">Add submission</a>
                             @else
                                 <a href="javascript:void(0)" class="btn btn-outline-primary mt-3 mb-4"
-                                    data-bs-toggle="modal" data-bs-target="#modalCenter">Remove submission</a>
+                                    data-bs-toggle="modal" data-bs-target="#removeSubmissionModal">Remove
+                                    submission</a>
 
                                 <!-- Modal -->
-                                <div class="modal fade" id="modalCenter" tabindex="-1" aria-hidden="true">
+                                <div class="modal fade" id="removeSubmissionModal" tabindex="-1"
+                                    aria-hidden="true">
                                     <div class="modal-dialog modal-dialog-centered" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h5 class="modal-title" id="modalCenterTitle">Are you sure ?</h5>
+                                                <h5 class="modal-title" id="removeSubmissionModalTitle">Are you sure ?
+                                                </h5>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                     aria-label="Close"></button>
                                             </div>
@@ -488,7 +501,359 @@
                 </div>
             @endif
 
+            <div class="divider text-start-center mb-3 mt-4">
+                <div class="divider-text">
+                    <i class="bx bx-message-dots"></i>
+                </div>
+            </div>
 
+            <h5 class="mt-4">Discussion</h5>
+
+            <button class="btn btn-primary btn-sm mb-4 mt-1" data-bs-toggle="modal"
+                data-bs-target="#modalNewDiscussion">+
+                New Discussion</button>
+
+            <div class="modal fade" id="modalNewDiscussion" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalNewDiscussionTitle">New Discussion</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+                        <form
+                            action="/student/courses/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/content-discussion/store"
+                            method="post">
+                            @csrf
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col mb-3">
+                                        <label for="discussion_subject" class="form-label">Discussion Subject</label>
+                                        <input type="text" id="discussion_subject" name="discussion_subject"
+                                            class="form-control" placeholder="Discussion Subject" required />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col mb-3">
+                                        <label for="discussion_subject" class="form-label">Discussion Text</label>
+                                        <textarea type="text" id="discussion_subject" name="discussion_text" class="form-control"
+                                            placeholder="Enter your opinion or question ..." rows="5" required></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            @foreach ($content_entry->contentDiscussion as $content_discussion)
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex gap-3 mb-3">
+                            <div>
+                                @if ($content_discussion->sentBy->photo)
+                                    <img src="{{ env('STORAGE_PATH') . '/profile/photo/' . $content_discussion->sentBy->photo }}"
+                                        class="rounded-circle" width="48" height="48" alt="">
+                                @elseif($content_discussion->sentBy->gender === 'male')
+                                    <img src="/assets/student/img/avatars/avatar-male.svg" class="rounded-circle"
+                                        width="48" height="48" alt="">
+                                @else
+                                    <img src="/assets/student/img/avatars/avatar-female.svg" class="rounded-circle"
+                                        width="48" height="48" alt="">
+                                @endif
+
+                            </div>
+                            <div>
+                                <h5 class="card-title">
+                                    {{ $content_discussion->sentBy->first_name . ' ' . $content_discussion->sentBy->last_name }}
+                                </h5>
+                                <div class="card-subtitle text-muted mb-3 text-capitalize">
+                                    {{ $content_discussion->sentBy->role }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-4 cursor-pointer" data-bs-toggle="modal"
+                            data-bs-target="#contentDiscussion{{ $content_discussion->id }}Modal">
+                            <h5 class="card-title">{{ $content_discussion->discussion_subject }}</h5>
+                            <p class="card-text">
+                                {!! nl2br(e($content_discussion->discussion_text)) !!}
+                            </p>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                @if ($content_discussion->contentDiscussionReply->count())
+                                    <a href="javascript:void(0)" class="card-link" data-bs-toggle="modal"
+                                        data-bs-target="#contentDiscussion{{ $content_discussion->id }}Modal">
+                                        {{ $content_discussion->contentDiscussionReply->count() }}
+                                        {{ $content_discussion->contentDiscussionReply->count() > 1 ? 'Answers' : 'Answer' }}
+                                    </a>
+                                @endif
+
+                                @if ($content_discussion->sentBy->id === Auth::user()->id)
+                                    <a href="javascript:void(0)" class="card-link" data-bs-toggle="modal"
+                                        data-bs-target="#deleteContentDiscussion{{ $content_discussion->id }}Modal">
+                                        Delete Discussion
+                                    </a>
+                                @endif
+
+                            </div>
+                            <div>
+                                <a
+                                    class="card-link text-muted">{{ $content_discussion->created_at->diffForHumans() }}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="contentDiscussion{{ $content_discussion->id }}Modal" tabindex="-1"
+                    aria-hidden="true" style="z-index: 1000000">
+                    <div class="modal-dialog modal-fullscreen" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="modalFullTitle">Discussion</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="container">
+
+                                    <div class="card border mb-4 cursor-pointer">
+                                        <div class="card-body">
+                                            <div class="d-flex gap-3 mb-3">
+                                                <div>
+                                                    @if ($content_discussion->sentBy->photo)
+                                                        <img src="{{ env('STORAGE_PATH') . '/profile/photo/' . $content_discussion->sentBy->photo }}"
+                                                            class="rounded-circle" width="48" height="48"
+                                                            alt="">
+                                                    @elseif($content_discussion->sentBy->gender === 'male')
+                                                        <img src="/assets/student/img/avatars/avatar-male.svg"
+                                                            class="rounded-circle" width="48" height="48"
+                                                            alt="">
+                                                    @else
+                                                        <img src="/assets/student/img/avatars/avatar-female.svg"
+                                                            class="rounded-circle" width="48" height="48"
+                                                            alt="">
+                                                    @endif
+
+                                                </div>
+                                                <div>
+                                                    <h5 class="card-title">
+                                                        {{ $content_discussion->sentBy->first_name . ' ' . $content_discussion->sentBy->last_name }}
+                                                    </h5>
+                                                    <div class="card-subtitle text-muted mb-3 text-capitalize">
+                                                        {{ $content_discussion->sentBy->role }}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-4" data-bs-toggle="modal"
+                                                data-bs-target="#contentDiscussion{{ $content_discussion->id }}Modal">
+                                                <h5 class="card-title">{{ $content_discussion->discussion_subject }}
+                                                </h5>
+                                                <p class="card-text">
+                                                    {{ $content_discussion->discussion_text }}
+                                                </p>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <div>
+                                                    <a href="javascript:void(0)" class="card-link"
+                                                        onclick="showModal('deleteContentDiscussion{{ $content_discussion->id }}Modal')">
+                                                        Delete Discussion
+                                                    </a>
+                                                </div>
+                                                <div>
+                                                    <a
+                                                        class="card-link text-muted">{{ $content_discussion->created_at->diffForHumans() }}</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <h5 class="mt-4">
+                                        {{ $content_discussion->contentDiscussionReply->count() }}
+                                        {{ $content_discussion->contentDiscussionReply->count() > 1 ? 'Answers' : 'Answer' }}
+                                    </h5>
+
+                                    @foreach ($content_discussion->contentDiscussionReply as $content_discussion_reply)
+                                        <div class="card mb-4 cursor-pointer border">
+                                            <div class="card-body">
+                                                <div class="d-flex gap-3 mb-3">
+                                                    <div>
+                                                        @if ($content_discussion_reply->repliedBy->photo)
+                                                            <img src="{{ env('STORAGE_PATH') . '/profile/photo/' . $content_discussion_reply->repliedBy->photo }}"
+                                                                class="rounded-circle" width="48" height="48"
+                                                                alt="">
+                                                        @elseif($content_discussion_reply->repliedBy->gender === 'male')
+                                                            <img src="/assets/student/img/avatars/avatar-male.svg"
+                                                                class="rounded-circle" width="48" height="48"
+                                                                alt="">
+                                                        @else
+                                                            <img src="/assets/student/img/avatars/avatar-female.svg"
+                                                                class="rounded-circle" width="48" height="48"
+                                                                alt="">
+                                                        @endif
+
+                                                    </div>
+                                                    <div>
+                                                        <h5 class="card-title">
+                                                            {{ $content_discussion_reply->repliedBy->first_name . ' ' . $content_discussion_reply->repliedBy->last_name }}
+                                                        </h5>
+                                                        <div class="card-subtitle text-muted mb-3 text-capitalize">
+                                                            {{ $content_discussion_reply->repliedBy->role }}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-4">
+                                                    <p class="card-text">
+                                                        {!! nl2br(e($content_discussion_reply->discussion_reply_text)) !!}
+                                                    </p>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <div>
+
+
+                                                        <a href="javascript:void(0)" class="card-link"
+                                                            onclick="showModal('deleteContentDiscussionReply{{ $content_discussion_reply->id }}Modal')">
+                                                            Delete
+                                                        </a>
+
+                                                    </div>
+                                                    <div>
+                                                        <a
+                                                            class="card-link text-muted">{{ $content_discussion->created_at->diffForHumans() }}</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+
+                                    <div class="card mb-5 border">
+                                        <div class="card-body">
+                                            <div class="d-flex gap-3 mb-3">
+                                                <div>
+                                                    @if (Auth::user()->photo)
+                                                        <img src="{{ env('STORAGE_PATH') . '/profile/photo/' . Auth::user()->photo }}"
+                                                            class="rounded-circle" width="48" height="48"
+                                                            alt="">
+                                                    @elseif(Auth::user()->gender === 'male')
+                                                        <img src="/assets/student/img/avatars/avatar-male.svg"
+                                                            class="rounded-circle" width="48" height="48"
+                                                            alt="">
+                                                    @else
+                                                        <img src="/assets/student/img/avatars/avatar-female.svg"
+                                                            class="rounded-circle" width="48" height="48"
+                                                            alt="">
+                                                    @endif
+
+                                                </div>
+                                                <div>
+                                                    <h5 class="card-title">
+                                                        {{ Auth::user()->first_name . ' ' . Auth::user()->last_name }}
+                                                    </h5>
+                                                    <div class="card-subtitle text-muted mb-3 text-capitalize">
+                                                        {{ Auth::user()->role }}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <form
+                                                action="/student/courses/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/content-discussion/reply/{{ $content_discussion->id }}/store"
+                                                method="post">
+                                                @csrf
+                                                <div class="mb-3">
+                                                    <textarea class="form-control" id="discussion_reply_text" name="discussion_reply_text" rows="5"
+                                                        placeholder="Enter your response ..."></textarea>
+                                                </div>
+
+                                                <button type="submit" class="btn btn-primary">Submit</button>
+
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="deleteContentDiscussion{{ $content_discussion->id }}Modal"
+                    style="background-color: rgba(33, 37, 41, 0.5); z-index: 1000000" tabindex="-1"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title"
+                                    id="deleteContentDiscussion{{ $content_discussion->id }}ModalTitle">
+                                    Delete Discussion ?
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                Are you sure you want to delete discussion
+                                <b>"{{ $content_discussion->discussion_subject }}"</b> ?
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+                                <form
+                                    action="/student/courses/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/content-discussion/delete/{{ $content_discussion->id }}"
+                                    method="post">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger">Delete Discussion</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                @foreach ($content_discussion->contentDiscussionReply as $content_discussion_reply)
+                    <div class="modal fade" style="background-color: rgba(33, 37, 41, 0.5); z-index: 1000000"
+                        id="deleteContentDiscussionReply{{ $content_discussion_reply->id }}Modal" tabindex="-1"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title"
+                                        id="deleteContentDiscussion{{ $content_discussion_reply->id }}ModalTitle">
+                                        Are You Sure ?
+                                    </h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to delete your reply?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                        Cancel
+                                    </button>
+                                    <form
+                                        action="/student/courses/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/content-discussion/reply/{{ $content_discussion->id }}/delete/{{ $content_discussion_reply->id }}"
+                                        method="post">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            @endforeach
 
         </div>
         <div class="col-lg-4">
@@ -505,6 +870,10 @@
 
     </div>
 
-
+    <script>
+        function showModal(id) {
+            new bootstrap.Modal(document.getElementById(id)).show();
+        }
+    </script>
 
 </x-student.layout>

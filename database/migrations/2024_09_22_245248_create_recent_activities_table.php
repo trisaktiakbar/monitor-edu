@@ -39,6 +39,26 @@ return new class extends Migration
                 indexName: 'recent_activities_content_entry_id'
             )->onUpdate('cascade')->onDelete('cascade');
 
+            $table->foreignId('teacher_id')->nullable()->constrained(
+                table: 'users',
+                indexName: 'recent_activities_teacher_id'
+            )->onUpdate('cascade')->onDelete('cascade');
+
+            $table->foreignId('student_id')->nullable()->constrained(
+                table: 'users',
+                indexName: 'recent_activities_student_id'
+            )->onUpdate('cascade')->onDelete('cascade');
+
+            $table->foreignId('content_discussion_id')->nullable()->constrained(
+                table: 'content_discussions',
+                indexName: 'recent_activities_content_discussion_id'
+            )->onUpdate('cascade')->onDelete('cascade');
+
+            $table->foreignId('content_discussion_reply_id')->nullable()->constrained(
+                table: 'content_discussion_replies',
+                indexName: 'recent_activities_content_discussion_reply_id'
+            )->onUpdate('cascade')->onDelete('cascade');
+
             $table->string('action');
             $table->timestamps();
         });

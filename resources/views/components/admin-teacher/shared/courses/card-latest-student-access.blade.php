@@ -7,7 +7,7 @@
         <table class="w-100">
             @forelse ($latest_student_accesses as $latest_student_access)
                 <tr>
-                    <td>
+                    <td style="vertical-align: middle">
                         <a href="#" class="fw-semibold py-3 d-block">
                             <div class="d-flex align-items-center">
                                 <div>
@@ -20,12 +20,13 @@
                             </div>
                         </a>
                     </td>
-                    <td class="text-end text-secondary py-3">{{ $latest_student_access->updated_at->diffForHumans() }}
+                    <td class="text-end text-secondary" style="vertical-align: middle">
+                        <small>{{ $latest_student_access->updated_at->diffForHumans() }}</small>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td class="text-center py-3">No students have accessed this class yet</td>
+                    <td class="text-center py-3">No students have accessed this class</td>
                 </tr>
             @endforelse
         </table>

@@ -27,7 +27,8 @@
                         </div>
                         @if ($teacher->last_seen)
                             <div class="user-progress d-flex align-items-center gap-1">
-                                <h6 class="mb-0 text-secondary">Last Seen {{ $teacher->last_seen->diffForhumans() }}
+                                <h6 class="mb-0 text-secondary small">Last Seen
+                                    {{ \Carbon\Carbon::parse($teacher->last_seen)->diffForhumans() }}
                                 </h6>
                             </div>
                         @endif

@@ -33,6 +33,8 @@ class CourseEntryController extends Controller
             'course_entry_id' => $course_entry->id
         ]);
 
+        $course->touch();
+
         return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
     }
 
@@ -54,6 +56,8 @@ class CourseEntryController extends Controller
             'title' => $request->title,
         ]);
 
+        $course->touch();
+
 
         return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
     }
@@ -70,9 +74,9 @@ class CourseEntryController extends Controller
             ->where('course_id', $course->id)
             ->firstOrFail();
 
-
-
         $course_entry->delete();
+
+        $course->touch();
 
 
         return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);

@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Teacher\CctvController;
+use App\Http\Controllers\Teacher\AdminController;
 use App\Http\Controllers\Teacher\CourseController;
 use App\Http\Controllers\Teacher\ProfileController;
 use App\Http\Controllers\Teacher\StudentController;
@@ -10,11 +11,14 @@ use App\Http\Controllers\Teacher\AnalyticController;
 use App\Http\Controllers\Teacher\DashboardController;
 use App\Http\Controllers\Teacher\CourseEntryController;
 use App\Http\Controllers\Teacher\ContentEntryController;
+use App\Http\Controllers\Teacher\NotificationController;
 use App\Http\Controllers\Teacher\StudentClassController;
 use App\Http\Controllers\Teacher\ChangePasswordController;
 use App\Http\Controllers\Teacher\ContentEntryFileController;
 use App\Http\Controllers\Teacher\SeenNotificationController;
+use App\Http\Controllers\Teacher\ContentDiscussionController;
 use App\Http\Controllers\Teacher\StudentSubmissionController;
+use App\Http\Controllers\Teacher\ContentDiscussionReplyController;
 
 Route::middleware(['auth', 'teacher', 'updateLastSeen'])->group(function () {
 
@@ -24,6 +28,8 @@ Route::middleware(['auth', 'teacher', 'updateLastSeen'])->group(function () {
 
     Route::get('teacher/dashboard', [DashboardController::class, 'index']);
     Route::get('teacher', [DashboardController::class, 'index']);
+
+    Route::get('teacher/notifications', [NotificationController::class, 'index']);
 
     Route::post('teacher/update-seen-notification', [SeenNotificationController::class, 'update']);
 
@@ -53,6 +59,13 @@ Route::middleware(['auth', 'teacher', 'updateLastSeen'])->group(function () {
     Route::post('teacher/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/upload-file/{content_entry_slug}', [ContentEntryController::class, 'uploadFile']);
     Route::delete('teacher/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/delete-file/{content_entry_slug}', [ContentEntryController::class, 'deleteFile']);
 
+
+    Route::post('teacher/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/{content_entry_slug}/content-discussion/store', [ContentDiscussionController::class, 'store']);
+    Route::delete('teacher/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/{content_entry_slug}/content-discussion/delete/{content_discussion_id}', [ContentDiscussionController::class, 'destroy']);
+
+    Route::post('teacher/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/{content_entry_slug}/content-discussion/reply/{content_discussion_id}/store', [ContentDiscussionReplyController::class, 'store']);
+    Route::delete('teacher/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/{content_entry_slug}/content-discussion/reply/{content_discussion_id}/delete/{content_discussion_reply_id}', [ContentDiscussionReplyController::class, 'destroy']);
+
     Route::get('teacher/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/{content_entry_slug}/submission/{student_username}', [StudentSubmissionController::class, 'show'])->name('teacher.courses.course-entry.content-entry.student-submission.show');
     Route::post('teacher/courses/{student_class_slug}/{course_slug}/{course_entry_slug}/{content_entry_slug}/submission/score-task/{student_username}', [StudentSubmissionController::class, 'updateScore']);
 
@@ -76,6 +89,8 @@ Route::middleware(['auth', 'teacher', 'updateLastSeen'])->group(function () {
     // Route::put('teacher/teachers/update/{teacher_username}', [TeacherController::class, 'update']);
     // Route::delete('teacher/teachers/delete/{teacher_username}', [TeacherController::class, 'destroy']);
     // Route::post('teacher/teachers/store', [TeacherController::class, 'store']);
+
+    Route::get('teacher/admins/show/{admin_username}', [AdminController::class, 'show']);
 
     Route::get('teacher/profile', [ProfileController::class, 'index'])->name('teacher.profile');
     Route::put('teacher/profile/update', [ProfileController::class, 'update']);

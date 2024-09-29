@@ -9,6 +9,7 @@ use App\Models\StudentClass;
 use App\Models\RecentActivity;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
@@ -30,7 +31,7 @@ class DashboardController extends Controller
         }
 
         $student_classes = StudentClass::latest()->get();
-        $courses = Course::latest()->get();
+        $courses = Course::where('teacher_id', Auth::user()->id)->latest()->get();
         $students = User::where('role', 'student')->get();
 
         $students_last_seen = User::where('role', 'student')->where('last_seen', '<>', 'null')->get();

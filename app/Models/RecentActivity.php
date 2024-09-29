@@ -18,10 +18,24 @@ class RecentActivity extends Model
         'course_id',
         'course_entry_id',
         'content_entry_id',
+        'teacher_id',
+        'student_id',
+        'content_discussion_id',
+        'content_discussion_reply_id',
         'action'
     ];
 
-    protected $with = ['updatedBy', 'studentClass', 'course', 'courseEntry', 'contentEntry'];
+    protected $with = [
+        'updatedBy',
+        'studentClass',
+        'course',
+        'courseEntry',
+        'contentEntry',
+        'teacher',
+        'student',
+        'contentDiscussion',
+        'contentDiscussionReply'
+    ];
 
     public function updatedBy(): BelongsTo
     {
@@ -46,6 +60,26 @@ class RecentActivity extends Model
     public function contentEntry(): BelongsTo
     {
         return $this->belongsTo(ContentEntry::class);
+    }
+
+    public function student(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function teacher(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function contentDiscussion(): BelongsTo
+    {
+        return $this->belongsTo(ContentDiscussion::class);
+    }
+
+    public function contentDiscussionReply(): BelongsTo
+    {
+        return $this->belongsTo(ContentDiscussionReply::class);
     }
 
     public function seenNotification(): HasMany

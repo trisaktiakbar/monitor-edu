@@ -124,7 +124,7 @@
 
                             <div class="row">
                                 <div class="col-12">
-                                    <a href="/{{ Auth::user()->role }}/teacher" type="button"
+                                    <a href="/{{ Auth::user()->role }}/teachers" type="button"
                                         class="btn btn-outline-secondary" title="Back"><i
                                             class="bi bi-chevron-left"></i></a>
                                     <button type="submit" class="btn btn-primary" title="Submit">Submit</button>

@@ -3,13 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\User;
+use App\Models\Course;
 use Illuminate\View\View;
 use Illuminate\Support\Str;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rules;
-use App\Models\Course;
-use App\Http\Controllers\Controller;
 use App\Models\StudentClass;
+use Illuminate\Http\Request;
+use App\Models\RecentActivity;
+use Illuminate\Validation\Rules;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Auth\Events\Registered;
@@ -59,6 +61,12 @@ class StudentController extends Controller
             'email' => Str::lower($request->email),
         ]);
 
+        RecentActivity::create([
+            'updated_by_id' => Auth::user()->id,
+            'action' => 'update',
+            'student_id' => $student->id
+        ]);
+
         return redirect()->route('admin.students');
     }
 
@@ -89,6 +97,12 @@ class StudentController extends Controller
         ]);
 
         event(new Registered($user));
+
+        RecentActivity::create([
+            'updated_by_id' => Auth::user()->id,
+            'action' => 'insert',
+            'student_id' => $user->id
+        ]);
 
         return redirect()->route('admin.students');
     }

@@ -20,7 +20,10 @@ class CourseEntryController extends Controller
         ]);
 
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
-        $course = Course::where('slug', $request->route('course_slug'))->firstOrFail();
+        $course = Course::where('slug', $request->route('course_slug'))
+            ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
+            ->firstOrFail();
 
         $course_entry = CourseEntry::create([
             'title' => $request->title,
@@ -33,7 +36,9 @@ class CourseEntryController extends Controller
             'course_entry_id' => $course_entry->id
         ]);
 
-        return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
+        $course->touch();
+
+        return redirect()->route('teacher.courses.show', [$student_class->slug, $course->slug]);
     }
 
     public function update(Request $request): RedirectResponse
@@ -45,6 +50,7 @@ class CourseEntryController extends Controller
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
         $course = Course::where('slug', $request->route('course_slug'))
             ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
             ->firstOrFail();
         $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
             ->where('course_id', $course->id)
@@ -54,8 +60,10 @@ class CourseEntryController extends Controller
             'title' => $request->title,
         ]);
 
+        $course->touch();
 
-        return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
+
+        return redirect()->route('teacher.courses.show', [$student_class->slug, $course->slug]);
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -65,6 +73,7 @@ class CourseEntryController extends Controller
             ->firstOrFail();
         $course = Course::where('slug', $request->route('course_slug'))
             ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
             ->firstOrFail();
         $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
             ->where('course_id', $course->id)
@@ -74,7 +83,9 @@ class CourseEntryController extends Controller
 
         $course_entry->delete();
 
+        $course->touch();
 
-        return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
+
+        return redirect()->route('teacher.courses.show', [$student_class->slug, $course->slug]);
     }
 }

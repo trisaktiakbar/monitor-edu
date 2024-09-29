@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\User;
+use App\Models\Course;
 use Illuminate\View\View;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use App\Models\RecentActivity;
 use Illuminate\Validation\Rules;
-use App\Models\Course;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Auth\Events\Registered;
@@ -29,10 +31,10 @@ class TeacherController extends Controller
     {
         $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
-            'last_name' => ['string', 'max:255'],
+            'last_name' => ['nullable', 'string', 'max:255'],
             'gender' => ['required', 'string'],
             'username' => ['required', 'string', 'max:255', 'unique:' . User::class],
-            'email' => ['string', 'email', 'max:255'],
+            'email' => ['nullable', 'string', 'email', 'max:255'],
             'password' => ['required', 'min:8',  Rules\Password::defaults()],
             'password_confirmation' => ['required', 'same:password'],
         ]);
@@ -43,12 +45,17 @@ class TeacherController extends Controller
             'gender' => $request->gender,
             'username' => Str::lower($request->username),
             'email' => Str::lower($request->email),
-            'password' => ['required', 'min:8',  Rules\Password::defaults()],
-            'password_confirmation' => ['required', 'same:password'],
+            'password' => Hash::make($request->password),
             'role' => 'teacher',
         ]);
 
         event(new Registered($user));
+
+        RecentActivity::create([
+            'updated_by_id' => Auth::user()->id,
+            'action' => 'insert',
+            'teacher_id' => $user->id
+        ]);
 
         return redirect()->route('admin.teachers');
     }
@@ -63,9 +70,9 @@ class TeacherController extends Controller
     {
         $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
-            'last_name' => ['string', 'max:255'],
+            'last_name' => ['nullable', 'string', 'max:255'],
             'gender' => ['required', 'string'],
-            'email' => ['string', 'email', 'max:255'],
+            'email' => ['nullable', 'string', 'email', 'max:255'],
         ]);
 
         $teacher = User::where('role', 'teacher')->where('username', $request->route('teacher_username'))->first();
@@ -82,6 +89,12 @@ class TeacherController extends Controller
             'gender' => $request->gender,
             'username' => Str::lower($request->username),
             'email' => Str::lower($request->email),
+        ]);
+
+        RecentActivity::create([
+            'updated_by_id' => Auth::user()->id,
+            'action' => 'update',
+            'teacher_id' => $teacher->id
         ]);
 
         return redirect()->route('admin.teachers');

@@ -59,13 +59,27 @@
                             class="message-item {{ $recent_activity->seenNotification->count() ? '' : 'bg-primary bg-opacity-10' }} ">
                             <a
                                 href="
-                            {{ $recent_activity->studentClass ? '/' . Auth::user()->role . '/students' : '' }}
-                            {{ $recent_activity->course ? '/' . Auth::user()->role . '/courses/' . $recent_activity->course->studentClass->slug . '/show/' . $recent_activity->course->slug : '' }}
-                            {{ $recent_activity->courseEntry ? '/' . Auth::user()->role . '/courses/' . $recent_activity->courseEntry->course->studentClass->slug . '/show/' . $recent_activity->courseEntry->course->slug : '' }}
-                            {{ $recent_activity->contentEntry ? '/' . Auth::user()->role . '/courses/' . $recent_activity->contentEntry->courseEntry->course->studentClass->slug . '/' . $recent_activity->contentEntry->courseEntry->course->slug . '/' . $recent_activity->contentEntry->courseEntry->slug . '/show/' . $recent_activity->contentEntry->slug : '' }}
-                            ">
-                                <img src="/assets/{{ Auth::user()->role }}/img/messages-3.jpg" alt=""
-                                    class="rounded-circle">
+                                    {{ $recent_activity->studentClass ? '/' . Auth::user()->role . '/students' : '' }}
+                                    {{ $recent_activity->course ? '/' . Auth::user()->role . '/courses/' . $recent_activity->course->studentClass->slug . '/show/' . $recent_activity->course->slug : '' }}
+                                    {{ $recent_activity->courseEntry ? '/' . Auth::user()->role . '/courses/' . $recent_activity->courseEntry->course->studentClass->slug . '/show/' . $recent_activity->courseEntry->course->slug : '' }}
+                                    {{ $recent_activity->contentEntry ? '/' . Auth::user()->role . '/courses/' . $recent_activity->contentEntry->courseEntry->course->studentClass->slug . '/' . $recent_activity->contentEntry->courseEntry->course->slug . '/' . $recent_activity->contentEntry->courseEntry->slug . '/show/' . $recent_activity->contentEntry->slug : '' }}
+                                    {{ $recent_activity->contentDiscussion ? '/' . Auth::user()->role . '/courses/' . $recent_activity->contentDiscussion->contentEntry->courseEntry->course->studentClass->slug . '/' . $recent_activity->contentDiscussion->contentEntry->courseEntry->course->slug . '/' . $recent_activity->contentDiscussion->contentEntry->courseEntry->slug . '/show/' . $recent_activity->contentDiscussion->contentEntry->slug . '?discussion=' . $recent_activity->contentDiscussion->id : '' }}
+                                    {{ $recent_activity->contentDiscussionReply ? '/' . Auth::user()->role . '/courses/' . $recent_activity->contentDiscussionReply->contentDiscussion->contentEntry->courseEntry->course->studentClass->slug . '/' . $recent_activity->contentDiscussionReply->contentDiscussion->contentEntry->courseEntry->course->slug . '/' . $recent_activity->contentDiscussionReply->contentDiscussion->contentEntry->courseEntry->slug . '/show/' . $recent_activity->contentDiscussionReply->contentDiscussion->contentEntry->slug . '?discussion=' . $recent_activity->contentDiscussionReply->contentDiscussion->id : '' }}
+                                    {{ $recent_activity->student ? '/' . Auth::user()->role . '/students/show/' . $recent_activity->student->username : '' }}
+                                    {{ $recent_activity->teacher ? '/' . Auth::user()->role . '/teachers/show/' . $recent_activity->teacher->username : '' }}
+                                    ">
+
+                                @if ($recent_activity->updatedBy->photo)
+                                    <img src="{{ env('STORAGE_PATH') . '/profile/photo/' . $recent_activity->updatedBy->photo }}"
+                                        alt="" class="rounded-circle" style="width: 40px; height: 40px">
+                                @elseif($recent_activity->updatedBy->gender === 'male')
+                                    <img src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
+                                        alt="" class="rounded-circle" style="width: 40px; height: 40px">
+                                @else
+                                    <img src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg"
+                                        alt="" class="rounded-circle" style="width: 40px; height: 40px">
+                                @endif
+
                                 <div>
 
                                     <h4>{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}
@@ -131,8 +145,77 @@
                                             <span
                                                 class="text-dark fw-semibold">{{ $recent_activity->contentEntry->courseEntry->course->title }}</span>
                                         @endif
+
+                                        @if ($recent_activity->contentDiscussion)
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}</span>
+                                            @if ($recent_activity->action === 'insert')
+                                                menambahkan
+                                            @endif
+                                            diskusi
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentDiscussion->discussion_subject }}</span>
+                                            pada content
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentDiscussion->contentEntry->title }}</span>
+                                            pada entry
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentDiscussion->contentEntry->courseEntry->title }}</span>
+                                            course
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentDiscussion->contentEntry->courseEntry->course->title }}</span>
+                                        @endif
+
+                                        @if ($recent_activity->contentDiscussionReply)
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}</span>
+                                            @if ($recent_activity->action === 'insert')
+                                                menambahkan
+                                            @endif
+                                            balasan untuk diskusi
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentDiscussionReply->contentDiscussion->discussion_subject }}</span>
+                                            pada content
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentDiscussionReply->contentDiscussion->contentEntry->title }}</span>
+                                            pada entry
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentDiscussionReply->contentDiscussion->contentEntry->courseEntry->title }}</span>
+                                            course
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->contentDiscussionReply->contentDiscussion->contentEntry->courseEntry->course->title }}</span>
+                                        @endif
+
+                                        @if ($recent_activity->student)
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}</span>
+                                            @if ($recent_activity->action === 'insert')
+                                                menambahkan
+                                            @elseif ($recent_activity->action === 'update')
+                                                memperbarui
+                                            @endif
+                                            siswa
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->student->first_name . ' ' . $recent_activity->student->last_name }}</span>
+                                            di kelas
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->student->studentClass->class_name }}</span>
+                                        @endif
+
+                                        @if ($recent_activity->teacher)
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->updatedBy->first_name . ' ' . $recent_activity->updatedBy->last_name }}</span>
+                                            @if ($recent_activity->action === 'insert')
+                                                menambahkan
+                                            @elseif ($recent_activity->action === 'update')
+                                                memperbarui
+                                            @endif
+                                            guru
+                                            <span
+                                                class="text-dark fw-semibold">{{ $recent_activity->teacher->first_name . ' ' . $recent_activity->teacher->last_name }}</span>
+                                        @endif
                                     </p>
-                                    <p>{{ $recent_activity->created_at->diffForHumans() }} - </p>
+                                    <p>— {{ $recent_activity->created_at->diffForHumans() }}</p>
 
                                 </div>
                             </a>
@@ -144,7 +227,7 @@
                     @endforeach
 
                     <li class="dropdown-footer">
-                        <a href="#">Show All</a>
+                        <a href="/{{ Auth::user()->role }}/notifications">Show All</a>
                     </li>
 
 
@@ -195,7 +278,7 @@
                     </li>
 
                     <li>
-                        <a class="dropdown-item d-flex align-items-center" href="{{ Auth::user()->role }}/profile">
+                        <a class="dropdown-item d-flex align-items-center" href="/{{ Auth::user()->role }}/profile">
                             <i class="bi bi-person"></i>
                             <span>Profile</span>
                         </a>
@@ -242,7 +325,7 @@
         $('#notification-number').hide();
 
         $.ajax({
-            url: '{{ Auth::user()->role }}/update-seen-notification',
+            url: '/{{ Auth::user()->role }}/update-seen-notification',
             type: 'POST',
             success: function(response) {
                 console.log('Success');

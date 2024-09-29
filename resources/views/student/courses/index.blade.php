@@ -58,8 +58,10 @@
                                                 role="progressbar" style="width: {{ $progressPercentage }}%"></div>
                                         </div>
 
-                                        <p class="card-text"><small class="text-muted">Last updated 3 mins
-                                                ago</small>
+                                        <p class="card-text">
+                                            <small class="text-muted">
+                                                Last updated {{ $course->updated_at->diffForHumans() }}
+                                            </small>
                                         </p>
                                     </div>
                                 </div>

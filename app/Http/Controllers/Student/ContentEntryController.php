@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use App\Models\StudentSubmission;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use App\Models\CompletedContentByStudent;
 
 class ContentEntryController extends Controller
 {
@@ -36,6 +37,19 @@ class ContentEntryController extends Controller
                     $course->num_modules++;
                 }
             }
+        }
+
+        if (!$content_entry->enable_submission) {
+            CompletedContentByStudent::updateOrCreate(
+                [
+                    'content_entry_id' => $content_entry->id,
+                    'student_id' => Auth::user()->id
+                ],
+                [
+                    'content_entry_id' => $content_entry->id,
+                    'student_id' => Auth::user()->id
+                ]
+            );
         }
 
         return view('student.courses.content-entry.show', compact(

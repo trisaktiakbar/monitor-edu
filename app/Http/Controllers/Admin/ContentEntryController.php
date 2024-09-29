@@ -17,6 +17,7 @@ use App\Models\StudentSubmission;
 use Illuminate\Support\Facades\DB;
 use App\Models\LatestStudentAccess;
 use App\Http\Controllers\Controller;
+use App\Models\ContentDiscussion;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
@@ -141,6 +142,8 @@ class ContentEntryController extends Controller
 
         $student_submissions = StudentSubmission::where('content_entry_id', $content_entry->id)->get();
 
+        $content_discussions = ContentDiscussion::where('content_entry_id', $content_entry->id)->latest()->get();
+
         $latest_student_accesses = LatestStudentAccess::where('course_id', $course->id)->get();
 
         $num_tasks = 0;
@@ -173,7 +176,8 @@ class ContentEntryController extends Controller
             'num_tasks',
             'num_modules',
             'student_submissions',
-            'chart_data_students_by_gender'
+            'chart_data_students_by_gender',
+            'content_discussions'
         ));
     }
 
@@ -234,6 +238,8 @@ class ContentEntryController extends Controller
             'content_entry_id' => $content_entry->id
         ]);
 
+        $course->touch();
+
         return response()->json(['success' =>  $files]);
     }
 
@@ -252,6 +258,8 @@ class ContentEntryController extends Controller
             ->firstOrFail();
 
         $content_entry->delete();
+
+        $course->touch();
 
         return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
     }
@@ -283,6 +291,8 @@ class ContentEntryController extends Controller
             'enable_submission' => $request->boolean('enable_submission'),
             'deadline' => $request->boolean('enable_submission') ? Carbon::parse($request->deadline)->format('Y-m-d H:i:s') : null,
         ]);
+
+        $course->touch();
 
         return redirect()->route('admin.courses.course-entry.content-entry.show', [$student_class->slug, $course->slug, $course_entry->slug, $content_entry->slug]);
     }
@@ -327,6 +337,8 @@ class ContentEntryController extends Controller
             }
         }
 
+        $course->touch();
+
         return redirect()->route('admin.courses.course-entry.content-entry.edit', [$student_class->slug, $course->slug, $course_entry->slug, $content_entry->slug]);
     }
 
@@ -359,6 +371,8 @@ class ContentEntryController extends Controller
         }
 
         $content_entry_file->delete();
+
+        $course->touch();
 
         return redirect()->route('admin.courses.course-entry.content-entry.edit', [$student_class->slug, $course->slug, $course_entry->slug, $content_entry->slug]);
     }

@@ -178,7 +178,7 @@
                         <div class="card top-selling overflow-auto">
 
                             <div class="card-body pb-0 overflow-x-hidden">
-                                <h5 class="card-title">Online Classes <span>| Kelas Online</span></h5>
+                                <h5 class="card-title">Online Course <span>| Kelas Online</span></h5>
 
                                 <x-admin-teacher.shared.table-courses
                                     :courses="$courses"></x-admin-teacher.shared.table-courses>

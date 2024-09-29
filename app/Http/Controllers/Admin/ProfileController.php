@@ -77,6 +77,6 @@ class ProfileController extends Controller
             'photo' => $photo,
         ]);
 
-        return redirect()->route('admin.profile')->with(['success' => true]);
+        return redirect()->back()->with(['success' => true]);
     }
 }

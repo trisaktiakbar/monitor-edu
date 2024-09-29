@@ -4,19 +4,21 @@
         <h1>Dashboard</h1>
         <nav>
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
-                <li class="breadcrumb-item"><a href="/admin/courses">Courses</a></li>
-                <li class="breadcrumb-item"><a href="/admin/courses">{{ $student_class->class_name }}</a></li>
-                <li class="breadcrumb-item"><a href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
+                <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/dashboard">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/courses">Courses</a></li>
+                <li class="breadcrumb-item"><a
+                        href="/{{ Auth::user()->role }}/courses">{{ $student_class->class_name }}</a></li>
+                <li class="breadcrumb-item"><a
+                        href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
                         {{ $course->title }}
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a
-                        href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">{{ $course_entry->title }}</a>
+                        href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">{{ $course_entry->title }}</a>
                 </li>
                 <li class="breadcrumb-item">
                     <a
-                        href="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/show/{{ $content_entry->slug }}">
+                        href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/show/{{ $content_entry->slug }}">
                         {{ $content_entry->title }}
                     </a>
                 </li>
@@ -31,7 +33,7 @@
                 <div class="card">
                     <div class="card-body">
                         <form
-                            action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/update/{{ $content_entry->slug }}"
+                            action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/update/{{ $content_entry->slug }}"
                             method="post" id="form" enctype="multipart/form-data">
 
                             @csrf
@@ -116,7 +118,7 @@
                                     </div>
                                     <div class="modal-body">
                                         <form
-                                            action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/upload-file"
+                                            action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/upload-file"
                                             method="post" enctype="multipart/form-data" id="file-upload"
                                             class="dropzone border border-0">
                                             @csrf
@@ -129,7 +131,7 @@
                                     </div>
                                     <div class="modal-footer">
                                         <form
-                                            action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/upload-file/{{ $content_entry->slug }}"
+                                            action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/upload-file/{{ $content_entry->slug }}"
                                             method="post" id="upload-form">
                                             @csrf
                                             <input type="hidden" name="uploaded_files" id="uploaded_files">
@@ -269,7 +271,7 @@
 
 
                                                 <form
-                                                    action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/delete-file/{{ $content_entry->slug }}"
+                                                    action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/delete-file/{{ $content_entry->slug }}"
                                                     method="post">
                                                     @csrf
                                                     @method('DELETE')
@@ -285,7 +287,7 @@
                         @endforeach
 
                         <div class="mt-4">
-                            <a href="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/show/{{ $content_entry->slug }}"
+                            <a href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/show/{{ $content_entry->slug }}"
                                 type="button" class="btn btn-outline-secondary" title="Back">
                                 <i class="bi bi-chevron-left"></i>
                             </a>
@@ -380,7 +382,7 @@
         this.on("removedfile", function(file) {
             $.ajax({
                 type: 'POST',
-                url: '/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/remove-file',
+                url: '/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/remove-file',
                 data: {
                     filename: file.upload.filename
                 },

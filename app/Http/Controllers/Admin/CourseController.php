@@ -127,7 +127,7 @@ class CourseController extends Controller
             'course_id' => $course->id
         ]);
 
-        return redirect()->route('admin-teacher.shared.courses');
+        return redirect()->route('admin.courses');
     }
 
     public function update(Request $request): RedirectResponse
@@ -173,7 +173,7 @@ class CourseController extends Controller
             'course_id' => $course->id
         ]);
 
-        return redirect()->route('admin-teacher.shared.courses.show', [$student_class->slug, $course->slug]);
+        return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
     }
 
     public function show(Request $request): View
@@ -233,6 +233,6 @@ class CourseController extends Controller
 
         $course->delete();
 
-        return redirect()->route('admin-teacher.shared.courses');
+        return redirect()->route('admin.courses');
     }
 }

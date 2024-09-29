@@ -25,6 +25,7 @@ return new class extends Migration
             $table->integer('score')->nullable();
             $table->timestamp('submission_time')->nullable();
             $table->text('submission_description')->nullable();
+            $table->text('submission_feedback')->nullable();
             $table->timestamp('last_updated')->nullable();
             $table->timestamps();
         });

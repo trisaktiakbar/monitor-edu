@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Http\Controllers\Student;
+
+use App\Models\Course;
+use App\Models\CourseEntry;
+use App\Models\ContentEntry;
+use Illuminate\Http\Request;
+use App\Models\RecentActivity;
+use App\Models\ContentDiscussion;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+
+class ContentDiscussionController extends Controller
+{
+    public function store(Request $req)
+    {
+        $course = Course::where('slug', $req->route('course_slug'))
+            ->where('student_class_id', Auth::user()->student_class_id)
+            ->firstOrFail();
+        $course_entry = CourseEntry::where('slug', $req->route('course_entry_slug'))
+            ->where('course_id', $course->id)
+            ->firstOrFail();
+        $content_entry = ContentEntry::where('slug', $req->route('content_entry_slug'))
+            ->where('course_entry_id', $course_entry->id)
+            ->firstOrFail();
+
+        $req->validate([
+            'discussion_subject' => ['required', 'string', 'max:255'],
+            'discussion_text' => ['required', 'string'],
+        ]);
+
+        $content_discussion = ContentDiscussion::create([
+            'sent_by_id' => Auth::user()->id,
+            'content_entry_id' => $content_entry->id,
+            'discussion_text' => $req->discussion_text,
+            'discussion_subject' => $req->discussion_subject
+        ]);
+
+        RecentActivity::create([
+            'updated_by_id' => Auth::user()->id,
+            'action' => 'insert',
+            'content_discussion_id' => $content_discussion->id
+        ]);
+
+        return redirect()->back();
+    }
+
+    public function destroy(Request $req)
+    {
+        $course = Course::where('slug', $req->route('course_slug'))
+            ->where('student_class_id', Auth::user()->student_class_id)
+            ->firstOrFail();
+        $course_entry = CourseEntry::where('slug', $req->route('course_entry_slug'))
+            ->where('course_id', $course->id)
+            ->firstOrFail();
+        $content_entry = ContentEntry::where('slug', $req->route('content_entry_slug'))
+            ->where('course_entry_id', $course_entry->id)
+            ->firstOrFail();
+        $content_discussion = ContentDiscussion::where('id', $req->route('content_discussion_id'))
+            ->where('sent_by_id', Auth::user()->id)
+            ->firstOrFail();
+
+        $content_discussion->delete();
+
+
+        return redirect()->back();
+    }
+}

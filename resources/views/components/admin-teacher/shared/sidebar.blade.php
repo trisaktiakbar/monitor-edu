@@ -31,7 +31,7 @@
                 class="nav-content {{ request()->is(Auth::user()->role . '/courses*') ? '' : 'collapse' }}"
                 data-bs-parent="#sidebar-nav">
                 <li class="my-1">
-                    <a href="/{{ Auth::user()->role }}/courses">
+                    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#newCourseModal">
                         <i class="bi bi-plus fs-6"></i><span>New Course</span>
                     </a>
                 </li>
@@ -113,3 +113,42 @@
     </ul>
 
 </aside>
+
+<!-- Modal -->
+<div class="modal fade" id="newCourseModal" tabindex="-1" aria-labelledby="newCourseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="newCourseModalLabel">New Course</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-floating my-3">
+                    <select class="form-select" id="student_class" name="student_class" aria-label="Select Class"
+                        required>
+                        <option value="" selected disabled>-- Select Class --</option>
+                        @foreach ($student_classes as $student_class)
+                            <option value="{{ $student_class->slug }}">{{ $student_class->class_name }}</option>
+                        @endforeach
+                    </select>
+                    <label for="student_class">Select Class</label>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button id="btn-submit-create-course" type="submit" class="btn btn-primary">Create Course</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function() {
+        $('#btn-submit-create-course').click(function() {
+            window.location.href =
+                `/{{ Auth::user()->role }}/courses/${document.getElementById('student_class').value}/new-course`;
+        });
+    });
+</script>

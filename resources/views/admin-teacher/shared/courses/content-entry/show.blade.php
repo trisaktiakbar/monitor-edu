@@ -4,16 +4,17 @@
         <h1>{{ $content_entry->title }}</h1>
         <nav>
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
-                <li class="breadcrumb-item"><a href="/admin/courses">Courses</a></li>
-                <li class="breadcrumb-item"><a href="/admin/courses">{{ $student_class->class_name }}</a></li>
+                <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/dashboard">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/courses">Courses</a></li>
+                <li class="breadcrumb-item"><a
+                        href="/{{ Auth::user()->role }}/courses">{{ $student_class->class_name }}</a></li>
                 <li class="breadcrumb-item">
-                    <a href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
+                    <a href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
                         {{ $course->title }}
                     </a>
                 </li>
                 <li class="breadcrumb-item">
-                    <a href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
+                    <a href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
                         {{ $course_entry->title }}
                     </a>
                 </li>
@@ -35,7 +36,7 @@
                                     {{ $content_entry->title }}
                                 </div>
                                 <div class="text-nowrap mt-2">
-                                    <a href="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/edit/{{ $content_entry->slug }}"
+                                    <a href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/edit/{{ $content_entry->slug }}"
                                         class="btn btn-warning text-white btn-sm" title="Edit">
                                         <i class="bi bi-pencil-fill"></i>
                                     </a>
@@ -67,7 +68,7 @@
                                         <button type="button" class="btn btn-secondary"
                                             data-bs-dismiss="modal">Close</button>
                                         <form
-                                            action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/delete/{{ $content_entry->slug }}"
+                                            action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/delete/{{ $content_entry->slug }}"
                                             method="post">
                                             @csrf
                                             @method('DELETE')
@@ -228,7 +229,7 @@
                                                 @endif
                                             </td>
                                             <td style="vertical-align: middle" class="text-center">
-                                                <a href="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/submission/{{ $student_submission->student->username }}"
+                                                <a href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/submission/{{ $student_submission->student->username }}"
                                                     class="btn btn-primary btn-sm my-1" title="Detail">
                                                     <i class="bi bi-eye-fill"></i>&ensp;Detail
                                                 </a>
@@ -257,6 +258,495 @@
 
                     </div>
                 @endif
+
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            Discussion
+                        </h5>
+
+                        <button class="btn btn-outline-primary btn-sm mb-4" data-bs-toggle="modal"
+                            data-bs-target="#newDiscussionModal">
+                            <i class="bi bi-plus-lg"></i>&ensp;Add New Discussion
+                        </button>
+
+                        <div class="modal fade" id="newDiscussionModal" tabindex="-1">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">New Discussion</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                    </div>
+
+                                    <form
+                                        action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/content-discussion/store"
+                                        method="post">
+                                        @csrf
+                                        <div class="modal-body">
+                                            <div class="card bg-primary bg-opacity-10 shadow-none my-1">
+                                                <div class="card-body p-3">
+                                                    <div class="d-flex gap-3 align-items-center mb-3">
+                                                        @if (Auth::user()->photo)
+                                                            <img class="rounded-circle object-cover"
+                                                                style="width: 40px; height: 40px"
+                                                                src="{{ env('STORAGE_PATH') . '/profile/photo/' . Auth::user()->photo }}"
+                                                                alt="" srcset="">
+                                                        @elseif(Auth::user()->gender === 'male')
+                                                            <img class="rounded-circle object-cover"
+                                                                style="width: 40px; height: 40px"
+                                                                src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
+                                                                alt="" srcset="">
+                                                        @else
+                                                            <img class="rounded-circle object-cover"
+                                                                style="width: 40px; height: 40px"
+                                                                src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg"
+                                                                alt="" srcset="">
+                                                        @endif
+
+
+                                                        <div>
+                                                            <h6 class="mb-0 fw-semibold">
+                                                                {{ Auth::user()->first_name . ' ' . Auth::user()->last_name }}
+                                                            </h6>
+                                                            <span
+                                                                class="badge bg-primary text-capitalize">{{ Auth::user()->role }}</span>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <input class="form-control mt-4" placeholder="Discussion Subject"
+                                                        id="discussion_subject" name="discussion_subject"
+                                                        value="{{ old('discussion_subject') }}" required />
+                                                    <textarea class="form-control mt-4" placeholder="Enter your opinion or question ..." id="discussion_text"
+                                                        name="discussion_text" style="height: 150px;" required>{{ old('discussion_text') }}</textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary"
+                                                data-bs-dismiss="modal">Cancel</button>
+                                            <button type="submit" class="btn btn-primary">Submit</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div><!-- End Vertically centered Modal-->
+
+
+                        @forelse ($content_discussions as $content_discussion)
+                            <div class="card border shadow-none cursor-pointer" data-bs-toggle="modal"
+                                data-bs-target="#DiscussionModal{{ $content_discussion->id }}">
+                                <div class="card-body p-3">
+
+                                    <div class="card bg-primary bg-opacity-10 shadow-none">
+                                        <div class="card-body p-3">
+                                            <div class="d-flex gap-3 align-items-center">
+
+                                                @if ($content_discussion->sentBy->photo)
+                                                    <img class="rounded-circle object-cover"
+                                                        style="width: 40px; height: 40px"
+                                                        src="{{ env('STORAGE_PATH') . '/profile/photo/' . $content_discussion->sentBy->photo }}"
+                                                        alt="" srcset="">
+                                                @elseif($content_discussion->sentBy->gender === 'male')
+                                                    <img class="rounded-circle object-cover"
+                                                        style="width: 40px; height: 40px"
+                                                        src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
+                                                        alt="" srcset="">
+                                                @else
+                                                    <img class="rounded-circle object-cover"
+                                                        style="width: 40px; height: 40px"
+                                                        src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg"
+                                                        alt="" srcset="">
+                                                @endif
+
+
+                                                <div>
+                                                    <h6 class="mb-0 fw-bold">
+                                                        {{ $content_discussion->sentBy->first_name . ' ' . $content_discussion->sentBy->last_name }}
+                                                    </h6>
+                                                    <span
+                                                        class="badge bg-primary text-capitalize">{{ $content_discussion->sentBy->role }}</span>
+                                                </div>
+
+                                                <div class="card ms-auto my-2 bg-primary text-white">
+                                                    <div class="card-body p-2">
+                                                        <p class="mb-0 fw-semibold small">
+                                                            {{ $content_discussion->contentDiscussionReply->count() }}
+                                                            {{ $content_discussion->contentDiscussionReply->count() > 1 ? 'Answers' : 'Answer' }}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <h5 class="fw-semibold mb-0">{{ $content_discussion->discussion_subject }}</h5>
+                                    <br>
+
+                                    <p>{!! nl2br(e($content_discussion->discussion_text)) !!}
+                                    </p>
+
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                        <div class="d-flex align-items-center flex-wrap">
+                                            <p class="my-0 text-secondary small">
+                                                {{ $content_discussion->created_at->diffForHumans() }}
+                                            </p>
+                                            @if ($content_discussion->contentDiscussionReply->count())
+                                                <i class="bi bi-dot fs-5"></i>
+                                                <a class="btn btn-link mb-1 px-0 text-decoration-none">
+                                                    <span class="small">
+                                                        {{ $content_discussion->contentDiscussionReply->count() }}
+                                                        {{ $content_discussion->contentDiscussionReply->count() > 1 ? 'Answers' : 'Answer' }}
+                                                    </span>
+                                                </a>
+                                            @endif
+                                            @if ($content_discussion->sent_by_id === Auth::user()->id)
+                                                <i class="bi bi-dot fs-5"></i>
+                                                <button type="button" data-bs-toggle="modal"
+                                                    data-bs-target="#deleteDiscussion{{ $content_discussion->id }}Modal"
+                                                    class="btn btn-link mb-1 px-0 text-decoration-none">
+                                                    <span class="small">
+                                                        Delete Discussion
+                                                    </span>
+                                                </button>
+                                            @endif
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="modal fade" id="DiscussionModal{{ $content_discussion->id }}" tabindex="-1"
+                                style="z-index: 100000">
+                                <div class="modal-dialog modal-fullscreen">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Discussion</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+
+                                            <div class="container">
+
+                                                <div class="card border shadow-none">
+                                                    <div class="card-body p-3">
+
+                                                        <div class="card bg-primary bg-opacity-10 shadow-none">
+                                                            <div class="card-body p-3">
+                                                                <div class="d-flex gap-3 align-items-center">
+
+                                                                    @if ($content_discussion->sentBy->photo)
+                                                                        <img class="rounded-circle object-cover"
+                                                                            style="width: 40px; height: 40px"
+                                                                            src="{{ env('STORAGE_PATH') . '/profile/photo/' . $content_discussion->sentBy->photo }}"
+                                                                            alt="" srcset="">
+                                                                    @elseif($content_discussion->sentBy->gender === 'male')
+                                                                        <img class="rounded-circle object-cover"
+                                                                            style="width: 40px; height: 40px"
+                                                                            src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
+                                                                            alt="" srcset="">
+                                                                    @else
+                                                                        <img class="rounded-circle object-cover"
+                                                                            style="width: 40px; height: 40px"
+                                                                            src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg"
+                                                                            alt="" srcset="">
+                                                                    @endif
+
+
+                                                                    <div>
+                                                                        <h6 class="mb-0 fw-bold">
+                                                                            {{ $content_discussion->sentBy->first_name . ' ' . $content_discussion->sentBy->last_name }}
+                                                                        </h6>
+                                                                        <span
+                                                                            class="badge bg-primary text-capitalize">{{ $content_discussion->sentBy->role }}</span>
+                                                                    </div>
+
+                                                                    <div
+                                                                        class="card ms-auto my-2 bg-primary text-white">
+                                                                        <div class="card-body p-2">
+                                                                            <p class="mb-0 fw-semibold small">
+                                                                                {{ $content_discussion->contentDiscussionReply->count() }}
+                                                                                {{ $content_discussion->contentDiscussionReply->count() > 1 ? 'Answers' : 'Answer' }}
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <h5 class="fw-semibold mb-0">
+                                                            {{ $content_discussion->discussion_subject }}</h5>
+                                                        <br>
+
+
+                                                        <p>{!! nl2br(e($content_discussion->discussion_text)) !!}
+                                                        </p>
+
+                                                        <div
+                                                            class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div class="d-flex align-items-center flex-wrap">
+                                                                <p class="my-1 text-secondary small">
+                                                                    {{ $content_discussion->created_at->diffForHumans() }}
+                                                                </p>
+                                                                @if ($content_discussion->contentDiscussionReply->count())
+                                                                    <i class="bi bi-dot fs-5"></i>
+                                                                    <a
+                                                                        class="btn btn-link mb-1 px-0 text-decoration-none">
+                                                                        <span class="small">
+                                                                            {{ $content_discussion->contentDiscussionReply->count() }}
+                                                                            {{ $content_discussion->contentDiscussionReply->count() > 1 ? 'Answers' : 'Answer' }}
+                                                                        </span>
+                                                                    </a>
+                                                                @endif
+
+                                                                @if ($content_discussion->sent_by_id === Auth::user()->id)
+                                                                    <i class="bi bi-dot fs-5"></i>
+                                                                    <button type="button"
+                                                                        class="btn btn-link mb-1 px-0 text-decoration-none"
+                                                                        onclick="showModal('deleteDiscussion{{ $content_discussion->id }}Modal')">
+                                                                        <span class="small">
+                                                                            Delete Discussion
+                                                                        </span>
+                                                                    </button>
+                                                                @endif
+
+
+                                                            </div>
+
+                                                        </div>
+
+
+                                                    </div>
+                                                </div>
+
+                                                <div>
+                                                    <h5 class="mb-4 fw-semibold">
+                                                        {{ $content_discussion->contentDiscussionReply->count() }}
+                                                        {{ $content_discussion->contentDiscussionReply->count() > 1 ? 'Answers' : 'Answer' }}
+                                                    </h5>
+
+                                                    <div class="card border shadow-none">
+                                                        <div class="card-body p-3">
+
+                                                            <ul class="list-group list-group-flush">
+
+                                                                @foreach ($content_discussion->contentDiscussionReply as $content_discussion_reply)
+                                                                    <li class="list-group-item mb-4">
+                                                                        <div
+                                                                            class="card bg-primary bg-opacity-10 shadow-none">
+                                                                            <div class="card-body p-3">
+                                                                                <div
+                                                                                    class="d-flex gap-3 align-items-center">
+                                                                                    @if ($content_discussion_reply->repliedBy->photo)
+                                                                                        <img class="rounded-circle object-cover"
+                                                                                            style="width: 40px; height: 40px"
+                                                                                            src="{{ env('STORAGE_PATH') . '/profile/photo/' . $content_discussion_reply->repliedBy->photo }}"
+                                                                                            alt=""
+                                                                                            srcset="">
+                                                                                    @elseif($content_discussion_reply->repliedBy->gender === 'male')
+                                                                                        <img class="rounded-circle object-cover"
+                                                                                            style="width: 40px; height: 40px"
+                                                                                            src="/assets/{{ $content_discussion_reply->repliedBy->role }}/img/icons/avatar-male.svg"
+                                                                                            alt=""
+                                                                                            srcset="">
+                                                                                    @else
+                                                                                        <img class="rounded-circle object-cover"
+                                                                                            style="width: 40px; height: 40px"
+                                                                                            src="/assets/{{ $content_discussion_reply->repliedBy->role }}/img/icons/avatar-female.svg"
+                                                                                            alt=""
+                                                                                            srcset="">
+                                                                                    @endif
+
+                                                                                    <div>
+                                                                                        <h6 class="mb-0 fw-bold">
+                                                                                            {{ $content_discussion_reply->repliedBy->first_name . ' ' . $content_discussion_reply->repliedBy->last_name }}
+                                                                                        </h6>
+                                                                                        <span
+                                                                                            class="badge bg-primary text-capitalize">{{ $content_discussion_reply->repliedBy->role }}</span>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <p>
+                                                                            {!! nl2br(e($content_discussion_reply->discussion_reply_text)) !!}
+
+                                                                        </p>
+
+                                                                        <div
+                                                                            class="d-flex align-items-center justify-content-between flex-wrap">
+                                                                            <div
+                                                                                class="d-flex align-items-center flex-wrap">
+                                                                                <p class="my-0 text-secondary small">
+                                                                                    {{ $content_discussion_reply->created_at->diffForHumans() }}
+                                                                                </p>
+                                                                                @if ($content_discussion_reply->replied_by_id === Auth::user()->id)
+                                                                                    <i class="bi bi-dot fs-5"></i>
+                                                                                    <button type="button"
+                                                                                        onclick="showModal('deleteDiscussionReply{{ $content_discussion_reply->id }}Modal')"
+                                                                                        class="btn btn-link mb-1 px-0 text-decoration-none">
+                                                                                        <span class="small">
+                                                                                            Delete
+                                                                                        </span>
+                                                                                    </button>
+                                                                                @endif
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                    </li>
+                                                                @endforeach
+
+                                                                <li class="list-group-item mb-4">
+                                                                    <div
+                                                                        class="card bg-primary bg-opacity-10 shadow-none">
+                                                                        <div class="card-body p-3">
+                                                                            <div
+                                                                                class="d-flex gap-3 align-items-center mb-3">
+
+                                                                                @if (Auth::user()->photo)
+                                                                                    <img class="rounded-circle object-cover"
+                                                                                        style="width: 40px; height: 40px"
+                                                                                        src="{{ env('STORAGE_PATH') . '/profile/photo/' . Auth::user()->photo }}"
+                                                                                        alt="" srcset="">
+                                                                                @elseif(Auth::user()->gender === 'male')
+                                                                                    <img class="rounded-circle object-cover"
+                                                                                        style="width: 40px; height: 40px"
+                                                                                        src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
+                                                                                        alt="" srcset="">
+                                                                                @else
+                                                                                    <img class="rounded-circle object-cover"
+                                                                                        style="width: 40px; height: 40px"
+                                                                                        src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg"
+                                                                                        alt="" srcset="">
+                                                                                @endif
+
+                                                                                <div>
+                                                                                    <h6 class="mb-0 fw-semibold">
+                                                                                        {{ Auth::user()->first_name . ' ' . Auth::user()->last_name }}
+                                                                                    </h6>
+                                                                                    <span
+                                                                                        class="badge bg-primary text-capitalize">{{ Auth::user()->role }}</span>
+                                                                                </div>
+
+                                                                            </div>
+                                                                            <form
+                                                                                action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/content-discussion/reply/{{ $content_discussion->id }}/store"
+                                                                                method="post">
+                                                                                @csrf
+
+                                                                                <textarea class="form-control mt-4 mb-3" placeholder="Enter your response ..." id="discussion_reply_text"
+                                                                                    name="discussion_reply_text" style="height: 150px;"></textarea>
+
+                                                                                <button type="submit"
+                                                                                    class="btn btn-primary">
+                                                                                    Submit
+                                                                                </button>
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary"
+                                                data-bs-dismiss="modal">Close</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="modal fade bg-dark bg-opacity-50" style="z-index: 100000"
+                                id="deleteDiscussion{{ $content_discussion->id }}Modal" tabindex="-1">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Are you sure?</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            Are you sure you want to delete discussion
+                                            <b>{{ $content_discussion->discussion_subject }}</b>?
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary"
+                                                data-bs-dismiss="modal">Close</button>
+                                            <form
+                                                action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/content-discussion/delete/{{ $content_discussion->id }}"
+                                                method="post">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @foreach ($content_discussion->contentDiscussionReply as $content_discussion_reply)
+                                <div class="modal fade bg-dark bg-opacity-50"
+                                    id="deleteDiscussionReply{{ $content_discussion_reply->id }}Modal"
+                                    tabindex="-1" style="z-index: 100000">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Are you sure?</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                Are you sure you want to delete
+                                                your reply?
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-bs-dismiss="modal">Close</button>
+                                                <form
+                                                    action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/content-discussion/reply/{{ $content_discussion->id }}/delete/{{ $content_discussion_reply->id }}"
+                                                    method="post">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger">
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+
+
+                        @empty
+                            <p class="text-center my-0 py-3">No discussions have been created</p>
+
+                        @endforelse
+
+                    </div>
+
+                </div>
+
+
+
+
 
             </div>
             <div class="col-md-4">
@@ -294,7 +784,8 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                 aria-label="Close"></button>
                         </div>
-                        <form action="/admin/course/{{ $student_class->slug }}/{{ $course->slug }}/store"
+                        <form
+                            action="/{{ Auth::user()->role }}/course/{{ $student_class->slug }}/{{ $course->slug }}/store"
                             method="post">
                             @csrf
 
@@ -323,9 +814,13 @@
 
     </section>
 
-
-
 </x-admin-teacher.shared.layout>
+
+<script>
+    function showModal(id) {
+        new bootstrap.Modal(document.getElementById(id)).show();
+    }
+</script>
 
 @error('title')
     <script>
@@ -336,3 +831,9 @@
         alertModal.show();
     </script>
 @enderror
+
+@if (request()->has('discussion'))
+    <script>
+        showModal("DiscussionModal{{ request()->get('discussion') }}");
+    </script>
+@endif

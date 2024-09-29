@@ -69,6 +69,21 @@ class User extends Authenticatable
         return $this->hasMany(LatestStudentAccess::class, 'student_id');
     }
 
+    public function contentDiscussion(): HasMany
+    {
+        return $this->hasMany(ContentDiscussion::class, 'sent_by_id');
+    }
+
+    public function contentDiscussionReply(): HasMany
+    {
+        return $this->hasMany(ContentDiscussionReply::class, 'replied_by_id');
+    }
+
+    public function starredCourse(): HasMany
+    {
+        return $this->hasMany(LatestStudentAccess::class, 'starred_by_id');
+    }
+
     public function studentActivityPoint(): HasOne
     {
         return $this->HasOne(StudentActivityPoint::class, 'student_id');

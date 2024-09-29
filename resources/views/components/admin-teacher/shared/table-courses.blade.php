@@ -7,14 +7,15 @@
                 <tr class="text-start @if (!$loop->last) border-bottom @endif">
 
                     <td>
-                        <a href="/{{ Auth::user()->role }}/course/show/{{ $course->slug }}" class="text-start">
+                        <a href="/{{ Auth::user()->role }}/courses/{{ $course->studentClass->slug }}/show/{{ $course->slug }}"
+                            class="text-start">
                             <div style="background-image: url('{{ $course->cover_image ? asset(env('STORAGE_PATH') . '/course/cover-image/' . $course->cover_image) : '/assets/' . Auth::user()->role . '/img/img.png' }}'); width:100px; height:80px"
                                 class="bg-cover rounded"></div>
                         </a>
                     </td>
                     <td>
-                        <a href="/{{ Auth::user()->role }}/course/show/{{ $course->slug }}" class="text-primary fw-bold"
-                            style="text-align: start">{{ $course->title }}</a>
+                        <a href="/{{ Auth::user()->role }}/courses/{{ $course->studentClass->slug }}/show/{{ $course->slug }}"
+                            class="text-primary fw-bold" style="text-align: start">{{ $course->title }}</a>
                     </td>
                     <td>
                         <a href="/{{ Auth::user()->role }}/teachers/show/{{ $course->teacher->username }}"

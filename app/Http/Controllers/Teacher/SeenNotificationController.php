@@ -11,17 +11,38 @@ class SeenNotificationController extends Controller
 {
     public function update()
     {
-        $recent_activities = RecentActivity::get();
+        $notifications = RecentActivity::where(function ($query) {
+            $query
+                ->whereHas('studentClass')
+                ->orwhereHas('course', function ($query) {
+                    $query->where('teacher_id', Auth::user()->id);
+                })
+                ->orwhereHas('courseEntry.course', function ($query) {
+                    $query->where('teacher_id', Auth::user()->id);
+                })
+                ->orWhereHas('contentEntry.courseEntry.course', function ($query) {
+                    $query->where('teacher_id', Auth::user()->id);
+                })
+                ->orWhereHas('contentDiscussion.contentEntry.courseEntry.course', function ($query) {
+                    $query->where('teacher_id', Auth::user()->id);
+                })
+                ->orWhereHas('contentDiscussionReply.contentDiscussion.contentEntry.courseEntry.course', function ($query) {
+                    $query->where('teacher_id', Auth::user()->id);
+                })
+                ->orWhereHas('student')
+                ->orWhereHas('teacher');
+        })->where('updated_by_id', '<>', Auth::user()->id)->latest()->get();
 
-        foreach ($recent_activities as $recent_activity) {
+
+        foreach ($notifications as $notification) {
             SeenNotification::updateOrCreate(
                 [
                     'seen_by_id' => Auth::user()->id,
-                    'recent_activity_id' => $recent_activity->id
+                    'recent_activity_id' => $notification->id
                 ],
                 [
                     'seen_by_id' => Auth::user()->id,
-                    'recent_activity_id' => $recent_activity->id
+                    'recent_activity_id' => $notification->id
                 ]
             );
         }

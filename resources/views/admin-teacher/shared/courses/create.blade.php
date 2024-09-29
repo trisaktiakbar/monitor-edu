@@ -1,11 +1,12 @@
 <x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
-        <h1>Dashboard</h1>
+        <h1>{{ $student_class->class_name }}</h1>
         <nav>
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/course">Course</a></li>
-                <li class="breadcrumb-item"><a href="/course">{{ $student_class->class_name }}</a></li>
+                <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/courses">Course</a></li>
+                <li class="breadcrumb-item"><a
+                        href="/{{ Auth::user()->role }}/courses">{{ $student_class->class_name }}</a></li>
                 <li class="breadcrumb-item active">New Course</li>
             </ol>
         </nav>
@@ -31,8 +32,8 @@
                                         <div class="form-floating">
                                             <input type="text"
                                                 class="form-control @error('title') is-invalid @enderror" id="title"
-                                                name="title" placeholder="Class Name">
-                                            <label for="title">Class Name</label>
+                                                name="title" placeholder="Course Name">
+                                            <label for="title">Course Name</label>
                                             @error('title')
                                                 <div class="form-text text-danger">
                                                     {{ $message }}

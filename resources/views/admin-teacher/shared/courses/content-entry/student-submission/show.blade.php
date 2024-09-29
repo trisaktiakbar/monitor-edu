@@ -4,16 +4,17 @@
         <h1>{{ $content_entry->title }}</h1>
         <nav>
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
-                <li class="breadcrumb-item"><a href="/admin/courses">Courses</a></li>
-                <li class="breadcrumb-item"><a href="/admin/courses">{{ $student_class->class_name }}</a></li>
+                <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/dashboard">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/courses">Courses</a></li>
+                <li class="breadcrumb-item"><a
+                        href="/{{ Auth::user()->role }}/courses">{{ $student_class->class_name }}</a></li>
                 <li class="breadcrumb-item">
-                    <a href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
+                    <a href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
                         {{ $course->title }}
                     </a>
                 </li>
                 <li class="breadcrumb-item">
-                    <a href="/admin/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
+                    <a href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
                         {{ $course_entry->title }}
                     </a>
                 </li>
@@ -35,7 +36,7 @@
                                     {{ $content_entry->title }}
                                 </div>
                                 <div class="text-nowrap mt-2">
-                                    <a href="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/edit/{{ $content_entry->slug }}"
+                                    <a href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/edit/{{ $content_entry->slug }}"
                                         class="btn btn-warning text-white btn-sm" title="Edit">
                                         <i class="bi bi-pencil-fill"></i>
                                     </a>
@@ -67,7 +68,7 @@
                                         <button type="button" class="btn btn-secondary"
                                             data-bs-dismiss="modal">Close</button>
                                         <form
-                                            action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/delete/{{ $content_entry->slug }}"
+                                            action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/delete/{{ $content_entry->slug }}"
                                             method="post">
                                             @csrf
                                             @method('DELETE')
@@ -390,6 +391,12 @@
                                         @endforeach
                                     </td>
                                 </tr>
+                                <tr>
+                                    <th scope="row">Submission Feedback</th>
+                                    <td>
+                                        {{ $student_submission->submission_feedback ?: '-' }}
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
 
@@ -400,7 +407,7 @@
                             </button>
                         </div>
                         <div class="modal fade" id="modalScoreTask" tabindex="-1">
-                            <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-dialog modal-lg modal-dialog-centered">
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title">Score Task</h5>
@@ -408,7 +415,7 @@
                                             aria-label="Close"></button>
                                     </div>
                                     <form
-                                        action="/admin/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/submission/score-task/{{ $student->username }}"
+                                        action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/{{ $course_entry->slug }}/{{ $content_entry->slug }}/submission/score-task/{{ $student->username }}"
                                         method="post">
                                         @csrf
                                         @method('POST')
@@ -418,6 +425,11 @@
                                                     class="form-control" id="score" name="score"
                                                     placeholder="0 - 100">
                                                 <label for="score">Score</label>
+                                            </div>
+                                            <div class="form-floating mb-3">
+                                                <textarea type="text" class="form-control" id="submission_feedback" name="submission_feedback"
+                                                    placeholder="Submission Feedback" style="height: 150px"></textarea>
+                                                <label for="score">Submission Feedback</label>
                                             </div>
                                         </div>
                                         <div class="modal-footer">
@@ -448,49 +460,13 @@
                             <div class="card-body">
                                 <h5 class="card-title">Students Statistics <span>| by Gender</span></h5>
 
-                                <x-admin-teacher.shared.doughnut-chart
-                                    :id="'studentStatisticByGender'"></x-admin-teacher.shared.doughnut-chart>
+                                <x-admin-teacher.shared.doughnut-chart :id="'studentStatisticByGender'"
+                                    :data="$chart_data_students_by_gender"></x-admin-teacher.shared.doughnut-chart>
 
                             </div>
                         </div>
 
 
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal fade" id="newEntryModal" tabindex="-1" aria-labelledby="newEntryModalLabel"
-                aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="newEntryModalLabel">New Entry</h1>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                aria-label="Close"></button>
-                        </div>
-                        <form action="/admin/course/{{ $student_class->slug }}/{{ $course->slug }}/store"
-                            method="post">
-                            @csrf
-
-                            <div class="modal-body">
-                                <div class="form-floating mb-3">
-                                    <input type="text" class="form-control" id="title" name="title"
-                                        placeholder="Entry Name">
-                                    <label for="title">Entry Name</label>
-                                    @error('title')
-                                        <div class="form-text text-danger">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                </div>
-                            </div>
-
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary"
-                                    data-bs-dismiss="modal">Close</button>
-                                <button type="submit" class="btn btn-primary">Save changes</button>
-                            </div>
-                        </form>
                     </div>
                 </div>
             </div>

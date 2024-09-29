@@ -13,6 +13,7 @@ use App\Models\StudentClass;
 use Illuminate\Http\Request;
 use App\Models\RecentActivity;
 use App\Models\ContentEntryFile;
+use App\Models\ContentDiscussion;
 use App\Models\StudentSubmission;
 use Illuminate\Support\Facades\DB;
 use App\Models\LatestStudentAccess;
@@ -29,6 +30,7 @@ class ContentEntryController extends Controller
 
         $course = Course::where('slug', $request->route('course_slug'))
             ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
             ->firstOrFail();
 
         $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
@@ -78,6 +80,7 @@ class ContentEntryController extends Controller
 
         $course = Course::where('slug', $request->route('course_slug'))
             ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
             ->firstOrFail();
 
         $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
@@ -129,6 +132,7 @@ class ContentEntryController extends Controller
 
         $course = Course::where('slug', $request->route('course_slug'))
             ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
             ->firstOrFail();
 
         $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
@@ -140,6 +144,8 @@ class ContentEntryController extends Controller
             ->firstOrFail();
 
         $student_submissions = StudentSubmission::where('content_entry_id', $content_entry->id)->get();
+
+        $content_discussions = ContentDiscussion::where('content_entry_id', $content_entry->id)->latest()->get();
 
         $latest_student_accesses = LatestStudentAccess::where('course_id', $course->id)->get();
 
@@ -173,6 +179,7 @@ class ContentEntryController extends Controller
             'num_tasks',
             'num_modules',
             'student_submissions',
+            'content_discussions',
             'chart_data_students_by_gender'
         ));
     }
@@ -184,6 +191,7 @@ class ContentEntryController extends Controller
 
         $course = Course::where('slug', $request->route('course_slug'))
             ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
             ->firstOrFail();
 
         $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
@@ -234,6 +242,8 @@ class ContentEntryController extends Controller
             'content_entry_id' => $content_entry->id
         ]);
 
+        $course->touch();
+
         return response()->json(['success' =>  $files]);
     }
 
@@ -243,6 +253,7 @@ class ContentEntryController extends Controller
             ->firstOrFail();
         $course = Course::where('slug', $request->route('course_slug'))
             ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
             ->firstOrFail();
         $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
             ->where('course_id', $course->id)
@@ -253,7 +264,9 @@ class ContentEntryController extends Controller
 
         $content_entry->delete();
 
-        return redirect()->route('admin.courses.show', [$student_class->slug, $course->slug]);
+        $course->touch();
+
+        return redirect()->route('teacher.courses.show', [$student_class->slug, $course->slug]);
     }
 
     public function update(Request $request)
@@ -263,6 +276,7 @@ class ContentEntryController extends Controller
 
         $course = Course::where('slug', $request->route('course_slug'))
             ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
             ->firstOrFail();
 
         $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
@@ -284,7 +298,9 @@ class ContentEntryController extends Controller
             'deadline' => $request->boolean('enable_submission') ? Carbon::parse($request->deadline)->format('Y-m-d H:i:s') : null,
         ]);
 
-        return redirect()->route('admin.courses.course-entry.content-entry.show', [$student_class->slug, $course->slug, $course_entry->slug, $content_entry->slug]);
+        $course->touch();
+
+        return redirect()->route('teacher.courses.course-entry.content-entry.show', [$student_class->slug, $course->slug, $course_entry->slug, $content_entry->slug]);
     }
 
     public function uploadFile(Request $request)
@@ -293,6 +309,7 @@ class ContentEntryController extends Controller
             ->firstOrFail();
         $course = Course::where('slug', $request->route('course_slug'))
             ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
             ->firstOrFail();
         $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
             ->where('course_id', $course->id)
@@ -327,7 +344,9 @@ class ContentEntryController extends Controller
             }
         }
 
-        return redirect()->route('admin.courses.course-entry.content-entry.edit', [$student_class->slug, $course->slug, $course_entry->slug, $content_entry->slug]);
+        $course->touch();
+
+        return redirect()->route('teacher.courses.course-entry.content-entry.edit', [$student_class->slug, $course->slug, $course_entry->slug, $content_entry->slug]);
     }
 
     public function deleteFile(Request $request)
@@ -340,6 +359,7 @@ class ContentEntryController extends Controller
 
         $course = Course::where('slug', $request->route('course_slug'))
             ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
             ->firstOrFail();
 
         $course_entry = CourseEntry::where('slug', $request->route('course_entry_slug'))
@@ -360,6 +380,8 @@ class ContentEntryController extends Controller
 
         $content_entry_file->delete();
 
-        return redirect()->route('admin.courses.course-entry.content-entry.edit', [$student_class->slug, $course->slug, $course_entry->slug, $content_entry->slug]);
+        $course->touch();
+
+        return redirect()->route('teacher.courses.course-entry.content-entry.edit', [$student_class->slug, $course->slug, $course_entry->slug, $content_entry->slug]);
     }
 }

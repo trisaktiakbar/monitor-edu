@@ -43,7 +43,7 @@
                                         <div class="row g-0 my-3">
                                             <div class="col-md-3">
                                                 <div class="bg-cover shadow-sm border border-1 rounded"
-                                                    style="background-image: url('{{ $course->cover_image ? asset(env('STORAGE_PATH') . '/course/cover-image/' . $course->cover_image) : '/assets/{{ Auth::user()->role ?>' }}/img/img.png' }}');">
+                                                    style="background-image: url('{{ $course->cover_image ? asset(env('STORAGE_PATH') . '/course/cover-image/' . $course->cover_image) : '/assets/' . Auth::user()->role . '/img/img.png' }}');">
                                                     <div class="custom-hover-overlay rounded overflow-hidden">
                                                         <div class="bg-dark bg-opacity-50 d-flex align-items-center justify-content-center"
                                                             style="min-height:130px">

@@ -28,7 +28,7 @@
                                             <input type="text"
                                                 class="form-control @error('first_name') is-invalid @enderror"
                                                 id="first_name" name="first_name" placeholder="First Name"
-                                                value="{{ old('first_name') }}">
+                                                value="{{ old('first_name') }}" required>
                                             <label for="first_name">First Name</label>
                                             @error('first_name')
                                                 <div class="form-text text-danger">
@@ -62,6 +62,9 @@
                                         <div class="form-floating">
                                             <select class="form-select @error('gender') is-invalid @enderror"
                                                 id="gender" name="gender" required>
+                                                <option value="" disabled {{ !old('gender') ? 'selected' : '' }}>
+                                                    -- Select Gender --
+                                                </option>
                                                 <option value="male" {{ old('gender') === 'male' ? 'selected' : '' }}>
                                                     Male
                                                 </option>
@@ -106,7 +109,7 @@
                                             <input type="text"
                                                 class="form-control @error('username') is-invalid @enderror"
                                                 id="username" name="username" placeholder="Username"
-                                                value="{{ old('username') }}">
+                                                value="{{ old('username') }}" required>
                                             <label for="username">Username</label>
                                             @error('username')
                                                 <div class="form-text text-danger">
@@ -125,7 +128,7 @@
                                             <input type="password"
                                                 class="form-control @error('password') is-invalid @enderror"
                                                 id="password" name="password" placeholder="Password"
-                                                value="{{ old('password') }}">
+                                                value="{{ old('password') }}" minlength="8" required>
                                             <label for="password">Password</label>
                                             @error('password')
                                                 <div class="form-text text-danger">
@@ -145,7 +148,7 @@
                                                 class="form-control @error('password_confirmation') is-invalid @enderror"
                                                 id="password_confirmation" name="password_confirmation"
                                                 placeholder="Confirm Password"
-                                                value="{{ old('password_confirmation') }}">
+                                                value="{{ old('password_confirmation') }}" required>
                                             <label for="password_confirmation">Confirm Password</label>
                                             @error('password_confirmation')
                                                 <div class="form-text text-danger">

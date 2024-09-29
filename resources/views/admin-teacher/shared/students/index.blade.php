@@ -17,7 +17,7 @@
 
                 <div class="d-flex align-items-center gap-3">
 
-                    @if (Auth::user()->role === 'teacher')
+                    @if (Auth::user()->role === 'admin')
                         <button type="button" class="btn btn-primary me-auto" data-bs-toggle="modal"
                             data-bs-target="#newClassModal">
                             <i class="bi bi-plus-lg"></i>&ensp;New Class
@@ -59,10 +59,13 @@
                     <p class="m-0 p-0 text-nowrap">Select Class</p>
 
                     <div class="col-12 col-sm-3 col-xxl-2">
-                        <select class="form-select" aria-label="Default select example">
+                        <select class="form-select" id="form-select-student-class">
                             <option value="" selected>All Class</option>
                             @foreach ($student_classes as $student_class)
-                                <option value="1">{{ $student_class->class_name }}</option>
+                                <option value="{{ $student_class->slug }}"
+                                    {{ request()->get('class') && request()->get('class') === $student_class->slug ? 'selected' : '' }}>
+                                    {{ $student_class->class_name }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -75,7 +78,8 @@
             <div class="col-md-8">
 
                 @foreach ($student_classes as $student_class)
-                    <div class="card recent-sales overflow-auto">
+                    <div class="card recent-sales overflow-auto card-student-class {{ request()->get('class') && request()->get('class') !== $student_class->slug ? 'd-none' : '' }}"
+                        data-student-class="{{ $student_class->slug }}">
                         <div class="filter">
                             <a class="icon" href="" data-bs-toggle="dropdown"><i
                                     class="bi bi-three-dots"></i></a>
@@ -97,7 +101,7 @@
                             <h5 class="card-title">{{ $student_class->class_name }} <span>| Students</span></h5>
 
                             @if (Auth::user()->role === 'admin')
-                                <a href="/{{ Auth::user()->role }}/students/new-student"
+                                <a href="/{{ Auth::user()->role }}/students/new-student?class={{ $student_class->slug }}"
                                     class="btn btn-primary btn-sm mb-3">
                                     <i class="bi bi-plus-lg"></i>&ensp;Add New Student
                                 </a>
@@ -199,5 +203,18 @@
                 <x-admin-teacher.shared.card-recent-activities></x-admin-teacher.shared.card-recent-activities>
             </div>
     </section>
+
+    <script>
+        $('#form-select-student-class').on('change', function() {
+            $('.card-student-class').addClass('d-none');
+
+            let selectedValue = $('#form-select-student-class').val();
+
+            if (!selectedValue) {
+                $('.card-student-class').removeClass('d-none');
+            }
+            $(`.card-student-class[data-student-class="${selectedValue}"]`).removeClass('d-none');
+        });
+    </script>
 
 </x-admin-teacher.shared.layout>

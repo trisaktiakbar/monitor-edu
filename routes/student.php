@@ -2,16 +2,18 @@
 
 use App\Models\StudentSubmission;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Student\TaskController;
 use App\Http\Controllers\Student\CourseController;
 use App\Http\Controllers\Student\ProfileController;
+use App\Http\Controllers\Student\ToDoListController;
 use App\Http\Controllers\Student\DashboardController;
 use App\Http\Controllers\Student\ContentEntryController;
 use App\Http\Controllers\Student\ChangePasswordController;
-use App\Http\Controllers\Student\CompletedContentByStudentController;
+use App\Http\Controllers\Student\ContentDiscussionController;
 use App\Http\Controllers\Student\StudentSubmissionController;
 use App\Http\Controllers\Student\StudentSubmissionFileController;
-use App\Http\Controllers\Student\TaskController;
-use App\Http\Controllers\Student\ToDoListController;
+use App\Http\Controllers\Student\ContentDiscussionReplyController;
+use App\Http\Controllers\Student\CompletedContentByStudentController;
 
 Route::middleware(['auth', 'student', 'updateLastSeen'])->group(function () {
 
@@ -22,6 +24,12 @@ Route::middleware(['auth', 'student', 'updateLastSeen'])->group(function () {
     Route::get('student/courses/show/{course_slug}', [CourseController::class, 'show']);
 
     Route::get('student/courses/{course_slug}/{course_entry_slug}/show/{content_entry_slug}', [ContentEntryController::class, 'show'])->name('student.courses.course-entry.content-entry.show');
+
+    Route::post('student/courses/{course_slug}/{course_entry_slug}/{content_entry_slug}/content-discussion/store', [ContentDiscussionController::class, 'store']);
+    Route::delete('student/courses/{course_slug}/{course_entry_slug}/{content_entry_slug}/content-discussion/delete/{content_discussion_id}', [ContentDiscussionController::class, 'destroy']);
+
+    Route::post('student/courses/{course_slug}/{course_entry_slug}/{content_entry_slug}/content-discussion/reply/{content_discussion_id}/store', [ContentDiscussionReplyController::class, 'store']);
+    Route::delete('student/courses/{course_slug}/{course_entry_slug}/{content_entry_slug}/content-discussion/reply/{content_discussion_id}/delete/{content_discussion_reply_id}', [ContentDiscussionReplyController::class, 'destroy']);
 
     Route::get('student/tasks', [TaskController::class, 'index']);
 

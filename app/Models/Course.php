@@ -47,6 +47,11 @@ class Course extends Model
         return $this->hasMany(CourseEntry::class, 'course_id');
     }
 
+    public function starredCourse(): HasMany
+    {
+        return $this->hasMany(CourseEntry::class, 'course_id');
+    }
+
     public function latestStudentAccess(): HasMany
     {
         return $this->hasMany(LatestStudentAccess::class, 'course_id');

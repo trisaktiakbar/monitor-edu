@@ -90,12 +90,13 @@
                                         <div class="form-floating">
                                             <select class="form-select @error('student_class') is-invalid @enderror"
                                                 id="student_class" name="student_class" required>
-                                                <option value="" disabled selected>
+                                                <option value="" disabled
+                                                    {{ !request()->get('class') ? 'selected' : '' }}>
                                                     -- Select Class --
                                                 </option>
                                                 @foreach ($student_classes as $student_class)
                                                     <option value="{{ $student_class->slug }}"
-                                                        {{ old('student_class') === $student_class->slug ? 'selected' : '' }}>
+                                                        {{ old('student_class') === $student_class->slug ? 'selected' : (request()->get('class') === $student_class->slug ? 'selected' : '') }}>
                                                         {{ $student_class->class_name }}
                                                     </option>
                                                 @endforeach

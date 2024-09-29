@@ -36,6 +36,11 @@ class ContentEntry extends Model
         return $this->hasMany(RecentActivity::class, 'content_entry_id');
     }
 
+    public function contentDiscussion(): HasMany
+    {
+        return $this->hasMany(ContentDiscussion::class, 'content_entry_id');
+    }
+
     public function completedContentByStudent(): HasMany
     {
         return $this->hasMany(CompletedContentByStudent::class, 'content_entry_id');

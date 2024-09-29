@@ -21,7 +21,7 @@ class CourseController extends Controller
 {
     public function index(Request $request): View
     {
-        $courses = Course::latest()->get();
+        $courses = Course::where('teacher_id', Auth::user()->id)->latest()->get();
 
         $recent_activities = RecentActivity::latest()->get();
         $student_classes = StudentClass::orderBy('id')->get();
@@ -70,7 +70,10 @@ class CourseController extends Controller
 
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
 
-        $course = Course::where('slug', $request->route('course_slug'))->where('student_class_id', $student_class->id)->firstOrFail();
+        $course = Course::where('slug', $request->route('course_slug'))
+            ->where('teacher_id', Auth::user()->id)
+            ->where('student_class_id', $student_class->id)
+            ->firstOrFail();
 
         $recent_activities = RecentActivity::latest()->get();
 
@@ -126,14 +129,17 @@ class CourseController extends Controller
             'course_id' => $course->id
         ]);
 
-        return redirect()->route('admin-teacher.shared.courses');
+        return redirect()->route('teacher.courses');
     }
 
     public function update(Request $request): RedirectResponse
     {
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
 
-        $course = Course::where('slug', $request->route('course_slug'))->where('student_class_id', $student_class->id)->firstOrFail();
+        $course = Course::where('slug', $request->route('course_slug'))
+            ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
+            ->firstOrFail();
 
         $request->validate([
             'cover_image' => 'image|mimes:jpeg,jpg,png|max:5120',
@@ -172,13 +178,16 @@ class CourseController extends Controller
             'course_id' => $course->id
         ]);
 
-        return redirect()->route('admin-teacher.shared.courses.show', [$student_class->slug, $course->slug]);
+        return redirect()->route('teacher.courses.show', [$student_class->slug, $course->slug]);
     }
 
     public function show(Request $request): View
     {
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
-        $course = Course::where('slug', $request->route('course_slug'))->where('student_class_id', $student_class->id)->firstOrFail();
+        $course = Course::where('slug', $request->route('course_slug'))
+            ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
+            ->firstOrFail();
         $students = User::where('role', 'student')->where('student_class_id', $student_class->id)->orderBy('first_name')->get();
         $latest_student_accesses = LatestStudentAccess::where('course_id', $course->id)->get();
 
@@ -226,12 +235,15 @@ class CourseController extends Controller
     {
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
 
-        $course = Course::where('slug', $request->route('course_slug'))->where('student_class_id', $student_class->id)->firstOrFail();
+        $course = Course::where('slug', $request->route('course_slug'))
+            ->where('student_class_id', $student_class->id)
+            ->where('teacher_id', Auth::user()->id)
+            ->firstOrFail();
 
         Storage::delete('public/course/cover-image/' . $course->cover_image);
 
         $course->delete();
 
-        return redirect()->route('admin-teacher.shared.courses');
+        return redirect()->route('teacher.courses');
     }
 }

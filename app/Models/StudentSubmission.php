@@ -18,6 +18,7 @@ class StudentSubmission extends Model
         'score',
         'submission_time',
         'submission_description',
+        'submission_feedback',
         'last_updated',
     ];
 
