@@ -70,7 +70,7 @@
                                     ">
 
                                 @if ($recent_activity->updatedBy->photo)
-                                    <img src="{{ env('STORAGE_PATH') . '/profile/photos/' . $recent_activity->updatedBy->photo }}"
+                                    <img src="{{ env('STORAGE_PATH') . '/profile/photo/' . $recent_activity->updatedBy->photo }}"
                                         alt="" class="rounded-circle"
                                         style="width: 40px; height: 40px; object-fit:cover">
                                 @elseif($recent_activity->updatedBy->gender === 'male')
