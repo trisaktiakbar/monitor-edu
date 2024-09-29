@@ -52,7 +52,7 @@
 
                                             <div>
                                                 <h6 class="card-title py-1">
-                                                    {{ $notification->updatedBy->first_name . ' ' . $notification->updatedBy->last_name }}{{ ' id_debug : ' . $notification->id }}
+                                                    {{ $notification->updatedBy->first_name . ' ' . $notification->updatedBy->last_name }}
                                                 </h6>
                                                 <p class="mb-2">
                                                     @if ($notification->studentClass)
