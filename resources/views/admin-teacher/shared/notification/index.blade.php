@@ -35,7 +35,7 @@
                                             @if ($notification->updatedBy->photo)
                                                 <div>
                                                     <img class="rounded-circle object-cover"
-                                                        style="width: 40px; height: 40px"
+                                                        style="width: 40px; height: 40px; object-position:center top"
                                                         src="{{ env('STORAGE_PATH') . '/profile/photo/' . $notification->updatedBy->photo }}">
                                                 </div>
                                             @elseif($notification->updatedBy->gender === 'male')
