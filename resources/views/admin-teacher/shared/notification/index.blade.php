@@ -33,9 +33,11 @@
                                         <div class="d-flex gap-3">
 
                                             @if ($notification->updatedBy->photo)
-                                                <img class="rounded-circle object-cover"
-                                                    style="width: 40px; height: 40px"
-                                                    src="{{ env('STORAGE_PATH') . '/profile/photo/' . $notification->updatedBy->photo }}">
+                                                <div>
+                                                    <img class="rounded-circle object-cover"
+                                                        style="width: 40px; height: 40px"
+                                                        src="{{ env('STORAGE_PATH') . '/profile/photo/' . $notification->updatedBy->photo }}">
+                                                </div>
                                             @elseif($notification->updatedBy->gender === 'male')
                                                 <img class="rounded-circle object-cover"
                                                     style="width: 40px; height: 40px"
