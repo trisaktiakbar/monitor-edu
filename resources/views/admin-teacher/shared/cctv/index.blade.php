@@ -83,14 +83,17 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @for ($i = 0; $i < 50; $i++)
+                                @foreach ($student_attendances as $student_attendance)
                                     <tr>
-                                        <td>Trisakti Akbar</td>
-                                        <td>1929141018</td>
-                                        <td>IX</td>
-                                        <td><span class="badge bg-success">Hadir</span></td>
+                                        <td>{{ $student_attendance->student->first_name . ' ' . $student_attendance->student->last_name }}
+                                        </td>
+                                        <td>{{ $student_attendance->student->nis }}</td>
+                                        <td>{{ $student_attendance->student->studentClass->class_name }}</td>
+                                        <td><span
+                                                class="badge bg-success text-capitalize">{{ $student_attendance->status }}</span>
+                                        </td>
                                     </tr>
-                                @endfor
+                                @endforeach
                             </tbody>
                         </table>
                     </div>

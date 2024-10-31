@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cctv;
+use App\Models\StudentAttendance;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use GuzzleHttp\Client;
@@ -14,7 +15,9 @@ class CctvController extends Controller
     {
         $cctvs = Cctv::latest()->get();
 
-        return view('admin-teacher.shared.cctv.index', compact('cctvs'));
+        $student_attendances = StudentAttendance::latest()->get();
+
+        return view('admin-teacher.shared.cctv.index', compact('cctvs', 'student_attendances'));
     }
 
     public function store(Request $request)
