@@ -21,10 +21,12 @@
                                     class="rounded-circle object-cover">
                             @elseif ($teacher->gender === 'male')
                                 <img style="width:40px; height:40px"
-                                    src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg">
+                                    src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
+                                    class="rounded-circle">
                             @else
                                 <img style="width:40px; height:40px"
-                                    src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg">
+                                    src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg"
+                                    class="rounded-circle">
                             @endif
                         </a>
                     </td>
