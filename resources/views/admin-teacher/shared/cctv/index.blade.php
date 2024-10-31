@@ -133,19 +133,19 @@
                                             show: false
                                         },
                                         data: [{
-                                                value: 2,
+                                                value: 0,
                                                 name: 'Alpha'
                                             },
                                             {
-                                                value: 31,
+                                                value: 0,
                                                 name: 'Hadir'
                                             },
                                             {
-                                                value: 1,
+                                                value: 0,
                                                 name: 'Sakit'
                                             },
                                             {
-                                                value: 4,
+                                                value: 0,
                                                 name: 'Izin'
                                             },
                                         ]
