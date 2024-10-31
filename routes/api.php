@@ -11,3 +11,4 @@ Route::get('/student/{id}', [StudentController::class, 'getStudentById']);
 
 Route::get('/student-attendances', [StudentAttendanceController::class, 'getStudentAttendances']);
 Route::get('/student-attendance/{id}', [StudentAttendanceController::class, 'getStudentAttendanceById']);
+Route::post('/student-attendance/update/{id}', [StudentAttendanceController::class, 'updateStudentAttendanceById']);
