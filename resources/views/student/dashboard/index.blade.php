@@ -134,7 +134,8 @@
                                 <span class="fw-semibold d-block mb-1 text-gray">Online Classes</span>
                                 <h4 class="card-title mb-2">
                                     {{ count($courses) }}&nbsp;{{ count($courses) > 1 ? 'Courses' : 'Course' }}</h4>
-                                <small class="text-success fw-semibold">72,5%</small>
+                                {{-- <small class="text-success fw-semibold">72,5%</small> --}}
+                                <small class="text-success fw-semibold">View All Courses</small>
                             </a>
                         </div>
                     </div>
@@ -167,7 +168,8 @@
                             <a href="/student/tasks">
                                 <span class="fw-semibold d-block mb-1 text-gray">Tasks</span>
                                 <h4 class="card-title mb-2">{{ $num_tasks }} Tasks</h4>
-                                <small class="text-success fw-semibold">100%</small>
+                                {{-- <small class="text-success fw-semibold">100%</small> --}}
+                                <small class="text-success fw-semibold">View All Tasks</small>
                             </a>
 
                         </div>
