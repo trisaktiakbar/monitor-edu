@@ -98,10 +98,10 @@
             @endforeach
 
             <div class="text-center">
-                <button type="button" class="btn btn-outline-primary btn-sm mt-2 mb-3">
+                <a href="/student/courses" class="btn btn-outline-primary btn-sm mt-2 mb-3">
                     Show More
                     <i class="bx bx-right-arrow-alt"></i>
-                </button>
+                </a>
             </div>
 
         </div>
