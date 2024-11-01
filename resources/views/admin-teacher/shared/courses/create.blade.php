@@ -58,7 +58,8 @@
                                     <div class="mb-3">
                                         <div class="row">
                                             @if (Auth::user()->role !== 'teacher')
-                                                <div class="col-lg-6">
+                                                <div
+                                                    class="{{ Auth::user()->role !== 'teacher' ? 'col-lg-6' : 'col-12' }}">
                                                     <div class="form-floating">
                                                         <select
                                                             class="form-select @error('teacher') is-invalid @enderror"
