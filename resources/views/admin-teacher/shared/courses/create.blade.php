@@ -57,7 +57,7 @@
                                     </div>
                                     <div class="mb-3">
                                         <div class="row">
-                                            @if (Auth::user()->role)
+                                            @if (Auth::user()->role == 'teacher')
                                                 <div class="col-lg-6">
                                                     <div class="form-floating">
                                                         <select
