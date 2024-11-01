@@ -26,7 +26,7 @@
 
             <li class="nav-item dropdown">
 
-                <a class="nav-link nav-icon mx-2" href="{{ Auth::user()->role }}/profile" title="Settings">
+                <a class="nav-link nav-icon mx-2" href="/{{ Auth::user()->role }}/profile" title="Settings">
                     <i class="bi bi-gear"></i>
                 </a>
 
