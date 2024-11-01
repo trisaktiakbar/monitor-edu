@@ -102,7 +102,7 @@ class CourseController extends Controller
         $request->validate([
             'cover_image' => 'image|mimes:jpeg,jpg,png|max:5129',
             'title' => 'required',
-            'teacher' => 'required',
+            // 'teacher' => 'required',
             'academic_year' => 'required'
         ]);
 
@@ -119,7 +119,7 @@ class CourseController extends Controller
             'title' => $request->title,
             'description' => $request->description,
             'academic_year' => $request->academic_year,
-            'teacher_id' => $request->teacher,
+            'teacher_id' => Auth::user()->id,
             'student_class_id' => $student_class->id,
         ]);
 

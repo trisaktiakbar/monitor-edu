@@ -57,25 +57,27 @@
                                     </div>
                                     <div class="mb-3">
                                         <div class="row">
-                                            <div class="col-lg-6">
-                                                <div class="form-floating">
-                                                    <select class="form-select @error('teacher') is-invalid @enderror"
-                                                        id="teacher" name="teacher" required>
-                                                        @foreach ($teachers as $teacher)
-                                                            <option value="{{ $teacher->id }}">
-                                                                {{ $teacher->first_name . ' ' . $teacher->last_name }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                    <label for="teacher">Teacher</label>
-                                                    @error('teacher')
-                                                        <div class="form-text text-danger">
-                                                            {{ $message }}
-                                                        </div>
-                                                    @enderror
+                                            @if (Auth::user()->role)
+                                                <div class="col-lg-6">
+                                                    <div class="form-floating">
+                                                        <select
+                                                            class="form-select @error('teacher') is-invalid @enderror"
+                                                            id="teacher" name="teacher" required>
+                                                            @foreach ($teachers as $teacher)
+                                                                <option value="{{ $teacher->id }}">
+                                                                    {{ $teacher->first_name . ' ' . $teacher->last_name }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        <label for="teacher">Teacher</label>
+                                                        @error('teacher')
+                                                            <div class="form-text text-danger">
+                                                                {{ $message }}
+                                                            </div>
+                                                        @enderror
+                                                    </div>
                                                 </div>
-
-                                            </div>
+                                            @endif
                                             <div class="col-lg-6">
                                                 <div class="form-floating">
                                                     <select
