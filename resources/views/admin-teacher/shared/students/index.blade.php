@@ -43,7 +43,7 @@
                             </li>
 
                             <li>
-                                <a href="/assets/{{ Auth::user()->role }}/file/TEMPLATE_SISWA.xlsx"
+                                <a href="/assets/{{ Auth::user()->role }}/file/template_siswa.xlsx"
                                     class="dropdown-item" download="TEMPLATE SISWA.xlsx">
                                     Download Template (.xlsx)
                                 </a>
