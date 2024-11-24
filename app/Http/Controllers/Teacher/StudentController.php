@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Teacher;
 use App\Models\User;
 use Illuminate\View\View;
 use Illuminate\Support\Str;
+use App\Models\StudentClass;
 use Illuminate\Http\Request;
+use App\Imports\StudentImport;
 use Illuminate\Validation\Rules;
 use App\Http\Controllers\Controller;
-use App\Models\StudentClass;
 use Illuminate\Support\Facades\Hash;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Auth\Events\Registered;
 
@@ -39,7 +41,7 @@ class StudentController extends Controller
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['string', 'max:255'],
             'gender' => ['required', 'string'],
-            'email' => ['string', 'email', 'max:255'],
+            'email' => ['nullable', 'string', 'email', 'max:255'],
         ]);
 
         $student = User::where('role', 'student')->where('username', $request->route('student_username'))->first();
@@ -58,7 +60,7 @@ class StudentController extends Controller
             'email' => Str::lower($request->email),
         ]);
 
-        return redirect()->route('admin.students');
+        return redirect()->route('teacher.students');
     }
 
     public function store(Request $request): RedirectResponse
@@ -89,14 +91,14 @@ class StudentController extends Controller
 
         event(new Registered($user));
 
-        return redirect()->route('admin.students');
+        return redirect()->route('teacher.students');
     }
 
     public function destroy(Request $request): RedirectResponse
     {
         $student = User::where('username', $request->route('student_username'));
         $student->delete();
-        return redirect()->route('admin.students');
+        return redirect()->route('teacher.students');
     }
 
     public function show(Request $req): View
@@ -104,5 +106,12 @@ class StudentController extends Controller
         $student = User::where('role', 'student')->where('username', $req->route('student_username'))
             ->firstOrFail();
         return view('admin-teacher.shared.students.show', compact('student'));
+    }
+
+    public function importStudents(Request $req)
+    {
+        Excel::import(new StudentImport, $req->file('excel-file'));
+
+        return redirect()->back();
     }
 }

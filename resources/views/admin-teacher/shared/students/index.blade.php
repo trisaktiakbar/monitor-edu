@@ -17,48 +17,76 @@
 
                 <div class="d-flex align-items-center gap-3">
 
-                    @if (Auth::user()->role === 'admin')
-                        <button type="button" class="btn btn-primary me-auto" data-bs-toggle="modal"
+                    {{-- @if (Auth::user()->role === 'admin') --}}
+                    {{-- <button type="button" class="btn btn-primary me-auto" data-bs-toggle="modal"
                             data-bs-target="#newClassModal">
                             <i class="bi bi-plus-lg"></i>&ensp;New Class
-                        </button>
+                        </button> --}}
 
-                        <div class="modal fade" id="newClassModal" tabindex="-1" aria-labelledby="newClassModalLabel"
-                            aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h1 class="modal-title fs-5" id="newClassModalLabel">New Class</h1>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                            aria-label="Close"></button>
-                                    </div>
-                                    <form action="/{{ Auth::user()->role }}/student-class/store" method="post">
-                                        @csrf
-                                        <div class="modal-body">
-                                            <div class="form-floating mb-3">
-                                                <input type="text" class="form-control" id="class_name"
-                                                    name="class_name" placeholder="Class Name">
-                                                <label for="class_name">Class Name</label>
-                                            </div>
-                                            <div class="form-floating">
-                                                <textarea class="form-control" placeholder="Description" id="description" name="description" style="height: 150px"></textarea>
-                                                <label for="description">Description</label>
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary"
-                                                data-bs-dismiss="modal">Cancel</button>
-                                            <button type="submit" class="btn btn-primary">Save changes</button>
-                                        </div>
-                                    </form>
+                    <div class="btn-group ms-0 me-auto">
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#newClassModal">New Class</button>
+                        <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="visually-hidden">Toggle Dropdown</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="" class="dropdown-item" data-bs-toggle="modal"
+                                    data-bs-target="#excel-file-preview">
+                                    Import from Excel
+                                </a>
+                            </li>
+
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+
+                            <li>
+                                <a href="/assets/{{ Auth::user()->role }}/file/TEMPLATE_SISWA.xlsx"
+                                    class="dropdown-item" download="TEMPLATE SISWA.xlsx">
+                                    Download Template (.xlsx)
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="modal fade" id="newClassModal" tabindex="-1" aria-labelledby="newClassModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="newClassModalLabel">New Class</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
                                 </div>
+                                <form action="/{{ Auth::user()->role }}/student-class/store" method="post">
+                                    @csrf
+                                    <div class="modal-body">
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control" id="class_name" name="class_name"
+                                                placeholder="Class Name">
+                                            <label for="class_name">Class Name</label>
+                                        </div>
+                                        <div class="form-floating">
+                                            <textarea class="form-control" placeholder="Description" id="description" name="description" style="height: 150px"></textarea>
+                                            <label for="description">Description</label>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn btn-primary">Save changes</button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
-                    @endif
+                    </div>
+                    {{-- @endif --}}
 
-                    <p class="m-0 p-0 text-nowrap">Select Class</p>
+                    <p class="m-0 p-0">Select Class</p>
 
-                    <div class="col-12 col-sm-3 col-xxl-2">
+                    <div class="col-sm-3 col-xxl-2">
                         <select class="form-select" id="form-select-student-class">
                             <option value="" selected>All Class</option>
                             @foreach ($student_classes as $student_class)
@@ -100,12 +128,12 @@
                         <div class="card-body">
                             <h5 class="card-title">{{ $student_class->class_name }} <span>| Students</span></h5>
 
-                            @if (Auth::user()->role === 'admin')
-                                <a href="/{{ Auth::user()->role }}/students/new-student?class={{ $student_class->slug }}"
-                                    class="btn btn-primary btn-sm mb-3">
-                                    <i class="bi bi-plus-lg"></i>&ensp;Add New Student
-                                </a>
-                            @endif
+                            {{-- @if (Auth::user()->role === 'admin') --}}
+                            <a href="/{{ Auth::user()->role }}/students/new-student?class={{ $student_class->slug }}"
+                                class="btn btn-primary btn-sm mb-3">
+                                <i class="bi bi-plus-lg"></i>&ensp;Add New Student
+                            </a>
+                            {{-- @endif --}}
 
                             <x-admin-teacher.shared.table-students
                                 :students="$student_class->student->sortBy('first_name')"></x-admin-teacher.shared.table-students>
@@ -204,8 +232,54 @@
             </div>
     </section>
 
+    <div class="modal fade" id="excel-file-preview" tabindex="-1" aria-labelledby="excel-file-previewLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="excel-file-previewLabel">
+                        Import from excel</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="/{{ Auth::user()->role }}/students/import" method="post"
+                    enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body text-center">
+
+                        <div class="border rounded py-5" id="btn-import-excel">
+                            <label for="excel-file">
+                                <p class="fs-4 mb-0"><i class="bi bi-plus-square"></i></p>
+                                <p class="mb-0">Import File</p>
+                            </label>
+                        </div>
+
+                        <div class="rounded py-2 text-start d-none" id="excel-file-imported-preview">
+                            <label for="excel-file">
+                                <div class="d-flex gap-3 align-items-center text-success">
+                                    <p class="fs-4 mb-0"><i class="bi bi-filetype-xlsx"></i></p>
+                                    <p class="mb-0" id="excel-file-title"></p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <input class="form-control my-4" type="file" id="excel-file" name="excel-file"
+                            accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                            hidden>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+
+                        <button type="submit" class="btn btn-primary">Import</button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script>
-        $('#form-select-student-class').on('change', function() {
+        $('#form-select-student-class').change(function() {
             $('.card-student-class').addClass('d-none');
 
             let selectedValue = $('#form-select-student-class').val();
@@ -215,6 +289,12 @@
             }
             $(`.card-student-class[data-student-class="${selectedValue}"]`).removeClass('d-none');
         });
+
+        $('#excel-file').change(function() {
+            $('#btn-import-excel').addClass('d-none')
+            $('#excel-file-title').text($(this)[0].files[0].name)
+            $('#excel-file-imported-preview').removeClass('d-none')
+        })
     </script>
 
 </x-admin-teacher.shared.layout>

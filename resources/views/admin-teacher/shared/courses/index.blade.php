@@ -36,7 +36,7 @@
 
                         <ul class="list-group list-group-flush">
 
-                            @forelse ($student_class->course as $course)
+                            @forelse ($student_class->course->where('teacher_id', Auth::user()->id) as $course)
                                 <li class="list-group-item">
                                     <a class="link-custom-hover"
                                         href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">

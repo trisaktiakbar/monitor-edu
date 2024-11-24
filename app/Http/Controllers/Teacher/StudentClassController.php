@@ -28,7 +28,7 @@ class StudentClassController extends Controller
             'student_class_id' => $student_class->id
         ]);
 
-        return redirect()->route('admin.students');
+        return redirect()->route('teacher.students');
     }
     public function update(Request $request)
     {
@@ -44,7 +44,7 @@ class StudentClassController extends Controller
             'description' => $request->description,
         ]);
 
-        return redirect()->route('admin.students');
+        return redirect()->route('teacher.students');
     }
 
     public function destroy(Request $request)
@@ -53,6 +53,6 @@ class StudentClassController extends Controller
 
         $student_class->delete();
 
-        return redirect()->route('admin.students');
+        return redirect()->route('teacher.students');
     }
 }

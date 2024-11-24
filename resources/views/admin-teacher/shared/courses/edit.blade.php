@@ -34,7 +34,7 @@
                                                 class="form-control @error('title') is-invalid @enderror" id="title"
                                                 name="title" placeholder="Course Title"
                                                 value="{{ old('title', $course->title) }}">
-                                            <label for="title">Coure Title</label>
+                                            <label for="title">Course Title</label>
                                             @error('title')
                                                 <div class="form-text text-danger">
                                                     {{ $message }}

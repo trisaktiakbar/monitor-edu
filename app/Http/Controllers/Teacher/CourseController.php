@@ -48,7 +48,7 @@ class CourseController extends Controller
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
         $teachers = User::where('role', "teacher")->orderBy('first_name')->get();
 
-        $chart_data_students_by_gender = User::where('role', 'student')->select('gender', DB::raw('COUNT(*) as total'))->groupBy('gender')->get();
+        $chart_data_students_by_gender = User::where('role', 'student')->select('gender', DB::raw('COUNT(*) as total'))->groupBy('gender')->where('gender', '<>', null)->get();
 
         $chart_data_students_by_gender = $chart_data_students_by_gender->map(function ($item) {
             return [

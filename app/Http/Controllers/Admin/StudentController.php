@@ -11,10 +11,12 @@ use Illuminate\Http\Request;
 use App\Models\RecentActivity;
 use Illuminate\Validation\Rules;
 use App\Http\Controllers\Controller;
+use App\Imports\StudentImport;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Auth\Events\Registered;
+use Maatwebsite\Excel\Facades\Excel;
 
 class StudentController extends Controller
 {
@@ -119,5 +121,12 @@ class StudentController extends Controller
         $student = User::where('role', 'student')->where('username', $req->route('student_username'))
             ->firstOrFail();
         return view('admin-teacher.shared.students.show', compact('student'));
+    }
+
+    public function importStudents(Request $req)
+    {
+        Excel::import(new StudentImport, $req->file('excel-file'));
+
+        return redirect()->back();
     }
 }

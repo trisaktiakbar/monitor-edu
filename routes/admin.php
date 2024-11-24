@@ -83,6 +83,7 @@ Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
     Route::put('admin/students/update/{student_username}', [StudentController::class, 'update']);
     Route::delete('admin/students/delete/{student_username}', [StudentController::class, 'destroy']);
     Route::post('admin/students/store', [StudentController::class, 'store']);
+    Route::post('admin/students/import', [StudentController::class, 'importStudents']);
 
     Route::get('admin/teachers', [TeacherController::class, 'index'])->name('admin.teachers');
     Route::get('admin/teachers/new-teacher', [TeacherController::class, 'create']);

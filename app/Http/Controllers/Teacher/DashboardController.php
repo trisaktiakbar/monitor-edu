@@ -40,7 +40,7 @@ class DashboardController extends Controller
 
         $teachers = User::where('role', 'teacher')->get();
 
-        $chart_data_students_by_gender = User::where('role', 'student')->select('gender', DB::raw('COUNT(*) as total'))->groupBy('gender')->get();
+        $chart_data_students_by_gender = User::where('role', 'student')->select('gender', DB::raw('COUNT(*) as total'))->groupBy('gender')->where('gender', '<>', null)->get();
 
         $chart_data_students_by_gender = $chart_data_students_by_gender->map(function ($item) {
             return [

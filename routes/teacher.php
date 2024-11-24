@@ -33,9 +33,9 @@ Route::middleware(['auth', 'teacher', 'updateLastSeen'])->group(function () {
 
     Route::post('teacher/update-seen-notification', [SeenNotificationController::class, 'update']);
 
-    // Route::post('teacher/student-class/store', [StudentClassController::class, 'store']);
+    Route::post('teacher/student-class/store', [StudentClassController::class, 'store']);
     Route::put('teacher/student-class/update/{student_class_slug}', [StudentClassController::class, 'update']);
-    // Route::delete('teacher/student-class/delete/{student_class_slug}', [StudentClassController::class, 'destroy']);
+    Route::delete('teacher/student-class/delete/{student_class_slug}', [StudentClassController::class, 'destroy']);
 
     Route::get('teacher/courses/new-course', [CourseController::class, 'create']);
     Route::get('teacher/courses/{student_class_slug}/new-course', [CourseController::class, 'create']);
@@ -75,12 +75,13 @@ Route::middleware(['auth', 'teacher', 'updateLastSeen'])->group(function () {
     Route::get('teacher/analytics/show/{student_class_slug}', [AnalyticController::class, 'index']);
 
     Route::get('teacher/students', [StudentController::class, 'index'])->name('teacher.students');
-    // Route::get('teacher/students/new-student', [StudentController::class, 'create']);
+    Route::get('teacher/students/new-student', [StudentController::class, 'create']);
     Route::get('teacher/students/show/{student_username}', [StudentController::class, 'show']);
-    // Route::get('teacher/students/edit/{student_username}', [StudentController::class, 'edit']);
-    // Route::put('teacher/students/update/{student_username}', [StudentController::class, 'update']);
-    // Route::delete('teacher/students/delete/{student_username}', [StudentController::class, 'destroy']);
-    // Route::post('teacher/students/store', [StudentController::class, 'store']);
+    Route::get('teacher/students/edit/{student_username}', [StudentController::class, 'edit']);
+    Route::put('teacher/students/update/{student_username}', [StudentController::class, 'update']);
+    Route::delete('teacher/students/delete/{student_username}', [StudentController::class, 'destroy']);
+    Route::post('teacher/students/store', [StudentController::class, 'store']);
+    Route::post('teacher/students/import', [StudentController::class, 'importStudents']);
 
     Route::get('teacher/teachers', [TeacherController::class, 'index'])->name('teacher.teachers');
     // Route::get('teacher/teachers/new-teacher', [TeacherController::class, 'create']);
