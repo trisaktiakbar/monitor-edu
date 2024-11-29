@@ -307,8 +307,8 @@
     $('#btn-reset').on('click', function() {
         $('#photo').val('');
         $('#reset').prop('checked', true);
-        @if (Auth::user()->gender === 'male')
-            $('#imgPreview').attr('src', '/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg');
+        @if (Auth::user()->gender === 'female')
+            $('#imgPreview').attr('src', '/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg');
         @else
             $('#imgPreview').attr('src', '/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg');
         @endif

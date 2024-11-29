@@ -30,11 +30,11 @@
                             <img src="{{ env('STORAGE_PATH') . '/profile/photo/' . Auth::user()->photo }}" alt
                                 class="w-px-40 h-px-40 rounded-circle object-cover "
                                 style="object-position:center top" />
-                        @elseif (Auth::user()->gender == 'male')
-                            <img src="/assets/student/img/avatars/avatar-male.svg" alt
+                        @elseif (Auth::user()->gender == 'female')
+                            <img src="/assets/student/img/avatars/avatar-female.svg" alt
                                 class="w-px-40 h-auto rounded-circle" />
                         @else
-                            <img src="/assets/student/img/avatars/avatar-female.svg" alt
+                            <img src="/assets/student/img/avatars/avatar-male.svg" alt
                                 class="w-px-40 h-auto rounded-circle" />
                         @endif
                     </div>

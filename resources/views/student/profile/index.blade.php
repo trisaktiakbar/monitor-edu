@@ -16,12 +16,12 @@
                                 alt="user-avatar" class="d-block rounded object-cover" height="100" width="100"
                                 id="imgPreview" style="object-position: center top" />
                         @else
-                            @if (Auth::user()->gender == 'male')
+                            @if (Auth::user()->gender == 'female')
                                 <img src="/assets/student/img/avatars/avatar-male.svg" alt="user-avatar"
                                     class="d-block rounded object-cover" height="100" width="100" id="imgPreview"
                                     style="object-position: center top" />
                             @else
-                                <img src="/assets/student/img/avatars/avatar-female.svg" alt="user-avatar"
+                                <img src="/assets/student/img/avatars/avatar-male.svg" alt="user-avatar"
                                     class="d-block rounded object-cover" height="100" width="100" id="imgPreview"
                                     style="object-position: center top" />
                             @endif

@@ -19,13 +19,13 @@
                                 <img style="width:40px; height:40px; object-position: center top"
                                     src="{{ @asset(env('STORAGE_PATH') . '/profile/photo/' . $teacher->photo) }}"
                                     class="rounded-circle object-cover">
-                            @elseif ($teacher->gender === 'male')
+                            @elseif ($teacher->gender === 'female')
                                 <img style="width:40px; height:40px"
-                                    src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
+                                    src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg"
                                     class="rounded-circle">
                             @else
                                 <img style="width:40px; height:40px"
-                                    src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg"
+                                    src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
                                     class="rounded-circle">
                             @endif
                         </a>

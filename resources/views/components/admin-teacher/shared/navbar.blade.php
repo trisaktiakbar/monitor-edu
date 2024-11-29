@@ -75,11 +75,11 @@
                                             class="rounded-circle object-cover ratio ratio-1x1"
                                             style="width:40px; height:40px; object-position: center top">
                                     </div>
-                                @elseif($recent_activity->updatedBy->gender === 'male')
-                                    <img src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
+                                @elseif($recent_activity->updatedBy->gender === 'female')
+                                    <img src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg"
                                         alt="" class="rounded-circle" style="width: 40px; height: 40px">
                                 @else
-                                    <img src="/assets/{{ Auth::user()->role }}/img/icons/avatar-female.svg"
+                                    <img src="/assets/{{ Auth::user()->role }}/img/icons/avatar-male.svg"
                                         alt="" class="rounded-circle" style="width: 40px; height: 40px">
                                 @endif
 
