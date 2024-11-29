@@ -194,7 +194,7 @@
                                         </div>
 
                                         <p class="text-end text-secondary mb-0">
-                                            <small>5 minutes ago</small>
+                                            <small>{{ $notification->created_at->diffForHumans() }}</small>
                                         </p>
                                     </a>
                                 </li>

@@ -23,6 +23,8 @@ class StudentImport implements ToCollection
         foreach ($collection as $index => $item) {
             if ($index > 0) {
                 $data['nis'] = strval($item[1]);
+                $data['nis'] = str_replace('.', '', $data['nis']);
+
                 $data['nisn'] = strval($item[2]);
 
                 $last_space = strrpos($item[3], ' ');
