@@ -44,6 +44,11 @@
 
                         <div class="profile-overview">
                             <div class="row">
+                                <div class="col-lg-3 col-md-4 label">NIP</div>
+                                <div class="col-lg-9 col-md-8">{{ $teacher->nip ?: '-' }}</div>
+                            </div>
+
+                            <div class="row">
                                 <div class="col-lg-3 col-md-4 label ">Full Name</div>
                                 <div class="col-lg-9 col-md-8">{{ $teacher->first_name . ' ' . $teacher->last_name }}
                                 </div>
@@ -83,10 +88,7 @@
                                 <div class="col-lg-9 col-md-8">{{ $teacher->phone_number ?: '-' }}</div>
                             </div>
 
-                            <div class="row">
-                                <div class="col-lg-3 col-md-4 label">NIP</div>
-                                <div class="col-lg-9 col-md-8">{{ $teacher->nip ?: '-' }}</div>
-                            </div>
+
                         </div>
                     </div>
                 </div>

@@ -7,6 +7,7 @@ use App\Models\RegisteredStudent;
 use App\Http\Controllers\Controller;
 use App\Models\LatestStudentAccess;
 use App\Models\Course;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 class CourseController extends Controller
@@ -34,6 +35,9 @@ class CourseController extends Controller
                 }
             }
         }
+
+        $course->num_students = User::where('student_class_id', Auth::user()->student_class_id)->get();
+        $course->num_students = count($course->num_students);
 
         $latest_student_access = LatestStudentAccess::updateOrCreate(
             [

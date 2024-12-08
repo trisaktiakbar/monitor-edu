@@ -24,7 +24,8 @@
             </a>
         </li>
 
-        <li class="menu-item">
+        <li
+            class="menu-item {{ request()->is('student/courses') || request()->is('student/courses/*') ? 'open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons bx bx-layout"></i>
                 <div data-i18n="Layouts">Courses</div>
@@ -32,7 +33,8 @@
 
             <ul class="menu-sub">
                 @foreach ($courses as $course)
-                    <li class="menu-item">
+                    <li
+                        class="menu-item {{ request()->is('student/courses/show/' . $course->slug) || request()->is('student/courses/' . $course->slug . '/*') ? 'active' : '' }}">
                         <a href="/student/courses/show/{{ $course->slug }}" class="menu-link">
                             <div data-i18n="Without menu">{{ $course->title }}</div>
                         </a>

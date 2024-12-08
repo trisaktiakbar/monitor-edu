@@ -85,6 +85,27 @@
             </a>
         </li>
 
+        <li class="nav-item">
+            <a class="nav-link {{ request()->is(Auth::user()->role . '/messaging*') ? '' : 'collapsed' }}"
+                data-bs-target="#messaging-nav" data-bs-toggle="collapse" href="#">
+                <i class="bi bi-bar-chart"></i><span>Messaging</span><i class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="messaging-nav"
+                class="nav-content {{ request()->is(Auth::user()->role . '/messaging*') ? '' : 'collapse' }}"
+                data-bs-parent="#sidebar-nav">
+
+                @foreach ($student_classes as $student_class)
+                    <li>
+                        <a class="{{ request()->is(Auth::user()->role . '/messaging/show/' . $student_class->slug) ? 'active' : '' }}"
+                            href="/{{ Auth::user()->role }}/messaging/show/{{ $student_class->slug }}">
+                            <i class="bi bi-circle"></i><span>{{ $student_class->class_name }}</span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+
+        </li>
+
         <li class="nav-heading">Settings</li>
 
         <li class="nav-item">

@@ -362,3 +362,11 @@ let loadImage = function (event) {
         fotoPreview.src = objectURL;
     }
 };
+
+document.querySelectorAll(".input-number").forEach((el) => {
+    el.addEventListener("keypress", function (e) {
+        if (!/[0-9]/.test(e.key)) {
+            e.preventDefault(); // Mencegah karakter non-angka
+        }
+    });
+});

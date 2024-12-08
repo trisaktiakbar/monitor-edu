@@ -32,7 +32,7 @@ class TeacherController extends Controller
         $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['nullable', 'string', 'max:255'],
-            'gender' => ['required', 'string'],
+            'gender' => ['nullable', 'string'],
             'username' => ['required', 'string', 'max:255', 'unique:' . User::class],
             'email' => ['nullable', 'string', 'email', 'max:255'],
             'password' => ['required', 'min:8',  Rules\Password::defaults()],
@@ -71,7 +71,7 @@ class TeacherController extends Controller
         $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['nullable', 'string', 'max:255'],
-            'gender' => ['required', 'string'],
+            'gender' => ['nullable', 'string'],
             'email' => ['nullable', 'string', 'email', 'max:255'],
         ]);
 

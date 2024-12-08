@@ -33,7 +33,7 @@
                 </td>
                 <td style="vertical-align: middle">
                     <a class="text-dark" href="/{{ Auth::user()->role }}/students/show/{{ $student->username }}">
-                        {{ $student->first_name . ' ' . $student->last_name }}
+                        {{ strtoupper($student->first_name . ' ' . $student->last_name) }}
                     </a>
                 </td>
                 <td style="vertical-align: middle">{{ $student->studentClass->class_name }}</td>

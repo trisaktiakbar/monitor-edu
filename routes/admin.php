@@ -9,17 +9,18 @@ use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\AnalyticController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MessagingController;
 use App\Http\Controllers\Admin\CourseEntryController;
 use App\Http\Controllers\Admin\ContentEntryController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\StudentClassController;
 use App\Http\Controllers\Admin\ChangePasswordController;
+use App\Http\Controllers\Admin\RecentActivityController;
 use App\Http\Controllers\Admin\ContentEntryFileController;
 use App\Http\Controllers\Admin\SeenNotificationController;
 use App\Http\Controllers\Admin\ContentDiscussionController;
 use App\Http\Controllers\Admin\StudentSubmissionController;
 use App\Http\Controllers\Admin\ContentDiscussionReplyController;
-use App\Http\Controllers\Admin\RecentActivityController;
 
 Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
 
@@ -100,4 +101,7 @@ Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
 
     Route::get('admin/change-password', [ChangePasswordController::class, 'index']);
     Route::put('admin/change-password/update', [ChangePasswordController::class, 'update']);
+
+    Route::get('admin/messaging/show/{student_class_slug}', [MessagingController::class, 'index']);
+    Route::post('/admin/messaging/{student_class_slug}/send', [MessagingController::class, 'send']);
 });

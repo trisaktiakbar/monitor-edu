@@ -63,7 +63,11 @@
                                     <div class="mb-3">
                                         <div class="form-floating">
                                             <select class="form-select @error('gender') is-invalid @enderror"
-                                                id="gender" name="gender" required>
+                                                id="gender" name="gender">
+                                                <option value="" disabled
+                                                    {{ !old('gender', $teacher->gender) ? 'selected' : '' }}>
+                                                    -- Select Gender --
+                                                </option>
                                                 <option value="male"
                                                     {{ old('gender', $teacher->gender) == 'male' ? 'selected' : '' }}>
                                                     Male

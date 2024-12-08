@@ -38,10 +38,15 @@ class StudentController extends Controller
     public function update(Request $request): RedirectResponse
     {
         $request->validate([
+            'nis' => $request->nis,
+            'nisn' => $request->nisn,
             'first_name' => ['required', 'string', 'max:255'],
-            'last_name' => ['string', 'max:255'],
-            'gender' => ['required', 'string'],
+            'last_name' => ['nullable', 'string', 'max:255'],
+            'gender' => ['nullable', 'string'],
+            'phone_number' => ['nullable', 'string', 'max:255'],
             'email' => ['nullable', 'string', 'email', 'max:255'],
+            'parent_name' => ['nullable', 'string', 'max:255'],
+            'parent_phone_number' => ['nullable', 'string', 'max:255'],
         ]);
 
         $student = User::where('role', 'student')->where('username', $request->route('student_username'))->first();
@@ -53,11 +58,16 @@ class StudentController extends Controller
         }
 
         $student->update([
+            'nis' => $request->nis,
+            'nisn' => $request->nisn,
             'first_name' => $request->first_name,
             'last_name' =>  $request->last_name,
             'gender' => $request->gender,
-            'username' => Str::lower($request->username),
+            'phone_number' => $request->phone_number,
             'email' => Str::lower($request->email),
+            'parent_name' => $request->parent_name,
+            'parent_phone_number' => $request->parent_phone_number,
+            'username' => Str::lower($request->username),
         ]);
 
         return redirect()->route('teacher.students');
@@ -66,12 +76,17 @@ class StudentController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
+            'nis' => ['nullable', 'string', 'max:255'],
+            'nisn' => ['nullable', 'string', 'max:255'],
             'first_name' => ['required', 'string', 'max:255'],
-            'last_name' => ['max:255'],
+            'last_name' => ['nullable', 'max:255'],
             'student_class' => ['required', 'string', 'max:255'],
-            'gender' => ['required', 'string'],
+            'gender' => ['nullable', 'string'],
+            'phone_number' => ['nullable', 'max:255'],
+            'email' => ['nullable', 'max:255'],
+            'parent_name' => ['nullable', 'string', 'max:255'],
+            'parent_phone_number' => ['nullable', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:255', 'unique:' . User::class],
-            'email' => ['max:255'],
             'password' => ['required', 'min:8',  Rules\Password::defaults()],
             'password_confirmation' => ['required', 'same:password'],
         ]);
@@ -79,11 +94,16 @@ class StudentController extends Controller
         $student_class = StudentClass::where('slug', $request->student_class)->firstOrFail();
 
         $user = User::create([
+            'nis' => $request->nis,
+            'nisn' => $request->nisn,
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'gender' => $request->gender,
-            'username' => Str::lower($request->username),
+            'phone_number' => $request->phone_number,
             'email' => Str::lower($request->email),
+            'parent_name' => $request->parent_name,
+            'parent_phone_number' => $request->parent_phone_number,
+            'username' => Str::lower($request->username),
             'password' => Hash::make($request->password),
             'role' => 'student',
             'student_class_id' => $student_class->id,

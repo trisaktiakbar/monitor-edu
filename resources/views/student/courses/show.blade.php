@@ -34,7 +34,7 @@
                                     :
                                 </td>
                                 <td class="fw-bold">
-                                    {{ '3' }}
+                                    {{ $course->num_modules }}
                                 </td>
                             </tr>
 
@@ -46,7 +46,7 @@
                                     :
                                 </td>
                                 <td class="fw-bold">
-                                    {{ '3' }}
+                                    {{ $course->num_tasks }}
                                 </td>
                             </tr>
 
@@ -58,14 +58,14 @@
                                     :
                                 </td>
                                 <td class="fw-bold">
-                                    {{ '3' }}
+                                    {{ $course->num_students }}
                                 </td>
                             </tr>
                         </table>
 
                         <p class="fw-bold mb-1">Course Description</p>
                         <p>
-                            {{ $course->description }}
+                            {{ $course->description ?: '-' }}
                         </p>
 
                     </div>

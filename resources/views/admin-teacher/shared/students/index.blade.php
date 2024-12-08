@@ -1,7 +1,7 @@
 <x-admin-teacher.shared.layout>
 
     <div class="pagetitle">
-        <h1>Dashboard</h1>
+        <h1>Students</h1>
         <nav>
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="/{{ Auth::user()->role }}/dashboard">Dashboard</a></li>
@@ -173,16 +173,7 @@
                                                 </div>
                                             @enderror
                                         </div>
-                                        <div class="form-floating">
-                                            <textarea class="form-control @error('description') is_invalid @enderror" placeholder="Description" id="description"
-                                                name="description" maxlength="255" style="height: 150px">{{ old('description', $student_class->description) }}</textarea>
-                                            <label for="description">Description</label>
-                                            @error('description')
-                                                <div class="form-text text-danger text-start">
-                                                    {{ $message }}
-                                                </div>
-                                            @enderror
-                                        </div>
+                                        
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">

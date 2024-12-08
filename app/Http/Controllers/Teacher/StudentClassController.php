@@ -44,7 +44,7 @@ class StudentClassController extends Controller
             'description' => $request->description,
         ]);
 
-        return redirect()->route('teacher.students');
+        return redirect()->back();
     }
 
     public function destroy(Request $request)

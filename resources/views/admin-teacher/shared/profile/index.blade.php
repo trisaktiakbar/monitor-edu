@@ -256,7 +256,7 @@
                             <a href="/{{ Auth::user()->role }}/dashboard" type="button"
                                 class="btn btn-outline-secondary" title="Back"><i
                                     class="bi bi-chevron-left"></i></a>
-                            <button type="submit" class="btn btn-primary" title="Submit">Submit</button>
+                            <button type="submit" class="btn btn-primary" title="Submit">Save Changes</button>
                         </div>
                     </div>
 

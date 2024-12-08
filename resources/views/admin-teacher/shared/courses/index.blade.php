@@ -16,7 +16,52 @@
             <div class="col-md-8">
                 @forelse ($student_classes as $student_class)
                     <div class="mb-2 pt-3">
-                        <h5 class="card-title py-0 ">{{ $student_class->class_name }}</h5>
+                        <h5 class="card-title py-0 ">
+                            {{ $student_class->class_name }}
+                            &nbsp;
+                            <i class="bi bi-pencil-square cursor-pointer" data-bs-toggle="modal"
+                                data-bs-target="#editStudentClass{{ $student_class->id }}Modal"></i>
+                        </h5>
+                        <div class="modal fade" id="editStudentClass{{ $student_class->id }}Modal" tabindex="-1"
+                            aria-labelledby="editStudentClass{{ $student_class->id }}ModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h1 class="modal-title fs-5"
+                                            id="editStudentClass{{ $student_class->id }}ModalLabel">Modal title</h1>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                    </div>
+                                    <form
+                                        action="/{{ Auth::user()->role }}/student-class/update/{{ $student_class->slug }}"
+                                        method="post">
+                                        @csrf
+                                        @method('PUT')
+
+                                        <div class="modal-body">
+
+                                            <div class="form-floating mb-3">
+                                                <input type="text" class="form-control" id="class_name"
+                                                    name="class_name" placeholder="Class Name"
+                                                    value="{{ old('class_name', $student_class->class_name) }}">
+                                                <label for="class_name">Class Name</label>
+                                            </div>
+                                            <div class="form-floating">
+                                                <textarea class="form-control" placeholder="Description" id="description" name="description" style="height: 150px">{{ old('class_desc', $student_class->description) }}</textarea>
+                                                <label for="description">Description</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary"
+                                                data-bs-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-primary">Save
+                                                changes</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                         @if ($student_class->description)
                             <p class="small pb-0 mb-0">{{ $student_class->description }}</p>
                         @endif
@@ -36,7 +81,17 @@
 
                         <ul class="list-group list-group-flush">
 
-                            @forelse ($student_class->course->where('teacher_id', Auth::user()->id) as $course)
+                            @if (Auth::user()->role !== 'admin')
+                                @php
+                                    $courses = $student_class->course->where('teacher_id', Auth::user()->id);
+                                @endphp
+                            @else
+                                @php
+                                    $courses = $student_class->course;
+                                @endphp
+                            @endif
+
+                            @forelse ($courses as $course)
                                 <li class="list-group-item">
                                     <a class="link-custom-hover"
                                         href="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/show/{{ $course->slug }}">
@@ -82,10 +137,12 @@
                                     </a>
                                 </li>
                             @empty
-                                <li class="list-group-item py-3 text-center mb-4 small">There are no classes available
+                                <li class="list-group-item py-3 text-center mb-4 small">There are no classes
+                                    available
                                     yet
                                 </li>
                             @endforelse
+
 
                         </ul>
                     </div>

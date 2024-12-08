@@ -32,19 +32,28 @@ class StudentClassController extends Controller
     }
     public function update(Request $request)
     {
+
         $request->validate([
             'class_name' => ['required', 'string',  'max:255'],
-            'description' => ['max:255']
         ]);
 
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
+        $description = $student_class->description;
+
+        if (isset($request['description'])) {
+            $request->validate([
+                'description' => ['max:255']
+            ]);
+
+            $description = $request['description'];
+        }
 
         $student_class->update([
             'class_name' => $request->class_name,
-            'description' => $request->description,
+            'description' => $description,
         ]);
 
-        return redirect()->route('admin.students');
+        return redirect()->back();
     }
 
     public function destroy(Request $request)

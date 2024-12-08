@@ -44,6 +44,16 @@
 
                         <div class="profile-overview">
                             <div class="row">
+                                <div class="col-lg-3 col-md-4 label">NISN</div>
+                                <div class="col-lg-9 col-md-8">{{ $student->nisn ?: '-' }}</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 label">NIS</div>
+                                <div class="col-lg-9 col-md-8">{{ $student->nis ?: '-' }}</div>
+                            </div>
+
+                            <div class="row">
                                 <div class="col-lg-3 col-md-4 label ">Full Name</div>
                                 <div class="col-lg-9 col-md-8">{{ $student->first_name . ' ' . $student->last_name }}
                                 </div>
@@ -84,8 +94,13 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-lg-3 col-md-4 label">NIS</div>
-                                <div class="col-lg-9 col-md-8">{{ $student->nis ?: '-' }}</div>
+                                <div class="col-lg-3 col-md-4 label">Parent Name</div>
+                                <div class="col-lg-9 col-md-8">{{ $student->parent_name ?: '-' }}</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 label">Parent Phone Number</div>
+                                <div class="col-lg-9 col-md-8">{{ $student->parent_phone_number ?: '-' }}</div>
                             </div>
                         </div>
                     </div>
