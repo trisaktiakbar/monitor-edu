@@ -8,15 +8,16 @@ use Illuminate\View\View;
 use Illuminate\Support\Str;
 use App\Models\StudentClass;
 use Illuminate\Http\Request;
+use App\Imports\StudentImport;
 use App\Models\RecentActivity;
 use Illuminate\Validation\Rules;
 use App\Http\Controllers\Controller;
-use App\Imports\StudentImport;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Auth\Events\Registered;
-use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\StudentStudyResultsExport;
 
 class StudentController extends Controller
 {
@@ -148,5 +149,13 @@ class StudentController extends Controller
         Excel::import(new StudentImport, $req->file('excel-file'));
 
         return redirect()->back();
+    }
+
+    public function exportStudentStudyResults(Request $request)
+    {
+        $student_username = $request->route('student_username');
+        $filename = $student_username . '.xlsx';
+
+        return Excel::download(new StudentStudyResultsExport(['student_username' => $student_username]), $filename);
     }
 }

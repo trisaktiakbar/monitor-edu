@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Teacher;
 
+use App\Exports\StudentStudyResultsExport;
 use App\Models\User;
 use Illuminate\View\View;
 use Illuminate\Support\Str;
@@ -133,5 +134,13 @@ class StudentController extends Controller
         Excel::import(new StudentImport, $req->file('excel-file'));
 
         return redirect()->back();
+    }
+
+    public function exportStudentStudyResults(Request $request)
+    {
+        $student_username = $request->route('student_username');
+        $filename = $student_username . '.xlsx';
+
+        return Excel::download(new StudentStudyResultsExport(['student_username' => $student_username]), $filename);
     }
 }

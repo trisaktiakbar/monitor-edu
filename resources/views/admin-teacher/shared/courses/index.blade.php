@@ -28,7 +28,7 @@
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h1 class="modal-title fs-5"
-                                            id="editStudentClass{{ $student_class->id }}ModalLabel">Modal title</h1>
+                                            id="editStudentClass{{ $student_class->id }}ModalLabel">Edit Class</h1>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal"
                                             aria-label="Close"></button>
                                     </div>

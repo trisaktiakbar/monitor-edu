@@ -23,23 +23,23 @@
         </li>
 
         <li class="nav-item">
-            <a class="nav-link {{ request()->is(Auth::user()->role . '/courses*') ? '' : 'collapsed' }}"
+            <a class="nav-link {{ request()->fullUrlIs(url(Auth::user()->role . '/courses*')) ? '' : 'collapsed' }}"
                 data-bs-target="#course-nav" data-bs-toggle="collapse" href="#">
                 <i class="bi bi-mortarboard"></i><span>Courses</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="course-nav"
-                class="nav-content {{ request()->is(Auth::user()->role . '/courses*') ? '' : 'collapse' }}"
+                class="nav-content {{ request()->fullUrlIs(url(Auth::user()->role . '/courses*')) ? '' : 'collapse' }}"
                 data-bs-parent="#sidebar-nav">
                 <li class="my-1">
                     <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#newCourseModal">
                         <i class="bi bi-plus fs-6"></i><span>New Course</span>
                     </a>
                 </li>
-                @foreach ($courses as $course)
+                @foreach ($student_classes as $student_class)
                     <li>
-                        <a class="{{ request()->is(Auth::user()->role . '/courses/' . $course->studentClass->slug . '/show/' . $course->slug) ? 'active' : '' }}"
-                            href="/{{ Auth::user()->role }}/courses/{{ $course->studentClass->slug }}/show/{{ $course->slug }}">
-                            <i class="bi bi-circle"></i><span>{{ $course->title }}</span>
+                        <a class="{{ request()->fullUrlIs(url(Auth::user()->role . '/courses') . '?class=' . $student_class->slug) || request()->is(Auth::user()->role . '/courses/' . $student_class->slug . '*') ? 'active' : '' }}"
+                            href="/{{ Auth::user()->role }}/courses?class={{ $student_class->slug }}">
+                            <i class="bi bi-circle"></i><span>{{ $student_class->class_name }}</span>
                         </a>
                     </li>
                 @endforeach
@@ -85,26 +85,27 @@
             </a>
         </li>
 
-        <li class="nav-item">
-            <a class="nav-link {{ request()->is(Auth::user()->role . '/messaging*') ? '' : 'collapsed' }}"
-                data-bs-target="#messaging-nav" data-bs-toggle="collapse" href="#">
-                <i class="bi bi-bar-chart"></i><span>Messaging</span><i class="bi bi-chevron-down ms-auto"></i>
-            </a>
-            <ul id="messaging-nav"
-                class="nav-content {{ request()->is(Auth::user()->role . '/messaging*') ? '' : 'collapse' }}"
-                data-bs-parent="#sidebar-nav">
+        @if (Auth::user()->role === 'admin')
+            <li class="nav-item">
+                <a class="nav-link {{ request()->is(Auth::user()->role . '/messaging*') ? '' : 'collapsed' }}"
+                    data-bs-target="#messaging-nav" data-bs-toggle="collapse" href="#">
+                    <i class="bi bi-bar-chart"></i><span>Messaging</span><i class="bi bi-chevron-down ms-auto"></i>
+                </a>
+                <ul id="messaging-nav"
+                    class="nav-content {{ request()->is(Auth::user()->role . '/messaging*') ? '' : 'collapse' }}"
+                    data-bs-parent="#sidebar-nav">
 
-                @foreach ($student_classes as $student_class)
-                    <li>
-                        <a class="{{ request()->is(Auth::user()->role . '/messaging/show/' . $student_class->slug) ? 'active' : '' }}"
-                            href="/{{ Auth::user()->role }}/messaging/show/{{ $student_class->slug }}">
-                            <i class="bi bi-circle"></i><span>{{ $student_class->class_name }}</span>
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-
-        </li>
+                    @foreach ($student_classes as $student_class)
+                        <li>
+                            <a class="{{ request()->is(Auth::user()->role . '/messaging/show/' . $student_class->slug) ? 'active' : '' }}"
+                                href="/{{ Auth::user()->role }}/messaging/show/{{ $student_class->slug }}">
+                                <i class="bi bi-circle"></i><span>{{ $student_class->class_name }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </li>
+        @endif
 
         <li class="nav-heading">Settings</li>
 
@@ -143,6 +144,7 @@
                 <h1 class="modal-title fs-5" id="newCourseModalLabel">New Course</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
+
             <div class="modal-body">
                 <div class="form-floating my-3">
                     <select class="form-select" id="student_class" name="student_class" aria-label="Select Class"
@@ -158,7 +160,8 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button id="btn-submit-create-course" type="submit" class="btn btn-primary">Create Course</button>
+                <button id="btn-submit-create-course" type="submit" class="btn btn-primary" disabled>Create
+                    Course</button>
             </div>
         </div>
     </div>
@@ -167,6 +170,14 @@
 
 <script>
     $(document).ready(function() {
+        $('#student_class').change(function() {
+            if ($('#student_class').val()) {
+                $('#btn-submit-create-course').prop('disabled', false)
+            } else {
+                $('#btn-submit-create-course').prop('disabled', true)
+            }
+        })
+
         $('#btn-submit-create-course').click(function() {
             window.location.href =
                 `/{{ Auth::user()->role }}/courses/${document.getElementById('student_class').value}/new-course`;

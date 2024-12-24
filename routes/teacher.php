@@ -45,6 +45,7 @@ Route::middleware(['auth', 'teacher', 'updateLastSeen'])->group(function () {
     Route::get('teacher/courses/{student_class_slug}/show/{course_slug}', [CourseController::class, 'show'])->name('teacher.courses.show');
     Route::delete('teacher/courses/{student_class_slug}/delete/{course_slug}', [CourseController::class, 'destroy']);
     Route::put('teacher/courses/{student_class_slug}/update/{course_slug}', [CourseController::class, 'update']);
+    Route::post('teacher/courses/{student_class_slug}/{course_slug}/export', [CourseController::class, 'exportStudentsStudyResultsByCourse']);
 
     Route::post('teacher/courses/{student_class_slug}/{course_slug}/store', [CourseEntryController::class, 'store']);
     Route::put('teacher/courses/{student_class_slug}/{course_slug}/update/{course_entry_slug}', [CourseEntryController::class, 'update']);
@@ -82,6 +83,7 @@ Route::middleware(['auth', 'teacher', 'updateLastSeen'])->group(function () {
     Route::delete('teacher/students/delete/{student_username}', [StudentController::class, 'destroy']);
     Route::post('teacher/students/store', [StudentController::class, 'store']);
     Route::post('teacher/students/import', [StudentController::class, 'importStudents']);
+    Route::post('teacher/students/{student_username}/export', [StudentController::class, 'exportStudentStudyResults']);
 
     Route::get('teacher/teachers', [TeacherController::class, 'index'])->name('teacher.teachers');
     // Route::get('teacher/teachers/new-teacher', [TeacherController::class, 'create']);

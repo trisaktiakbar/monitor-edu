@@ -292,7 +292,7 @@
 
                     <li>
                         <a class="dropdown-item d-flex align-items-center"
-                            href="{{ Auth::user()->role }}/change-password">
+                            href="/{{ Auth::user()->role }}/change-password">
                             <i class="bi bi-key"></i>
                             <span>Change Password</span>
                         </a>

@@ -3,20 +3,22 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\User;
-use Illuminate\View\View;
-use Illuminate\Support\Str;
-use Illuminate\Http\Request;
-use App\Models\ContentEntry;
-use App\Models\CourseEntry;
 use App\Models\Course;
-use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\Controller;
-use App\Models\LatestStudentAccess;
-use App\Models\RecentActivity;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+use App\Models\CourseEntry;
+use Illuminate\Support\Str;
+use App\Models\ContentEntry;
 use App\Models\StudentClass;
+use Illuminate\Http\Request;
+use App\Models\RecentActivity;
+use Illuminate\Support\Facades\DB;
+use App\Models\LatestStudentAccess;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use App\Exports\StudentsStudyResultsByCourseExport;
 
 class CourseController extends Controller
 {
@@ -25,7 +27,12 @@ class CourseController extends Controller
         $courses = Course::latest()->get();
 
         $recent_activities = RecentActivity::latest()->get();
-        $student_classes = StudentClass::orderBy('id')->get();
+
+        if ($request->get('class')) {
+            $student_classes = StudentClass::orderBy('id')->where('slug', $request->get('class'))->get();
+        } else {
+            $student_classes = StudentClass::orderBy('id')->get();
+        }
 
         $chart_data_students_by_gender = User::where('role', 'student')->select('gender', DB::raw('COUNT(*) as total'))->groupBy('gender')->get();
 
@@ -234,5 +241,18 @@ class CourseController extends Controller
         $course->delete();
 
         return redirect()->route('admin.courses');
+    }
+
+    public function exportStudentsStudyResultsByCourse(Request $request)
+    {
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
+
+        $course = Course::where('slug', $request->route('course_slug'))
+            ->where('student_class_id', $student_class->id)
+            ->firstOrFail();
+
+        $filename = $course->title . '.xlsx';
+
+        return Excel::download(new StudentsStudyResultsByCourseExport(['course_slug' => $course->slug]), $filename);
     }
 }

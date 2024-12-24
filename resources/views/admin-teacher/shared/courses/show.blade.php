@@ -239,6 +239,22 @@
                 </div>
 
                 <div class="card top-selling overflow-auto">
+                    <div class="filter">
+                        <a class="icon" href="#" data-bs-toggle="dropdown"><i
+                                class="bi bi-three-dots"></i></a>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                            <form
+                                action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/export"
+                                method="post">
+                                @csrf
+                                <li>
+                                    <button type="submit" class="dropdown-item">
+                                        Export Students Study Results (.xlsx)
+                                    </button>
+                                </li>
+                            </form>
+                        </ul>
+                    </div>
 
                     <div class="card-body pb-0">
                         <h5 class="card-title">Students <span>| This Class</span></h5>

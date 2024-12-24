@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use App\Models\StudentClass;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Crypt;
 
 class MessagingController extends Controller
 {
@@ -21,12 +22,28 @@ class MessagingController extends Controller
     {
 
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
-
+        $message_template = $request->message_template;
         if ($request->students) {
             foreach ($request->students as $student_username) {
                 $student = User::where('role', 'student')->where('student_class_id', $student_class->id)->where('username', $student_username)->firstOrFail();
-
+                $message = str_replace([
+                    "{nama_orang_tua_siswa}",
+                    "{nama_siswa}",
+                    "{nis_siswa}",
+                    "{nisn_siswa}",
+                    "{kelas_siswa}",
+                    "{tautan_laporan_hasil_studi}"
+                ], [
+                    $student->parent_name,
+                    $student->first_name . " " . $student->last_name,
+                    $student->nis,
+                    $student->nisn,
+                    $student->studentClass->class_name,
+                    "https://monitoredusystem.com/study-result?id=" . Crypt::encrypt($student->nis),
+                ], $message_template);
                 $curl = curl_init();
+
+
 
                 curl_setopt_array($curl, array(
                     CURLOPT_URL => 'https://api.fonnte.com/send',
@@ -39,42 +56,22 @@ class MessagingController extends Controller
                     CURLOPT_CUSTOMREQUEST => 'POST',
                     CURLOPT_POSTFIELDS => array(
                         'target' => $student->parent_phone_number,
-                        'message' =>
+                        'message' => $message,
 
-                        "Kepada Yth. \n"
-                            . "Bapak/Ibu \n"
-                            . $student->parent_name . "\n" .
-
-                            "Selaku orang tua dari siswa: \n" .
-                            "Nama : " . Str::upper($student->first_name) . " " . Str::upper($student->last_name) . "\n" .
-                            "NIS : " . $student->nis . "\n" .
-                            "NISN : " . $student->nisn . "\n" .
-                            "Kelas : " . $student_class->class_name . "\n\n" .
-
-                            "Kami ingin menginformasikan bahwa kami telah memonitoring aktivitas dan perkembangan pembelajaran siswa tersebut sebagai bagian dari upaya kami untuk mendukung kemajuan akademik siswa. Untuk keterbukaan informasi akademik, berikut kami lampirkan tautan laporan aktivitas siswa yang bersangkutan dan tautan untuk memonitoring siswa di kelas " . $student_class->class_name . ".\n\n" .
-                            "Tautan Laporan Akademik: \n" .
-                            "https://monitoredusystem.com \n\n" .
-                            "Tautan Monitoring Kelas: \n" .
-                            "https://monitoredusystem.com \n\n" .
-
-                            "Demikian yang dapat kami sampaikan, atas perhatiannya kami ucapkan terima kasih.\n\n" .
-                            "Makassar, 9 Desember 2024 \n" .
-                            "Admin SMKN 10 Makassar",
                         'delay' => '2',
                         'countryCode' => '62',
                     ),
                     CURLOPT_HTTPHEADER => array(
-                        'Authorization: UHsR9JPRPEuxdWvVCXHj'
+                        'Authorization: bCaiBK853pCggxr8nLQd'
                     ),
                 ));
 
                 $response = curl_exec($curl);
 
                 curl_close($curl);
-                // echo $response;
             }
         }
 
-        return redirect()->back();
+        return redirect()->back()->with("status", "success");
     }
 }

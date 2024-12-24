@@ -49,9 +49,29 @@
                                                 aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body">
-                                            Are you sure you want to send a broadcast message via WhatsApp to the
-                                            student's
-                                            parents?
+                                            <div class="form-floating">
+                                                <textarea class="form-control" name="message_template" id="message_template" style="min-height: 200px"
+                                                    placeholder="Message Template">Kepada Yth.
+                                                Bapak/Ibu
+                                                {nama_orang_tua_siswa}
+                                                Selaku orang tua dari siswa:
+
+                                                Nama : {nama_siswa}
+                                                NIS : {nis_siswa}
+                                                NISN : {nisn_siswa}
+                                                Kelas : {kelas_siswa}
+
+                                                Kami ingin menginformasikan bahwa kami telah memonitoring aktivitas dan perkembangan pembelajaran siswa tersebut sebagai bagian dari upaya kami untuk mendukung kemajuan akademik siswa. Untuk keterbukaan informasi akademik, berikut kami lampirkan tautan laporan aktivitas siswa yang bersangkutan dan tautan untuk memonitoring siswa di kelas IX 1.
+
+                                                Tautan Laporan Hasil Studi:
+                                                {tautan_laporan_hasil_studi}
+
+                                                Demikian yang dapat kami sampaikan, atas perhatiannya kami ucapkan terima kasih.
+
+                                                Makassar, 9 Desember 2024
+                                                Admin SMKN 10 Makassar</textarea>
+                                                <label for="floatingTextarea">Message Template</label>
+                                            </div>
                                         </div>
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary"
@@ -118,6 +138,24 @@
             </div>
     </section>
 
+    <div class="modal fade" id="sendMessageStatusModal" tabindex="-1" aria-labelledby="sendMessageStatusModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="sendMessageStatusModalLabel">Message Sent Successfully</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    The message you created has been sent successfully.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </x-admin-teacher.shared.layout>
 
 <script>
@@ -135,4 +173,14 @@
             });
         }
     });
+
+    textarea_message_template = document.getElementById("message_template");
+    textarea_message_template.value = textarea_message_template.value
+        .split("\n")
+        .map(line => line.trim())
+        .join("\n");
+
+    @if (session('status') && session('status') === 'success')
+        new bootstrap.Modal(document.getElementById('sendMessageStatusModal')).show()
+    @endif
 </script>

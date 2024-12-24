@@ -102,6 +102,16 @@
                                 <div class="col-lg-3 col-md-4 label">Parent Phone Number</div>
                                 <div class="col-lg-9 col-md-8">{{ $student->parent_phone_number ?: '-' }}</div>
                             </div>
+
+                            <div class="row mt-4">
+                                <div>
+                                    <form action="/{{ Auth::user()->role }}/students/{{ $student->username }}/export"
+                                        method="post">
+                                        @csrf
+                                        <button type="submit" class="btn btn-primary">Print Study Results</button>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
