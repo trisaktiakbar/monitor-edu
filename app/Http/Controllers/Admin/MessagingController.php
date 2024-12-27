@@ -68,10 +68,12 @@ class MessagingController extends Controller
                 $response = curl_exec($curl);
 
                 curl_close($curl);
+
+                dd($response);
             }
         }
 
-        // return redirect()->back()->with("status", "success");
-        return redirect()->back()->with("status", $response);
+        return redirect()->back()->with("status", "success");
+        // return redirect()->back()->with("status", $response);
     }
 }
