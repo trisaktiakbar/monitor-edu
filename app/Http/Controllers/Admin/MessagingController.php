@@ -22,6 +22,7 @@ class MessagingController extends Controller
     {
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
         $message_template = $request->message_template;
+        dd("OK");
         if ($request->students) {
             foreach ($request->students as $student_username) {
                 $student = User::where('role', 'student')->where('student_class_id', $student_class->id)->where('username', $student_username)->firstOrFail();
@@ -68,8 +69,6 @@ class MessagingController extends Controller
                 $response = curl_exec($curl);
 
                 curl_close($curl);
-
-                dd($response);
             }
         }
 
