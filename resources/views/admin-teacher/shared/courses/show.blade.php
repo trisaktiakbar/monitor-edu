@@ -18,6 +18,21 @@
             <div class="col-md-8">
 
                 <div class="card">
+                    <div class="filter">
+                        <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                            <form
+                                action="/{{ Auth::user()->role }}/courses/{{ $student_class->slug }}/{{ $course->slug }}/export"
+                                method="post">
+                                @csrf
+                                <li>
+                                    <button type="submit" class="dropdown-item">
+                                        Export Students Study Results (.xlsx)
+                                    </button>
+                                </li>
+                            </form>
+                        </ul>
+                    </div>
                     <div class="card-body">
                         <h5 class="card-title mb-2">
                             Modules & Tasks
