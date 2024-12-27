@@ -20,7 +20,6 @@ class MessagingController extends Controller
 
     public function send(Request $request)
     {
-
         $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
         $message_template = $request->message_template;
         if ($request->students) {

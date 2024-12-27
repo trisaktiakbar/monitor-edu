@@ -39,8 +39,8 @@ class StudentController extends Controller
     public function update(Request $request): RedirectResponse
     {
         $request->validate([
-            'nis' => $request->nis,
-            'nisn' => $request->nisn,
+            'nis' => ['required', 'string', 'max:255'],
+            'nisn' => ['nullable', 'string', 'max:255'],
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['nullable', 'string', 'max:255'],
             'gender' => ['nullable', 'string'],
@@ -77,7 +77,7 @@ class StudentController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'nis' => ['nullable', 'string', 'max:255'],
+            'nis' => ['required', 'string', 'max:255'],
             'nisn' => ['nullable', 'string', 'max:255'],
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['nullable', 'max:255'],

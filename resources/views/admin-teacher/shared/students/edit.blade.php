@@ -29,7 +29,7 @@
                                         <div class="form-floating">
                                             <input type="text"
                                                 class="form-control @error('nis') is-invalid @enderror" id="nis"
-                                                name="nis" placeholder="First Name"
+                                                name="nis" placeholder="First Name" required
                                                 value="{{ old('nis', $student->nis) }}">
                                             <label for="nis">NIS</label>
                                             @error('nis')
@@ -45,7 +45,7 @@
                                         <div class="form-floating">
                                             <input type="text"
                                                 class="form-control @error('nisn') is-invalid @enderror" id="nisn"
-                                                name="nisn" placeholder="Last Name"
+                                                name="nisn" placeholder="Last Name" required
                                                 value="{{ old('nisn', $student->nisn) }}">
                                             <label for="nisn">NISN</label>
                                             @error('nisn')

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Guest\StudyResultController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 
@@ -22,6 +23,8 @@ Route::get('/services', function () {
 Route::get('/contact', function () {
     return view('guest.contact');
 });
+
+Route::get('/study-result', [StudyResultController::class, 'index']);
 
 // Route::middleware('auth')->group(function () {
 //     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -25,25 +25,7 @@
                     </div>
 
                 </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="card recent-sales overflow-auto">
-                    <div class="card-body">
 
-                        <h5 class="card-title">Number of Contents <span>| All Courses</span></h5>
-
-                        <x-admin-teacher.shared.doughnut-chart :id="'numberOfContentsChart'"
-                            :data="$numberOfContentsChartData"></x-admin-teacher.shared.doughnut-chart>
-
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-
-            <div class="col-lg-6">
                 <div class="card recent-sales overflow-auto">
                     <div class="card-body">
 
@@ -67,9 +49,35 @@
                     </div>
 
                 </div>
-            </div>
 
+                <div class="card recent-sales overflow-auto">
+                    <div class="card-body">
+
+                        <h5 class="card-title">Student Statistic <span>| by Gender</span></h5>
+
+                        <x-admin-teacher.shared.doughnut-chart :id="'studentStatisticByGenderChart'"
+                            :data="[
+                                ['value' => $students->where('gender', 'female')->count(), 'name' => 'Female'],
+                                ['value' => $students->where('gender', 'male')->count(), 'name' => 'Male'],
+                            ]"></x-admin-teacher.shared.doughnut-chart>
+
+                    </div>
+
+                </div>
+            </div>
             <div class="col-lg-6">
+                <div class="card recent-sales overflow-auto">
+                    <div class="card-body">
+
+                        <h5 class="card-title">Number of Contents <span>| All Courses</span></h5>
+
+                        <x-admin-teacher.shared.doughnut-chart :id="'numberOfContentsChart'"
+                            :data="$numberOfContentsChartData"></x-admin-teacher.shared.doughnut-chart>
+
+                    </div>
+
+                </div>
+
                 <div class="card recent-sales overflow-auto">
                     <div class="filter">
                         <button class="btn btn-outline-primary btn-sm mx-3" data-bs-toggle="modal"
@@ -107,29 +115,7 @@
                     </div>
 
                 </div>
-            </div>
-        </div>
 
-        <div class="row">
-
-            <div class="col-lg-6">
-                <div class="card recent-sales overflow-auto">
-                    <div class="card-body">
-
-                        <h5 class="card-title">Student Statistic <span>| by Gender</span></h5>
-
-                        <x-admin-teacher.shared.doughnut-chart :id="'studentStatisticByGenderChart'"
-                            :data="[
-                                ['value' => $students->where('gender', 'female')->count(), 'name' => 'Female'],
-                                ['value' => $students->where('gender', 'male')->count(), 'name' => 'Male'],
-                            ]"></x-admin-teacher.shared.doughnut-chart>
-
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="col-lg-6">
                 <div class="card recent-sales overflow-auto">
                     <div class="card-body">
 

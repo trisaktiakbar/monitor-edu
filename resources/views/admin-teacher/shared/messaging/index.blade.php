@@ -105,7 +105,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($student_class->student as $student)
+                                    @foreach ($students as $student)
                                         <tr>
                                             <td scope="row">{{ $loop->iteration }}</td>
                                             <td>{{ $student->first_name . ' ' . $student->last_name }}</td>
