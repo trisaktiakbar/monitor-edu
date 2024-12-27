@@ -72,7 +72,7 @@ class MessagingController extends Controller
             }
         }
 
-        return redirect()->back()->with("status", $response);
+        return redirect()->back()->with("status", "success");
         // return redirect()->back()->with("status", $response);
     }
 }
