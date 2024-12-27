@@ -92,7 +92,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="3" class="text-danger">Tidak ada tugas diberikan di kelas ini
+                                        <td colspan="3" class="text-danger">Tidak ada tugas diberikan di entry ini
                                         </td>
                                     </tr>
                                 @endforelse
