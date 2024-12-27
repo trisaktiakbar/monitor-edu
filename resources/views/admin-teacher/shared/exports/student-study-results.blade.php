@@ -57,7 +57,8 @@
                 <b>{{ $total_score }}</b> / <b>{{ $num_tasks * 100 }}</b>
             </td>
             <td style="border: 5px solid black;">
-                <b>{{ $num_tasks ? number_format($total_score / $num_tasks, 2) : 100 }}</b></td>
+                <b>{{ $num_tasks ? number_format($total_score / $num_tasks, 2) : 100 }}</b>
+            </td>
         </tr>
     @endforeach
 </table>

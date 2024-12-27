@@ -106,7 +106,7 @@
                                 @if (!$num_tasks)
                                     <th scope="col">100</th>
                                 @else
-                                    <th scope="col">{{ $total_score / $num_tasks }}</th>
+                                    <th scope="col">{{ number_format($total_score / $num_tasks, 2) }}</th>
                                 @endif
 
                             </tr>
