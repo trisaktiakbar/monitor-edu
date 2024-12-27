@@ -13,7 +13,7 @@ class MessagingController extends Controller
 {
     public function index(Request $request)
     {
-        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->first();
+        $student_class = StudentClass::where('slug', $request->route('student_class_slug'))->firstOrFail();
         $students = User::where('role', 'student')->where('student_class_id', $student_class->id)->orderBy('first_name')->get();
         return view('admin-teacher.shared.messaging.index', compact('student_class', 'students'));
     }
