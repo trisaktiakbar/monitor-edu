@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\Cctv;
 use App\Models\User;
 use App\Models\Course;
 use Illuminate\Support\Str;
@@ -49,6 +50,8 @@ class DashboardController extends Controller
             ];
         })->toArray();
 
+        $cctvs_count = Cctv::count();
+
         return view('admin-teacher.shared.dashboard.index', compact(
             'student_classes',
             'courses',
@@ -58,7 +61,8 @@ class DashboardController extends Controller
             'students_count',
             'recent_activities',
             'teachers',
-            'chart_data_students_by_gender'
+            'chart_data_students_by_gender',
+            'cctvs_count'
         ));
     }
 }

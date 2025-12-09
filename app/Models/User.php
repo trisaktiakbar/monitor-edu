@@ -25,6 +25,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'student_class_id',
+        'student_face_id',
         'first_name',
         'last_name',
         'username',
@@ -61,7 +62,7 @@ class User extends Authenticatable
 
     public function studentAttendance(): HasMany
     {
-        return $this->hasMany(StudentAttendance::class, 'student_id');
+        return $this->hasMany(StudentAttendance::class, 'student_face_id', 'student_face_id');
     }
 
     public function courses(): HasMany
@@ -104,6 +105,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(RecentActivity::class, 'updated_by_id');
     }
+
 
 
     /**

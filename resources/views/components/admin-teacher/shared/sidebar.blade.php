@@ -5,11 +5,23 @@
         <li class="nav-heading">Monitoring</li>
 
         <li class="nav-item">
-            <a class="nav-link {{ request()->is(Auth::user()->role . '/cctv*') ? '' : 'collapsed' }}"
-                href="/{{ Auth::user()->role }}/cctv">
-                <i class="bi bi-grid"></i>
-                <span>CCTV</span>
+            <a class="nav-link {{ request()->fullUrlIs(url(Auth::user()->role . '/cctv*')) ? '' : 'collapsed' }}"
+                data-bs-target="#cctv-nav" data-bs-toggle="collapse" href="#">
+                <i class="bi bi-camera-video"></i><span>CCTV</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
+            <ul id="cctv-nav"
+                class="nav-content {{ request()->fullUrlIs(url(Auth::user()->role . '/cctv*')) ? '' : 'collapse' }}"
+                data-bs-parent="#sidebar-nav">
+                @foreach ($student_classes as $student_class)
+                    <li>
+                        <a class="{{ request()->is(Auth::user()->role . '/cctv/' . $student_class->slug . '*') ? 'active' : '' }}"
+                            href="/{{ Auth::user()->role }}/cctv/{{ $student_class->slug }}">
+                            <i class="bi bi-circle"></i><span>{{ $student_class->class_name }}</span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+
         </li>
 
         <li class="nav-heading">Main Menu</li>

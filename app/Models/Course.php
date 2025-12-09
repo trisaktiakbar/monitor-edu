@@ -57,6 +57,11 @@ class Course extends Model
         return $this->hasMany(LatestStudentAccess::class, 'course_id');
     }
 
+    public function courseDayTime(): HasMany
+    {
+        return $this->hasMany(CourseDayTime::class, 'course_id');
+    }
+
     public function sluggable(): array
     {
         return [

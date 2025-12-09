@@ -24,8 +24,9 @@ use App\Http\Controllers\Admin\ContentDiscussionReplyController;
 
 Route::middleware(['auth', 'admin', 'updateLastSeen'])->group(function () {
 
-    Route::get('admin/cctv', [CctvController::class, 'index'])->name('admin.cctv');
-    Route::post('admin/cctv/store', [CctvController::class, 'store']);
+    Route::get('admin/cctv/{student_class_slug}', [CctvController::class, 'index'])->name('admin.cctv');
+    Route::post('admin/cctv/{student_class_slug}/store', [CctvController::class, 'store']);
+    Route::delete('admin/cctv/{student_class_slug}/destroy/{cctv_id}', [CctvController::class, 'destroy']);
     Route::get('/video-stream', [CctvController::class, 'showStream']);
 
     Route::get('admin/dashboard', [DashboardController::class, 'index']);

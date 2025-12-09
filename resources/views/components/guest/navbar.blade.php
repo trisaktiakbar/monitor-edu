@@ -18,6 +18,9 @@
                         <li class="nav-item {{ request()->is('/') || request()->is('home') ? 'active' : '' }}">
                             <a class="nav-link py-1 py-lg-0" href="/">Home</a>
                         </li>
+                        <li class="nav-item {{ request()->is('cctv') ? 'active' : '' }}">
+                            <a class="nav-link py-1 py-lg-0" href="/cctv">CCTV</a>
+                        </li>
                         <li class="nav-item {{ request()->is('about') ? 'active' : '' }}">
                             <a class="nav-link py-1 py-lg-0" href="/about">About</a>
                         </li>

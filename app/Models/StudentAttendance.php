@@ -10,8 +10,10 @@ class StudentAttendance extends Model
 {
     use HasFactory;
 
+    protected $with = ['student'];
+
     public function student(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'student_face_id', 'student_face_id');
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Guest\CctvController;
 use App\Http\Controllers\Guest\StudyResultController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
@@ -23,6 +24,8 @@ Route::get('/services', function () {
 Route::get('/contact', function () {
     return view('guest.contact');
 });
+
+Route::get('/cctv', [CctvController::class, 'index']);
 
 Route::get('/study-result', [StudyResultController::class, 'index']);
 

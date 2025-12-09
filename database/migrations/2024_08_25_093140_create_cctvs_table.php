@@ -14,6 +14,11 @@ return new class extends Migration
         Schema::create('cctvs', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->foreignId('student_class_id')->constrained(
+                table: 'student_classes',
+                indexName: 'cctvs_student_class_id'
+            )->onUpdate('cascade')->onDelete('cascade');
+            $table->string('source');
             $table->timestamps();
         });
     }

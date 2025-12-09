@@ -13,11 +13,10 @@ return new class extends Migration
     {
         Schema::create('student_attendances', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('student_id')->nullable()->constrained(
-                table: 'users',
-                indexName: 'student_attendances_student_id'
-            )->onUpdate('cascade')->onDelete('cascade');
-            $table->integer('status');
+
+            $table->string('student_face_id');
+            $table->foreign('student_face_id')->references('student_face_id')->on('users')->onUpdate('cascade')->onDelete('cascade');
+            $table->timestamp('datetime');
             $table->timestamps();
         });
     }

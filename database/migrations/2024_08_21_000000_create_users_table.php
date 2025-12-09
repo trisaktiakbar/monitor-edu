@@ -14,6 +14,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+            $table->string('student_face_id')->nullable()->unique();
             $table->foreignId('student_class_id')->nullable()->constrained(
                 table: 'student_classes',
                 indexName: 'users_student_class_id'

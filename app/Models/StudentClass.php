@@ -39,6 +39,11 @@ class StudentClass extends Model
         return $this->hasMany(RecentActivity::class, 'student_class_id');
     }
 
+    public function cctv(): HasMany
+    {
+        return $this->hasMany(Cctv::class, 'student_class_id');
+    }
+
     public function sluggable(): array
     {
         return [

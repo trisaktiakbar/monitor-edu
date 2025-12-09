@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('teacher_id')->constrained(
+            $table->foreignId('teacher_id')->nullable()->constrained(
                 table: 'users',
                 indexName: 'courses_teacher_id'
             );

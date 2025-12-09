@@ -27,13 +27,13 @@
                                         <h6>Menu</h6>
                                     </li>
 
-                                    <li><a class="dropdown-item" href="/{{ Auth::user()->role }}/courses">View
+                                    <li><a class="dropdown-item" href="/{{ Auth::user()?->role }}/courses">View
                                             Classes</a></li>
                                 </ul>
                             </div>
 
                             <div class="card-body">
-                                <a href="/{{ Auth::user()->role }}/courses">
+                                <a href="/{{ Auth::user()?->role }}/courses">
                                     <h5 class="card-title">Class <span>| Kelas</span></h5>
 
                                     <div class="d-flex align-items-center">
@@ -81,9 +81,9 @@
                                             <i class="bi bi-camera-video"></i>
                                         </div>
                                         <div class="ps-3">
-                                            <h6>3</h6>
-                                            <span class="text-success small pt-1 fw-bold">3 CCTV's</span> <span
-                                                class="text-muted small pt-2 ps-1">active</span>
+                                            <h6>{{ $cctvs_count }}</h6>
+                                            <span class="text-success small pt-1 fw-bold">{{ $cctvs_count }}
+                                                CCTV's</span> <span class="text-muted small pt-2 ps-1">active</span>
 
                                         </div>
                                     </div>
@@ -110,7 +110,7 @@
                             </div>
 
                             <div class="card-body">
-                                <a href="/{{ Auth::user()->role }}/students">
+                                <a href="/{{ Auth::user()?->role }}/students">
                                     <h5 class="card-title">Students <span>| Siswa</span></h5>
 
                                     <div class="d-flex align-items-center">

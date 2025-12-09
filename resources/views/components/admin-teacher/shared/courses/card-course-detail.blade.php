@@ -12,7 +12,7 @@
                         <div>
                             <p class="small text-nowrap pe-3 py-0 my-1">
                                 <i class="bi bi-person-fill text-primary"></i>
-                                &nbsp;{{ $course->teacher->first_name . ' ' . $course->teacher->last_name }}
+                                &nbsp;{{ $course->teacher?->first_name . ' ' . $course->teacher?->last_name }}
                             </p>
                             <p class="small text-nowrap pe-3 py-0 my-1">
                                 <i class="bi bi-book-half text-primary"></i>
